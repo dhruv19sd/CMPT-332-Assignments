@@ -1,0 +1,71 @@
+/*
+ * A1-Phase1
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+
+References: https://qemu-project.gitlab.io/qemu/devel/style.html#whitespace
+            https://www.kernel.org/doc/html/v4.10/process/coding-style.html
+
+
+Style Guidelines for Team 10
+
+1) Indentation - Indents will be tabs. (Linux kernel coding style)
+
+2) Line width -  Line will be 80 characters. (Qemu coding style)
+
+3) Naming - Variable names will be lower case with underscore, eg: cmpt_332. (Qemu coding style)
+
+4) Comment style - We will use /* */ comments. Multiline comment blocks will have a row of stars on the left, and the 
+		   initial /* and terminating */ both on their own lines as follows: (Qemu coding style)
+
+		/*
+		* do
+		* stuff
+		*/
+
+5) Block Structure - Our block structure for functions and if-else condition are as follows: (Qemu coding style)
+		
+	        if (condition)                              
+		{                        
+		/* do stuff */                          
+		} 
+		else if (condition) 
+		{                   
+		/*  do stuff */                         
+		} 
+		else 
+		{
+		/* do stuff */ 
+		}
+		
+	       	void function (void)
+		{
+		/* do stuff */
+		}
+			
+6) Declarations - Declarations will be at the beginning of blocks: (Qemu coding style)
+		- While comparing variables with constants, we will list the constant on the right: (Qemu coding style)
+
+	      	for (int i = 0; i < ARRAY_SIZE(thing); i++)
+		{            						 
+		/* do stuff */                                         
+		}   
+		
+	      	if (a == 1)
+		{
+		/* do stuff */
+		}
+
+7) Order of Directives - The order include directives we will be following are as follows:
+
+		#include "qemu/osdep.h"  /* Always first... */
+		#include <...>           /* then system headers... */
+		#include "..."           /* and finally QEMU headers. */
+
+	        - The "qemu/osdep.h" header contains preprocessor macros like <stdio.h>
