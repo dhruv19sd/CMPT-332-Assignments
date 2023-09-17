@@ -15,57 +15,70 @@ References: https://qemu-project.gitlab.io/qemu/devel/style.html#whitespace
 
 Style Guidelines for Team 10
 
-1) Indentation - Indents will be tabs. (Linux kernel coding style)
+1) Indentation 
 
-2) Line width -  Line will be 80 characters. (Qemu coding style)
+- Indents will be tabs. (Linux kernel coding style)
 
-3) Naming - Variable names will be lower case with underscore, eg: cmpt_332. (Qemu coding style)
+2) Line width 
 
-4) Comment style - We will use /* */ comments. Multiline comment blocks will have a row of stars on the left, and the 
-		   initial /* and terminating */ both on their own lines as follows: (Qemu coding style)
+-  Line will be 80 characters. (Qemu coding style)
 
-		/*
-		* do
-		* stuff
-		*/
+3) Naming 
 
-5) Block Structure - Our block structure for functions and if-else condition are as follows: (Qemu coding style)
+- Variable names will be lower case with underscore, eg: cmpt_332. (Qemu coding style)
+- Local variable names will be short, and to the point, eg: If we have some random integer loop counter, it should probably be i. (Linux kernel coding style)
+
+4) Spaces
+
+- We will be using spaces after these keywords: if, switch, case, for, do, while (Linux kernel coding style)
+
+5) Comment style 
+
+- We will use /* */ comments. Multiline comment blocks will have a row of stars on the left, and the initial
+  /* and terminating */ both on their own lines as follows: (Qemu coding style)
+
+-	/*
+	 * do
+	 * stuff
+	 */
+
+6) Block Structure 
+
+- Our block structure for functions and if-else condition are as follows: (Qemu coding style)
 		
-	        if (condition)                              
-		{                        
-		/* do stuff */                          
-		} 
-		else if (condition) 
-		{                   
-		/*  do stuff */                         
-		} 
-		else 
-		{
-		/* do stuff */ 
-		}
-		
-	       	void function (void)
-		{
-		/* do stuff */
-		}
-			
-6) Declarations - Declarations will be at the beginning of blocks: (Qemu coding style)
-		- While comparing variables with constants, we will list the constant on the right: (Qemu coding style)
+-	if (condition)                              
+	{                        
+	/* do stuff */                          
+	} 
+	else if (condition) 
+	{                   
+	/*  do stuff */                         
+	} 
+	else 
+	{
+	/* do stuff */ 
+	}
 
-	      	for (int i = 0; i < ARRAY_SIZE(thing); i++)
-		{            						 
-		/* do stuff */                                         
-		}   
-		
-	      	if (a == 1)
-		{
-		/* do stuff */
-		}
+-	void function (void)
+	{
+	/* do stuff */
+	}
+				
+7) Declarations
 
-7) Order of Directives - The order include directives we will be following are as follows:
+- Declarations will be at the beginning of blocks: (Qemu coding style)
+- While comparing variables with constants, we will list the constant on the right: (Qemu coding style)
 
-		#include "qemu/osdep.h"  /* Always first... */
-		#include <...>           /* then system headers... */
-		#include "..."           /* and finally QEMU headers. */
+-      	for (int i = 0; i < ARRAY_SIZE(thing); i++)
+	{            						 
+	/* do stuff */                                         
+	}   
+	
+-      	if (a == 1)
+	{
+	/* do stuff */
+	} 
 
-	        - The "qemu/osdep.h" header contains preprocessor macros like <stdio.h>
+8) Macros
+
+- We will use the name of macros capitalized, eg: #define LIST (Linux kernal coding style)
