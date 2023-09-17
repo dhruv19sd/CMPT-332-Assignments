@@ -20,7 +20,14 @@
  */
 void *ListFirst (List list)
 {
-	printf("Got to ListFirst");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListFirst: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListFirst");
+	}
 }
 
 /* 
@@ -29,7 +36,14 @@ void *ListFirst (List list)
  */
 void *ListLast (List list)
 {
-        printf("Got to ListLast");
+        if (list == NULL)
+	{
+		printf("Error in procedure ListLast: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListLast");
+	}
 }
 
 /*
@@ -39,7 +53,14 @@ void *ListLast (List list)
  */
 void *ListNext (List list)
 {
-        printf("Got to ListNext");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListNext: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListNext");
+	}
 }
 										
 /*
@@ -49,7 +70,14 @@ void *ListNext (List list)
  */
 void *ListPrev (List list)
 {
-        printf("Got to ListPrev");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListPrev: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListPrev");
+	}        
 }
 
 /*
@@ -57,7 +85,14 @@ void *ListPrev (List list)
  */
 void *ListCurr (List list)
 {
-        printf("Got to ListCurr");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListCurr: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListCurr");
+	}
 }
 																			
 /*
@@ -66,6 +101,13 @@ void *ListCurr (List list)
  */
 void *ListSearch (List list, int comparator, void* comparisonArg)
 {
-        printf("Got to ListSearch");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListSearch: invalid parameter list");
+	}
+	else
+	{
+		printf("Got to ListSearch");
+	}
 }
 
