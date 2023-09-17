@@ -9,12 +9,11 @@
  *
  */
 
-
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "list.h"
-																			
+
 /*
  * This function adds the new item to list directly after the current item, 
  * and makes the new item the current item. If the current pointer is at the
@@ -24,9 +23,18 @@
  */	
 int ListAdd (List list, void* item)
 {
-     	printf("Got to ListAdd");
+	if (list == NULL)
+	{
+		printf("Error in procedure ListAdd: invalid parameter list");
+		return -1;
+	}
+	else
+	{
+		printf("Got to ListAdd");
+		return 0;
+	}
 }
-										
+
 /*
  *  This function adds item to list directly before the current item, and makes
  *  the new item the current one. If the current pointer is at the start of the 
@@ -36,7 +44,16 @@ int ListAdd (List list, void* item)
  */
 int ListInsert (List list, void* item)
 {
-        printf("Got to ListInsert");
+        if (list == NULL)
+        {
+                printf("Error in procedure ListInsert: invalid parameter list");
+		return -1;
+        }
+        else
+        {
+		printf("Got to ListInsert");
+		return 0;
+	}
 }
 										
 /*
@@ -47,7 +64,16 @@ int ListInsert (List list, void* item)
  */
 int ListAppend (List list, void* item)
 {
-        printf("Got to ListAppend");
+        if (list == NULL)
+        {
+                printf("Error in procedure ListAppend: invalid parameter list");
+		return -1;
+        }
+        else
+        {
+		printf("Got to ListAppend");
+		return 0;
+	}
 }
 
 /*
@@ -58,16 +84,34 @@ int ListAppend (List list, void* item)
  */
 int ListPrepend (List list, void* item)
 {
-        printf("Got to ListPrepend");
+        if (list == NULL)
+        {
+                printf("Error in procedure ListPrepend: invalid parameter list");
+		return -1;
+        }
+        else
+        {
+		printf("Got to ListPrepend");
+		return 0;
+	}
 }
 
 /*
  * This function adds list2 to the end of list1. The current pointer is set to 
  * the current pointer of list1. List2 no longer exists after the operation.
  */
-void ListConcat (List list1, List list)
+void ListConcat (List list1, List list2)
 {
-	printf("Got to ListConcat");
+	if (list1 == NULL || list2 == NULL)
+        {
+                printf("Error in procedure ListConcat: invalid parameter list1 and list2");
+		return 0;
+        }
+        else
+        {
+		printf("Got to ListConcat");
+		return 1;
+	}
 }
 
 
