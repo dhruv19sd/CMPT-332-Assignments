@@ -12,24 +12,45 @@
 #ifndef LIST
 #define LIST
 
-typedef struct{
+#define MAX_LIST 100
+#define MAX_NODE 1000
 
-}List;
+typedef struct LIST
+{
+	NODE *head;
+	NODE *tail;
+	NODE *current_node;
+	int size;
+}LIST;
+										
 
-LIST *ListCreate();
-int ListCount (List list);
-void *ListFirs t(List list);
-void *ListLast (List list);
-void *ListNext (List list);
-void *ListPrev (List list);
-void *ListCurr (List list);
-int ListAdd (List list, void* item);
-int ListInsert (List list, void* item);
-int ListAppend (List list, void* item);
-int ListPrepend (List list, void* item);
-void *ListRemove (List list);
-void ListConcat (List list1, List list2);
-void ListFree (List list, void* itemFree);
-void *ListTrim (List list);
-void *ListSearch (List list, int comparator, void* comparisonArg);
+typedef struct NODE
+{
+	void *item;
+	NODE *next;
+	NODE *prev;
 
+}NODE;
+
+LIST list[MAX_LIST];
+NODE node[MAX_NODE];
+
+
+LIST *ListCreate ();
+int ListCount (LIST *list);
+void *ListFirst (LIST *list);
+void *ListLast (LIST *list);
+void *ListNext (LIST *list);
+void *ListPrev (LIST *list);
+void *ListCurr (LIST *list);
+int ListAdd (LIST *list, void* item);
+int ListInsert (LIST *list, void* item);
+int ListAppend (LIST *list, void* item);
+int ListPrepend (LIST *list, void* item);
+void *ListRemove (LIST *list);
+void ListConcat (LIST *list1, LIST *list2);
+void ListFree (LIST *list, void* itemFree);
+void *ListTrim (LIST *list);
+void *ListSearch (LIST *list, int comparator, void* comparisonArg);
+
+#endif
