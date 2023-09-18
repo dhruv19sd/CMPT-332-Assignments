@@ -21,7 +21,8 @@ includes a void* field (item) to reference the item held by the node, and two
 NODE* field (next,prev) to point to the previous and next nodes in the list.The
 LIST structure includes an int filed (size) to represent the number of items in
 the list and three NODE* field (head,tail,current_node) to reference the first,
-last and current node in the list.
+last and current node in the list. There is also an int field (size) to 
+represent the total number of nodes. 
 
 In list_adders.c file, we will implement functions such as ListCreate,
 ListInsert, ListAdd, ListAppend, ListPrepend, and ListConcat. The ListCreate()
