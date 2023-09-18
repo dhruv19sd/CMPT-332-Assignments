@@ -13,36 +13,61 @@
 #include<stdlib.h>
 
 #include "list.h"
-										
+
+/*
+ * This function returns the number of items in list
+ *
+ * Returns 0 on succes and -1 on failure.
+ */
+int ListCount (LIST *list)
+{
+        if (list == NULL)
+        {
+                printf("Error in procedure ListCount: invalid parameter list");
+		return -1;
+        }
+        else
+        {
+                printf("Got to ListCount");
+		return 0;
+        }
+}
+
 /*
  * This function returns a pointer to the first item in list and makes the first
  * item the current item.
+ * Returns list->head->item succes and NULL on failure.
  */
-void *ListFirst (List list)
+void *ListFirst (LIST *list)
 {
 	if (list == NULL)
 	{
 		printf("Error in procedure ListFirst: invalid parameter list");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListFirst");
+		return list->head->item;
 	}
 }
 
 /* 
  * This function returns a pointer to the last item in list and makes the last 
  * item the current one.
+ * Returns list->tail->item on succes and NULL on failure.
  */
-void *ListLast (List list)
+void *ListLast (LIST *list)
 {
         if (list == NULL)
 	{
 		printf("Error in procedure ListLast: invalid parameter list");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListLast");
+		return list->tail->item;
 	}
 }
 
@@ -50,16 +75,19 @@ void *ListLast (List list)
  * This function advances the list's current node by one, and returns a pointer 
  * to the new current item. If this operation attempts to advances the current 
  * item beyond the end of the list, a NULL pointer is returned.
+ * Returns list->current_node->next->item on succes and NULL on failure.
  */
-void *ListNext (List list)
+void *ListNext (LIST *list)
 {
 	if (list == NULL)
 	{
 		printf("Error in procedure ListNext: invalid parameter list");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListNext");
+		return list->current_node->next->item;
 	}
 }
 										
@@ -67,47 +95,58 @@ void *ListNext (List list)
  * This function backs up the list's current node by one, and returns a pointer 
  * to the new current item. If this operation attempts to back up the current 
  * item beyond the start of the list, a NULL pointer is returned.
+ * Returns list->current_node->prev->item on succes and NULL on failure.
  */
-void *ListPrev (List list)
+void *ListPrev (LIST *list)
 {
 	if (list == NULL)
 	{
 		printf("Error in procedure ListPrev: invalid parameter list");
+		return NULL;
+
 	}
 	else
 	{
 		printf("Got to ListPrev");
+		return list->current_node->prev->item;
 	}        
 }
 
 /*
  * This function returns a pointer to the current item in list.
+ *
+ * Returns list->current_node->item on succes and NULL on failure.
  */
-void *ListCurr (List list)
+void *ListCurr (LIST *list)
 {
 	if (list == NULL)
 	{
 		printf("Error in procedure ListCurr: invalid parameter list");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListCurr");
+		return list->current_node->item;
 	}
 }
 																			
 /*
  * This function searches the list from the current item onward until either a
  * match is found or the end of the list is reached. 
+ * Returns list->current_node->item on succes and NULL on failure.
  */
-void *ListSearch (List list, int comparator, void* comparisonArg)
+void *ListSearch (LIST *list, int comparator, void* comparisonArg)
 {
 	if (list == NULL)
 	{
 		printf("Error in procedure ListSearch: invalid parameter list");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListSearch");
+		return list->current_node->item;
 	}
 }
 
