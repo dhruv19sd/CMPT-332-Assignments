@@ -8,19 +8,19 @@
 
 CC=gcc
 CFLAG= -std=gnu90 -Wall -Wextra -pedantic -g
+OS= $(shell uname -s)
+AVAILABLE_FILE=
 
-mytestlist: liblist.a list_adders.o list_movers.o list_removers.o
-	${CC} ${CFLAG} -I. -o mytestlist list_adders.o list_movers.o list_removers.o -L. -l:liblist.a
+ifeq ($(OS), Linux)
+	AVAILABLE_FILE = mytestlist
+else
+	AVAILABLE_FILE = partA1
+endif
 
-partA1: partA1.o square.o
-	${CC} ${CFLAG} -I. -o partA1 partA1.o square.o
+all: $(AVAILABLE_FILE)
 
-partA1.o: partA1.c square.h
-	${CC} ${CFLAG} -I. -o partA1.o partA1.c
-
-square.o: square.c square.h
-	${CC} ${CFLAG} -I. -o square.o square.c
-
+mytestlist: main.o liblist.a
+	${CC} ${CFLAG} -I. -o mytestlist main.o -L. -l:liblist.a
 
 list_adders.o: list_adders.c list.h
 	${CC} ${CFLAG} -I. -o list_adders.o -c list_adders.c
@@ -36,8 +36,20 @@ list_movers.o: list_movers.c list.h
 main.o: mytestlist.c list.h
 	${CC} ${CFLAG} -I. -o main.o -c mytestlist.c
 
-liblist.a: main.o
-	ar -c -r -s liblist.a main.o
+liblist.a: list_adders.o list_movers.o list_removers.o
+	ar -c -r -s liblist.a list_adders.o list_movers.o list_removers.o
+
+
+
+partA1: partA1.o square.o
+	${CC} ${CFLAG} -I. -o partA1 partA1.o square.o
+
+partA1.o: partA1.c square.h
+	${CC} ${CFLAG} -I. -o partA1.o partA1.c
+
+square.o: square.c square.h
+	${CC} ${CFLAG} -I. -o square.o square.c
+
 
 clean:
 	rm -f *.o mytestlist liblist.a partA1

@@ -19,14 +19,14 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 	 * noting time using GetSystemTime() and store into CTREAD->exce_time
 	 * terminating child threads 
 	 * Using while loop printing all details.
-	 */
+
 	int answer = Square(2);
 	if(answer != 4)
 	{
 		printf("Square function is not working!");
 		return -1;
 	}
-
+	*/
 	return 0;
 	
 }
@@ -62,7 +62,7 @@ int main (int argc, char *argv[])
 	int deadline = atoi(argv[2]);
 	int size = atoi(argv[3]);
 
-	if(!isDigit(threads) || !isDigit(deadline) || !isDigit(size) || threads < 0 || deadline < 0 || size < 0)
+	if(threads < 0 || deadline < 0 || size < 0)
 	{
 		printf("Something wrong with command line perameter. One of the perameter is not digit or is negative number.");
 		return -1;

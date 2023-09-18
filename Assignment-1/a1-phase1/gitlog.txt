@@ -1,0 +1,213 @@
+
+#A1-Phase1
+#Group 10
+#Name: Vidhi Dhorajia, Dhruv Dalwadi
+#NSID: ojk162, pzd905
+#Student no: 11331124, 11356773
+#Course name: CMPT 332
+
+
+commit f3ea5d9543744be606235f97da05130af68a10d7
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 06:34:03 2023 -0600
+
+    Adding all file.
+
+commit e0ba37cc4131a0793946deb516eba0b22242cec9
+Merge: 96ae825 3b8c816
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 06:31:57 2023 -0600
+
+    Merge https://git.cs.usask.ca/cmpt332/cmpt-332-fall-2023/cmpt332-2023-group10
+
+commit 96ae8253456939efc6b8c945af61cbd972262ae4
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 06:31:21 2023 -0600
+
+    Adding all files.
+
+commit 3b8c816e531a13d65c6d28e7f469535aaa6b530e
+Merge: cc7eaef 39ea017
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 06:27:36 2023 -0600
+
+    Adding Designing txt files.
+
+commit cc7eaefa5ec0741a33dd50476e4ea67e30ec1c4d
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 06:21:06 2023 -0600
+
+    Created files according to assignment requirement and pusing it all together
+
+commit 39ea0179ccb753bfc6a4d5c11e61609d416a154e
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 06:20:36 2023 -0600
+
+    Making some typo mistake so change that and adding Name, NSDI and student number.
+
+commit ca3ed7f129064c7716fe1d083c6590a471710f74
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 06:05:20 2023 -0600
+
+    Adding some feature in Makefile as well as made some changes in partA1.c square.c and .h files.
+
+commit afbee91aa14787c94dab7ecea498546c94c86502
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 05:58:57 2023 -0600
+
+    Created a design documentation with some extra features for Part A which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit 3961892199ef6752e98f466b4d609473c730ab97
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 04:55:56 2023 -0600
+
+    Created a design documentation for Part C which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit 1b88e9e49bcef0f5deaf6370283b033d6e026998
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 04:09:04 2023 -0600
+
+    Created a design documentation in an organized manner for Part C which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit 4e15ef5ce5ffffa062440b33a02072000b9f8356
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 04:06:06 2023 -0600
+
+    Created a design documentation in an organized manner for Part C which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit 8a30008927be487333ccc965fb1f0955af18e262
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 03:25:41 2023 -0600
+
+    Created a design documentation with some extra features for Part C which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit ee04f1611388b399b4576685545a929a5491611b
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 03:02:49 2023 -0600
+
+    Making changes accordingly given assignment file and making Makefile as well as mytestlist.c file also making some changing in all files after debugging in gdb and make program runnable.
+
+commit 719dc806d4b02e7e59505b495b96a58cb990605d
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 00:10:15 2023 -0600
+
+    Made changes in .h file so changing functions perameter and return value accordingly in list_removers.c
+
+commit 61ab35a1cc860c2ab0f1be4aaa42ff4dbeefd13d
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 00:10:01 2023 -0600
+
+    Made changes in .h file so changing functions perameter and return value accordingly in list_movers.c
+
+commit 8211ff79a4e5922270260417e7ac52d1ae13af64
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 00:09:41 2023 -0600
+
+    Made changes in .h file so changing functions perameter and return value accordingly in list_adders.c
+
+commit 58d6dae2483923a9b2b00dc8c72c14b24211014f
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Mon Sep 18 00:08:27 2023 -0600
+
+    Adding function prototype and changing perameter into .h file and made 2 structure name NODE and LIST.
+
+commit 72e157de7a2fa1c6b9a2e4d2487a1aa5445b38e2
+Author: Vidhi <ojk162@usask.ca>
+Date:   Mon Sep 18 00:01:16 2023 -0600
+
+    Created a design documentation for Part C which describes the design decisions and ideas of how me and my partner will progress with the rest of the assignment.
+
+commit da5a1e24709b7e88f54f0b9acc4c7086a6b717eb
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 17:20:24 2023 -0600
+
+    Added error conditions and values to functions in list_removers.c
+
+commit ae3b0b43d32d41b1991af7fb413d738f9da3dcaf
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 17:19:52 2023 -0600
+
+    Added error conditions and values to functions in list_movers.c
+
+commit 666deb824f6a7bd1ed9f59e6ce52bd2c45e5b12c
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 17:19:10 2023 -0600
+
+    Added error conditions and values to functions in list_adders.c
+
+commit 4e2ecd745aea48ef78031bcafc01006f13834533
+Merge: 49270e9 176a5e2
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 17:11:53 2023 -0600
+
+    Merge https://git.cs.usask.ca/cmpt332/cmpt-332-fall-2023/cmpt332-2023-group10
+
+commit 49270e938d5401b66213eecfd16cbb66be037c44
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 15:30:19 2023 -0600
+
+    Added some functions to list_removers.c by sorting them accordingly from their descriptions
+
+commit 701867ea2eaf8230a6366e0caa2b831a7182b295
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 15:19:29 2023 -0600
+
+    Added some functions to list_movers.c by sorting them accordingly from their descriptions
+
+commit 9b661555b7040ef71daad16d32b5d1ba2ff85722
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 14:57:53 2023 -0600
+
+    Added some functions to list_adders.c by sorting them accordingly from their descriptions
+
+commit 50861d09f8873d164c2ba03259ba259feff94a10
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sun Sep 17 13:54:25 2023 -0600
+
+    Adding some function prototypes for list manipulation functions
+
+commit 176a5e2c324715bb4dbecb25a0760f042e384c9b
+Merge: 8e4a22a ec552c6
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Sat Sep 16 20:44:16 2023 -0600
+
+    Me<BS>ge branch 'main' of https://git.cs.usask.ca/cmpt332/cmpt-332-fall-2023/cmpt332-2023-group10
+    I am merging main file with my local directory and I made changes in
+    square.c file and add basic functionality of square function according to
+    instructions.
+
+commit 8e4a22a80598d4ac6893b1e6c95b731026369a5c
+Author: Dhruv Dalwadi <pzd905@usask.ca>
+Date:   Sat Sep 16 20:40:42 2023 -0600
+
+    Adding basic Square functionality according to given instruction.
+
+commit ec552c66330c2779e61f97bfffdbc34fed53c607
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sat Sep 16 20:35:37 2023 -0600
+
+    Created a header file square.h for square.c
+
+commit 45b243c08a41d7b0df5e00ead3c1bfbee5d348d9
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sat Sep 16 20:26:37 2023 -0600
+
+    Added some extra style guidelines which we will be using throughout the assignment.
+
+commit d9e19c68075f3353b1caa8badc50746c9d4c9f68
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sat Sep 16 19:22:16 2023 -0600
+
+    Creating square.c file for part-A.
+
+commit 1f8d6bffdbb8663ebd817359733209abde2526de
+Author: Vidhi <ojk162@usask.ca>
+Date:   Sat Sep 16 19:20:05 2023 -0600
+
+    Adding style guideline for the Assignment.
+
+commit 3bc576a559a3ab9d20acdb0984b8293175f3514a
+Author: Dwight Makaroff (dwm138) <makaroff@cs.usask.ca>
+Date:   Wed Sep 13 16:26:14 2023 -0600
+
+    Initial commit

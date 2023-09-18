@@ -12,7 +12,7 @@ version = $1
 
 if [ "$# -lt 1 ]
 then 
-	echo "Please enter verrsion of partA"
+	echo "Please enter version of partA"
 
 else
 	if [ version = "A1" ]
@@ -21,15 +21,15 @@ else
 		then
 			if [[ $2 != ^[0-9]+$ ]]
 			then
-				echo "input shoule be an integer";
+				echo "input must be an integer";
 			elif [[ "$3" != ^[0-9]+$ ]]
 			then
-				echo "input should be an integer";
+				echo "input must be an integer";
 			elif [[ "$4" != ^[0-9]+$ ]]
 			then
-				echo "input should be an integer";
+				echo "input must be an integer";
 			else
-				./PartA $2 $3 $4;
+				./Part$version $2 $3 $4;
 			fi
 		else
 			echo "Invalid number of arguements."
