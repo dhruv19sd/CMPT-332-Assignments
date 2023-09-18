@@ -20,15 +20,16 @@
  */
 LIST *ListCreate ()
 {
-	LIST *new_list = {NULL, NULL, NULL, 0}
+	LIST list = {{2,NULL,NULL}, NULL, {2,NULL,NULL}, 5};
+	LIST *new_list = &list;
 
 	if (new_list == NULL)
 	{
-		printf("Error in procedure ListCreate: invalid parameter");
+		printf("Error in procedure ListCreate: invalid parameter\n\n");
 		return NULL;
 	}
 
-	printf("Got to procedure ListCreate");
+	printf("Got to procedure ListCreate\n\n");
 	
 	return new_list;
 }
@@ -45,12 +46,12 @@ int ListAdd (LIST *list, void* item)
 {
 	if (list == NULL || item == NULL)
 	{
-		printf("Error in procedure ListAdd: invalid parameter list and item");
+		printf("Error in procedure ListAdd: invalid parameter list and item\n\n");
 		return -1;
 	}
 	else
 	{
-		printf("Got to ListAdd");
+		printf("Got to procedure ListAdd\n\n");
 		return 0;
 	}
 }
@@ -66,12 +67,12 @@ int ListInsert (LIST *list, void* item)
 {
         if (list == NULL || item == NULL) 
         {
-                printf("Error in procedure ListInsert: invalid parameter list and item");
+                printf("Error in procedure ListInsert: invalid parameter list and item\n\n");
 		return -1;
         }
         else
         {
-		printf("Got to ListInsert");
+		printf("Got to procedure ListInsert\n\n");
 		return 0;
 	}
 }
@@ -86,12 +87,12 @@ int ListAppend (LIST *list, void* item)
 {
         if (list == NULL || item == NULL)
         {
-                printf("Error in procedure ListAppend: invalid parameter list and item");
+                printf("Error in procedure ListAppend: invalid parameter list and item\n\n");
 		return -1;
         }
         else
         {
-		printf("Got to ListAppend");
+		printf("Got to procedure ListAppend\n\n");
 		return 0;
 	}
 }
@@ -106,12 +107,12 @@ int ListPrepend (LIST *list, void* item)
 {
         if (list == NULL || item == NULL)
         {
-         	printf("Error in procedure ListPrepend: invalid parameter list and item");
+         	printf("Error in procedure ListPrepend: invalid parameter list and item\n\n");
 		return -1;
         }
         else
         {
-		printf("Got to ListPrepend");
+		printf("Got to procedure ListPrepend\n\n");
 		return 0;
 	}
 }
@@ -124,10 +125,10 @@ void ListConcat (LIST *list1, LIST *list2)
 {
 	if (list1 == NULL || list2 == NULL)
         {
-                printf("Error in procedure ListConcat: invalid parameter list");
+                printf("Error in procedure ListConcat: invalid parameter list\n\n");
         }
         else
         {
-		printf("Got to ListConcat");
+		printf("Got to procedure ListConcat\n\n");
 	}
 }

@@ -9,31 +9,31 @@
  *
  */
 
-#ifndef LIST
-#define LIST
+#ifndef _LIST_
+#define _LIST_
 
 #define MAX_LIST 100
-#define MAX_NODE 1000
+#define MAX_NODE 1000										
 
-typedef struct LIST
-{
-	NODE *head;
-	NODE *tail;
-	NODE *current_node;
-	int size;
-}LIST;
-										
-
-typedef struct NODE
+typedef struct node
 {
 	void *item;
-	NODE *next;
-	NODE *prev;
+	struct node *next;
+	struct node *prev;
 
 }NODE;
 
-LIST list[MAX_LIST];
-NODE node[MAX_NODE];
+typedef struct
+{
+          NODE *head;
+          NODE *tail;
+          NODE *current_node;
+          int size;
+ }LIST;
+
+
+/*LIST list[MAX_LIST];
+NODE node[MAX_NODE];*/
 
 
 LIST *ListCreate ();
@@ -49,8 +49,8 @@ int ListAppend (LIST *list, void* item);
 int ListPrepend (LIST *list, void* item);
 void *ListRemove (LIST *list);
 void ListConcat (LIST *list1, LIST *list2);
-void ListFree (LIST *list, void* itemFree);
+void ListFree (LIST *list, void *itemFree);
 void *ListTrim (LIST *list);
-void *ListSearch (LIST *list, int comparator, void* comparisonArg);
+void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonArg);
 
 #endif

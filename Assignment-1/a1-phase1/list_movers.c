@@ -23,12 +23,12 @@ int ListCount (LIST *list)
 {
         if (list == NULL)
         {
-                printf("Error in procedure ListCount: invalid parameter list");
+                printf("Error in procedure ListCount: invalid parameter list\n\n");
 		return -1;
         }
         else
         {
-                printf("Got to ListCount");
+                printf("Got to procedure ListCount\n\n");
 		return 0;
         }
 }
@@ -42,12 +42,12 @@ void *ListFirst (LIST *list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListFirst: invalid parameter list");
+		printf("Error in procedure ListFirst: invalid parameter list\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListFirst");
+		printf("Got to procedure ListFirst\n\n");
 		return list->head->item;
 	}
 }
@@ -61,12 +61,12 @@ void *ListLast (LIST *list)
 {
         if (list == NULL)
 	{
-		printf("Error in procedure ListLast: invalid parameter list");
+		printf("Error in procedure ListLast: invalid parameter list\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListLast");
+		printf("Got to procedure ListLast\n\n");
 		return list->tail->item;
 	}
 }
@@ -81,12 +81,12 @@ void *ListNext (LIST *list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListNext: invalid parameter list");
+		printf("Error in procedure ListNext: invalid parameter list\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListNext");
+		printf("Got to procedure ListNext\n\n");
 		return list->current_node->next->item;
 	}
 }
@@ -101,13 +101,13 @@ void *ListPrev (LIST *list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListPrev: invalid parameter list");
+		printf("Error in procedure ListPrev: invalid parameter list\n\n");
 		return NULL;
 
 	}
 	else
 	{
-		printf("Got to ListPrev");
+		printf("Got to procedure ListPrev\n\n");
 		return list->current_node->prev->item;
 	}        
 }
@@ -121,12 +121,12 @@ void *ListCurr (LIST *list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListCurr: invalid parameter list");
+		printf("Error in procedure ListCurr: invalid parameter list\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListCurr");
+		printf("Got to procedure ListCurr\n\n");
 		return list->current_node->item;
 	}
 }
@@ -136,16 +136,16 @@ void *ListCurr (LIST *list)
  * match is found or the end of the list is reached. 
  * Returns list->current_node->item on succes and NULL on failure.
  */
-void *ListSearch (LIST *list, int comparator, void* comparisonArg)
+void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonArg)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListSearch: invalid parameter list");
+		printf("Error in procedure ListSearch: invalid parameter list\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListSearch");
+		printf("Got to procedure ListSearch\n\n");
 		return list->current_node->item;
 	}
 }
