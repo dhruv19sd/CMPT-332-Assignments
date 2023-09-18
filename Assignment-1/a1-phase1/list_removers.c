@@ -12,21 +12,24 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-#include "qsort.h"
+#include "list.h"
 																			
 /*
  * This function return current item and take it out of list. Make the next item 
  * the current one.
+ * Returns list->current_node->item succes and NULL on failure.
  */
-void *ListRemove (List list)
+void *ListRemove (LIST *list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListRemove: invalid parameter list");
+		printf("Error in procedure ListRemove: list is empty");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListRemove");
+		return list->current_node->item;
 	}
 }
 
@@ -34,11 +37,11 @@ void *ListRemove (List list)
  * This function deletes the list. itemFree is a pointer to a routine that frees 
  * an item.
  */
-void *ListFree (List list, void* itemFree)
+void ListFree (LIST *list, void* itemFree)
 {
-       if (list == NULL)
+       if (list == NULL && itemFree == NULL)
 	{
-		printf("Error in procedure ListFree: invalid parameter list");
+		printf("Error in procedure ListFree: list and itemFree are empty");
 	}
 	else
 	{
@@ -49,15 +52,18 @@ void *ListFree (List list, void* itemFree)
 /*
  * This function returns last item and take it out of list. The current pointer 
  * shall be the new last item in the list.
+ * Returns list->tail->item succes and NULL on failure.
  */
-void *ListTrim (List list)
+void *ListTrim (LIST *list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListTrim: invalid parameter list");
+		printf("Error in procedure ListTrim: list is empty");
+		return NULL;
 	}
 	else
 	{
 		printf("Got to ListTrim");
+		return list->tail->item;
 	}
 }
