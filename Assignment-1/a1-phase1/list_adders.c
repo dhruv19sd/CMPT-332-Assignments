@@ -13,6 +13,25 @@
 #include <stdlib.h>
 
 #include "list.h"
+										
+/*
+ * This function makes a new, empty list and returns its reference on success.
+ * It returns a NULL pointer on failure, otherwise it return new_list.
+ */
+LIST *ListCreate ()
+{
+	LIST *new_list = {NULL, NULL, NULL, 0}
+
+	if (new_list == NULL)
+	{
+		printf("Error in procedure ListCreate: invalid parameter");
+		return NULL;
+	}
+
+	printf("Got to procedure ListCreate");
+	
+	return new_list;
+}
 
 /*
  * This function adds the new item to list directly after the current item, 
@@ -20,12 +39,13 @@
  * end of the list, the item is added at the end.
  *
  * Returns 0 on success, -1 on failure.
- */	
-int ListAdd (List list, void* item)
+ */
+
+int ListAdd (LIST *list, void* item)
 {
-	if (list == NULL)
+	if (list == NULL || item == NULL)
 	{
-		printf("Error in procedure ListAdd: invalid parameter list");
+		printf("Error in procedure ListAdd: invalid parameter list and item");
 		return -1;
 	}
 	else
@@ -42,11 +62,11 @@ int ListAdd (List list, void* item)
  *
  *  Returns 0 on success, -1 on failure.
  */
-int ListInsert (List list, void* item)
+int ListInsert (LIST *list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL || item == NULL) 
         {
-                printf("Error in procedure ListInsert: invalid parameter list");
+                printf("Error in procedure ListInsert: invalid parameter list and item");
 		return -1;
         }
         else
@@ -62,11 +82,11 @@ int ListInsert (List list, void* item)
  *
  * Returns 0 on success, -1 on failure.
  */
-int ListAppend (List list, void* item)
+int ListAppend (LIST *list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL || item == NULL)
         {
-                printf("Error in procedure ListAppend: invalid parameter list");
+                printf("Error in procedure ListAppend: invalid parameter list and item");
 		return -1;
         }
         else
@@ -82,11 +102,11 @@ int ListAppend (List list, void* item)
  *
  * Returns 0 on success, -1 on failure.
  */
-int ListPrepend (List list, void* item)
+int ListPrepend (LIST *list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL || item == NULL)
         {
-                printf("Error in procedure ListPrepend: invalid parameter list");
+         	printf("Error in procedure ListPrepend: invalid parameter list and item");
 		return -1;
         }
         else
@@ -100,18 +120,14 @@ int ListPrepend (List list, void* item)
  * This function adds list2 to the end of list1. The current pointer is set to 
  * the current pointer of list1. List2 no longer exists after the operation.
  */
-void ListConcat (List list1, List list2)
+void ListConcat (LIST *list1, LIST *list2)
 {
 	if (list1 == NULL || list2 == NULL)
         {
-                printf("Error in procedure ListConcat: invalid parameter list1 and list2");
-		return 0;
+                printf("Error in procedure ListConcat: invalid parameter list");
         }
         else
         {
 		printf("Got to ListConcat");
-		return 1;
 	}
 }
-
-
