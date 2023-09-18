@@ -11,7 +11,7 @@
 
 ********************** Assignment Overview **********************
 
-In part A of  the assignment, we are developing a list library using four files namely list.h, list_adders,c, list_movers.c and list_removers.c along with one testing file namely mytestlist.c. Each of these files plays a distinct role and has a specific task.
+In part C of the assignment, we are developing a list library using four files namely list.h, list_adders,c, list_movers.c and list_removers.c along with one testing file namely mytestlist.c. Each of these files plays a distinct role and has a specific task.
 
 
 ********************** list.h **********************
