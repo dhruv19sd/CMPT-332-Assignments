@@ -23,12 +23,12 @@ void *ListRemove (LIST *list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListRemove: list is empty");
+		printf("Error in procedure ListRemove: list is empty\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListRemove");
+		printf("Got to procedure ListRemove\n\n");
 		return list->current_node->item;
 	}
 }
@@ -37,15 +37,15 @@ void *ListRemove (LIST *list)
  * This function deletes the list. itemFree is a pointer to a routine that frees 
  * an item.
  */
-void ListFree (LIST *list, void* itemFree)
+void ListFree (LIST *list, void (*itemFree))
 {
        if (list == NULL && itemFree == NULL)
 	{
-		printf("Error in procedure ListFree: list and itemFree are empty");
+		printf("Error in procedure ListFree: list and itemFree are empty\n\n");
 	}
 	else
 	{
-		printf("Got to ListFree");
+		printf("Got to procedure ListFree\n\n");
 	}
 }
 
@@ -58,12 +58,12 @@ void *ListTrim (LIST *list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListTrim: list is empty");
+		printf("Error in procedure ListTrim: list is empty\n\n");
 		return NULL;
 	}
 	else
 	{
-		printf("Got to ListTrim");
+		printf("Got to procedure ListTrim\n\n");
 		return list->tail->item;
 	}
 }

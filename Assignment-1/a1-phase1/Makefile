@@ -1,8 +1,17 @@
 CC=gcc
 CFLAG= -std=gnu90 -Wall -Wextra -pedantic -g
 
-myList: main.o list_adders.o list_movers.o list_removers.o
-	${CC} ${CFLAG} -I. -o myList main.o list_adders.o list_movers.o list_removers.o
+mytestlist: liblist.a list_adders.o list_movers.o list_removers.o
+	${CC} ${CFLAG} -I. -o myList list_adders.o list_movers.o list_removers.o -L. -l:liblist.a
+
+partA1: partA1.o square.o
+	${CC} ${CFLAG} -I. -o partA1 partA1.o square.o
+
+partA1.o: partA1.c square.h
+	${CC} ${CFLAG} -I. -o partA1.o partA1.c
+
+square.o: square.c square.h
+	${CC} ${CFLAG} -I. -o square.o square.c
 
 
 list_adders.o: list_adders.c list.h
@@ -19,5 +28,8 @@ list_movers.o: list_movers.c list.h
 main.o: mytestlist.c list.h
 	${CC} ${CFLAG} -I. -o main.o -c mytestlist.c
 
+liblist.a: main.o
+	ar -c -r -s liblist.a main.o
+
 clean:
-	rm -f *.o myList
+	rm -f *.o mytestlist liblist.a partA1
