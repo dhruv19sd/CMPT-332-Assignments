@@ -22,7 +22,7 @@ void *ListRemove (List list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListRemove: invalid parameter list");
+		printf("Error in procedure ListRemove: list is empty");
 	}
 	else
 	{
@@ -36,9 +36,9 @@ void *ListRemove (List list)
  */
 void *ListFree (List list, void* itemFree)
 {
-       if (list == NULL)
+       if (list == NULL && itemFree == NULL)
 	{
-		printf("Error in procedure ListFree: invalid parameter list");
+		printf("Error in procedure ListFree: list and itemFree are empty");
 	}
 	else
 	{
@@ -54,7 +54,7 @@ void *ListTrim (List list)
 {
        if (list == NULL)
 	{
-		printf("Error in procedure ListTrim: invalid parameter list");
+		printf("Error in procedure ListTrim: list is empty");
 	}
 	else
 	{

@@ -15,6 +15,22 @@
 #include "list.h"
 
 /*
+ * This function returns the number of items in list
+ */
+int ListCount (List list)
+{
+	if (list == NULL)
+	{
+		printf("Error in procedure ListCount: list is empty");
+	}
+	else 
+	{
+		printf("Got to ListCount");
+	}
+}
+
+		
+/*
  * This function adds the new item to list directly after the current item, 
  * and makes the new item the current item. If the current pointer is at the
  * end of the list, the item is added at the end.
@@ -23,9 +39,9 @@
  */	
 int ListAdd (List list, void* item)
 {
-	if (list == NULL)
+	if (list == NULL && item == NULL)
 	{
-		printf("Error in procedure ListAdd: invalid parameter list");
+		printf("Error in procedure ListAdd: list and item are empty");
 		return -1;
 	}
 	else
@@ -44,9 +60,9 @@ int ListAdd (List list, void* item)
  */
 int ListInsert (List list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL && item == NULL) 
         {
-                printf("Error in procedure ListInsert: invalid parameter list");
+                printf("Error in procedure ListInsert: list and item are empty");
 		return -1;
         }
         else
@@ -64,9 +80,9 @@ int ListInsert (List list, void* item)
  */
 int ListAppend (List list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL && item == NULL)
         {
-                printf("Error in procedure ListAppend: invalid parameter list");
+                printf("Error in procedure ListAppend: list and item are empty");
 		return -1;
         }
         else
@@ -84,9 +100,9 @@ int ListAppend (List list, void* item)
  */
 int ListPrepend (List list, void* item)
 {
-        if (list == NULL)
+        if (list == NULL && item == NULL)
         {
-                printf("Error in procedure ListPrepend: invalid parameter list");
+         	printf("Error in procedure ListPrepend: list and item are empty");
 		return -1;
         }
         else
@@ -104,7 +120,7 @@ void ListConcat (List list1, List list2)
 {
 	if (list1 == NULL || list2 == NULL)
         {
-                printf("Error in procedure ListConcat: invalid parameter list1 and list2");
+                printf("Error in procedure ListConcat: list is empty");
 		return 0;
         }
         else

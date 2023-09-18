@@ -12,13 +12,13 @@
 #ifndef LIST
 #define LIST
 
-typedef struct{
-
-}List;
+typedef struct Node{
+	void* item;
+}Node;
 
 LIST *ListCreate();
 int ListCount (List list);
-void *ListFirs t(List list);
+void *ListFirs (List list);
 void *ListLast (List list);
 void *ListNext (List list);
 void *ListPrev (List list);
@@ -33,3 +33,4 @@ void ListFree (List list, void* itemFree);
 void *ListTrim (List list);
 void *ListSearch (List list, int comparator, void* comparisonArg);
 
+#endif

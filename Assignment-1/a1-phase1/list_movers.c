@@ -22,7 +22,7 @@ void *ListFirst (List list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListFirst: invalid parameter list");
+		printf("Error in procedure ListFirst: list is empty");
 	}
 	else
 	{
@@ -38,7 +38,7 @@ void *ListLast (List list)
 {
         if (list == NULL)
 	{
-		printf("Error in procedure ListLast: invalid parameter list");
+		printf("Error in procedure ListLast: list is empty");
 	}
 	else
 	{
@@ -55,7 +55,7 @@ void *ListNext (List list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListNext: invalid parameter list");
+		printf("Error in procedure ListNext: list is empty");
 	}
 	else
 	{
@@ -72,7 +72,7 @@ void *ListPrev (List list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListPrev: invalid parameter list");
+		printf("Error in procedure ListPrev: list is empty");
 	}
 	else
 	{
@@ -87,7 +87,7 @@ void *ListCurr (List list)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListCurr: invalid parameter list");
+		printf("Error in procedure ListCurr: list is empty");
 	}
 	else
 	{
@@ -103,7 +103,7 @@ void *ListSearch (List list, int comparator, void* comparisonArg)
 {
 	if (list == NULL)
 	{
-		printf("Error in procedure ListSearch: invalid parameter list");
+		printf("Error in procedure ListSearch: list is empty");
 	}
 	else
 	{
