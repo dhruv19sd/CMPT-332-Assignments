@@ -20,7 +20,7 @@
  */
 LIST *ListCreate ()
 {
-	LIST new_list = {NULL,NULL,NULL,0};
+	//LIST new_list = {NULL,NULL,NULL,0};
 	LIST *new_list = &list;
 
 	if (new_list == NULL)
@@ -28,9 +28,10 @@ LIST *ListCreate ()
 		printf("Error in procedure ListCreate: invalid parameter\n\n");
 		return NULL;
 	}
-
-	printf("Got to procedure ListCreate\n\n");
-	
+	new_list->head = NULL;
+	new_list->tail = NULL;
+	new_list->current_node = NULL;
+	new_list->size = 0;
 	return new_list;
 }
 
@@ -44,37 +45,45 @@ LIST *ListCreate ()
 									
 int ListAdd (LIST *list, void* item)
 {
-	if (list == NULL || item == NULL)
+	NODE *new_node = &node;
+	new_node->item = item;
+
+	/*NODE *new_node = new_node->item;*/
+
+	/* Check if list is empty */ 
+	if (list == NULL)
 	{
-		printf("Error in procedure ListAdd: invalid parameter list and item\n\n");
+		printf("Error in procedure ListAdd: invalid parameter list");
 		return -1;
 	}
-	/* Check if list is empty */ 
-	else if (list->head == NULL)
+	/* Add node when list is empty */ 
+	else if (list->size == 0)
 	{
-		/* If list is empty, create new list and make it the head */ 
-		list->head = item;
-		list->tail = list->head;
-		list->current_node = list->head;
-		return 0;
+		list->head = new_node;
+		list->tail = new_node;	
+		new_node->prev = NULL;
+		new_node->next = NULL;
 	}
-	/* If the current pointer is at the end of the list,add it to the end*/
+	/* Insert at the end*/
 	else if (list->current_node == list->tail)
 	{
-		list->tail->next = item;
-		item->prev = list->tail;
-		list->current_node->next = item;
-		item->next = NULL;
-		return 0;
+		new_node->prev = list->current_node;
+		new_node->next = NULL;
+		list->current_node->next = new_node;
+		list->tail = new_node;
 	}
+	/* Insert in the middle */
 	else
 	{
-		item->prev = list->current_node;
-		item->next = list->current_node->next;
-		list->current_node->next = item;
-		item->next->prev = item;
+		new_node->prev = list->current_node;
+		new_node->next = list->current_node->next;
+		new_node->next->prev = new_node;
+		list->current_node->next = new_node;
 	}
-	
+	list->current_node = new_node;
+	list->size++;
+
+	return 0;
 }
 
 
@@ -87,16 +96,40 @@ int ListAdd (LIST *list, void* item)
  */
 int ListInsert (LIST *list, void* item)
 {
-        if (list == NULL || item == NULL) 
-        {
-                printf("Error in procedure ListInsert: invalid parameter list and item\n\n");
+	NODE *new_node = &node;
+	new_node->item = item;
+	/* Check if the list is empty */ 
+	if (list == NULL) 
+	{
+		printf("Error in procedure ListInsert: invalid parameter list");
 		return -1;
-        }
-        else
-        {
-		printf("Got to procedure ListInsert\n\n");
-		return 0;
 	}
+	/* Add node when list is empty */ 
+	else if (list->size == 0)
+	{
+		list->head = new_node;
+		list->tail = new_node;	
+		new_node->prev = NULL;
+		new_node->next = NULL;
+	}
+	/* Insert at the start*/
+	else if (list->current_node == list->head)
+	{
+		new_node->prev = NULL;
+		new_node->next = list->current_node;
+		list->current_node->prev = new_node;
+		list->head = new_node;
+	}
+	/* Insert in the middle */
+	else
+	{
+		new_node->prev = list->current_node->prev;
+		new_node->next = list->current_node;
+		new_node->prev->next = new_node;
+		list->current_node->prev = new_node;
+	}
+
+	return 0;
 }
 										
 /*
@@ -110,7 +143,7 @@ int ListAppend (LIST *list, void* item)
         if (list == NULL || item == NULL)
         {
                 printf("Error in procedure ListAppend: invalid parameter list and item\n\n");
-		return -1;
+				return -1;
         }
         else
         {
