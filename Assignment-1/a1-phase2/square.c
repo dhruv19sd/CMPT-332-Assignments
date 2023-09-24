@@ -12,10 +12,6 @@
 #include <stdio.h>
 #include "square.h"
 
-bool keep_running = true; 
-
-int *counter = NULL; 
-
 int Square(int N)
 {
 	(*counter++);
