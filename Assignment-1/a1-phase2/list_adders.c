@@ -1,5 +1,5 @@
 /*
- * A1-Phase1
+ * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -20,7 +20,7 @@
  */
 LIST *ListCreate ()
 {
-	LIST list = {{2,NULL,NULL}, NULL, {2,NULL,NULL}, 5};
+	LIST new_list = {NULL,NULL,NULL,0};
 	LIST *new_list = &list;
 
 	if (new_list == NULL)
@@ -49,10 +49,27 @@ int ListAdd (LIST *list, void* item)
 		printf("Error in procedure ListAdd: invalid parameter list and item\n\n");
 		return -1;
 	}
+	/* Check if list is empty */ 
+	else if (list->head == NULL)
+	{
+		/* If list is empty, create new list and make it the head */ 
+		list->head = item;
+		list->tail = list->head;
+		list->current_node = list->head;
+		return 0;
+	}
+	/* If the current pointer is at the end of the list,add it to the end*/
+	else if (list->current_node == list->tail)
+	{
+		list->tail->next = item;
+		item->prev = list->tail;
+		list->current_node->next = item;
+		item->next = NULL;
+		return 0;
+	}
 	else
 	{
 		printf("Got to procedure ListAdd\n\n");
-		
 		return 0;
 	}
 }
