@@ -80,6 +80,7 @@ int ListAdd (LIST *list, void* item)
 		new_node->next->prev = new_node;
 		list->current_node->next = new_node;
 	}
+
 	list->current_node = new_node;
 	list->size++;
 
@@ -129,6 +130,9 @@ int ListInsert (LIST *list, void* item)
 		list->current_node->prev = new_node;
 	}
 
+	list->current_node = new_node;
+	list->size++;
+
 	return 0;
 }
 										
@@ -140,16 +144,34 @@ int ListInsert (LIST *list, void* item)
  */
 int ListAppend (LIST *list, void* item)
 {
-        if (list == NULL || item == NULL)
+	NODE *new_node = &node;
+	new_node->item = item;
+        if (list == NULL)
         {
                 printf("Error in procedure ListAppend: invalid parameter list and item\n\n");
-				return -1;
+		return -1;
         }
-        else
-        {
-		printf("Got to procedure ListAppend\n\n");
-		return 0;
+        /* Add node when list is empty */ 
+	else if (list->size == 0)
+	{
+		list->head = new_node;
+		list->tail = new_node;	
+		new_node->prev = NULL;
+		new_node->next = NULL;	
 	}
+	/* Insert at the end*/
+	else
+	{
+		new_node->prev = list->tail;
+		new_node->next = NULL;
+		list->tail = new_node;
+		list->tail->next = new_node;
+	}
+	
+	list->current_node = new_node;
+	list->size++;
+
+	return 0;
 }
 
 /*
