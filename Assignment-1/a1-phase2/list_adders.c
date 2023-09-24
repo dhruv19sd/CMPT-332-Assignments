@@ -146,6 +146,7 @@ int ListAppend (LIST *list, void* item)
 {
 	NODE *new_node = &node;
 	new_node->item = item;
+	/* Check if the list is empty */
         if (list == NULL)
         {
                 printf("Error in procedure ListAppend: invalid parameter list and item\n\n");
@@ -219,12 +220,21 @@ int ListPrepend (LIST *list, void* item)
  */
 void ListConcat (LIST *list1, LIST *list2)
 {
-	if (list1 == NULL || list2 == NULL)
+	/* Check if the list1 is empty */
+	if (list1 == NULL)
         {
-                printf("Error in procedure ListConcat: invalid parameter list\n\n");
+                printf("Error in procedure ListConcat: invalid parameter list1");
         }
-        else
+	/* Check if the list2 is empty */
+        else if (list2 == NULL)
+	{
+                printf("Error in procedure ListConcat: invalid parameter list2");
+	}
+	/* Add list2 to end of lis1*/
+	else
         {
-		printf("Got to procedure ListConcat\n\n");
+		list1->tail->next = list2->head;
+		list2->head->prev = list1->tail;
+		list1->tail = list2->tail;
 	}
 }
