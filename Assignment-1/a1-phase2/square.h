@@ -12,8 +12,6 @@
 #include <windows.h>
 #include <stdbool.h> 
 
-extern bool keep_running = false;
-
 typedef struct parent_thread_info
 {
 	int threads_arg;
