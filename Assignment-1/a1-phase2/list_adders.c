@@ -214,27 +214,3 @@ int ListPrepend (LIST *list, void* item)
 	return 0;
 }
 
-/*
- * This function adds list2 to the end of list1. The current pointer is set to 
- * the current pointer of list1. List2 no longer exists after the operation.
- */
-void ListConcat (LIST *list1, LIST *list2)
-{
-	/* Check if the list1 is empty */
-	if (list1 == NULL)
-        {
-                printf("Error in procedure ListConcat: invalid parameter list1");
-        }
-	/* Check if the list2 is empty */
-        else if (list2 == NULL)
-	{
-                printf("Error in procedure ListConcat: invalid parameter list2");
-	}
-	/* Add list2 to end of lis1*/
-	else
-        {
-		list1->tail->next = list2->head;
-		list2->head->prev = list1->tail;
-		list1->tail = list2->tail;
-	}
-}
