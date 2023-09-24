@@ -182,16 +182,35 @@ int ListAppend (LIST *list, void* item)
  */
 int ListPrepend (LIST *list, void* item)
 {
-        if (list == NULL || item == NULL)
+        NODE *new_node = &node;
+	new_node->item = item;
+	/* Check if the list is empty */
+        if (list == NULL)
         {
-         	printf("Error in procedure ListPrepend: invalid parameter list and item\n\n");
+                printf("Error in procedure ListPrepend: invalid parameter list");
 		return -1;
         }
-        else
-        {
-		printf("Got to procedure ListPrepend\n\n");
-		return 0;
+        /* Add node when list is empty */ 
+	else if (list->size == 0)
+	{
+		list->head = new_node;
+		list->tail = new_node;	
+		new_node->prev = NULL;
+		new_node->next = NULL;	
 	}
+	/* Insert at the front*/
+	else
+	{
+		new_node->prev = NULL;
+		new_node->next = list->head;
+		list->head = new_node;
+		list->head->prev = new_node;
+	}
+	
+	list->current_node = new_node;
+	list->size++;
+
+	return 0;
 }
 
 /*
