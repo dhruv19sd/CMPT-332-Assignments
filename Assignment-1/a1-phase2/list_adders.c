@@ -69,9 +69,12 @@ int ListAdd (LIST *list, void* item)
 	}
 	else
 	{
-		printf("Got to procedure ListAdd\n\n");
-		return 0;
+		item->prev = list->current_node;
+		item->next = list->current_node->next;
+		list->current_node->next = item;
+		item->next->prev = item;
 	}
+	
 }
 
 
