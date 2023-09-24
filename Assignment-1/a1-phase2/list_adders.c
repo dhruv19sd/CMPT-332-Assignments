@@ -25,7 +25,7 @@ LIST *ListCreate ()
 
 	if (new_list == NULL)
 	{
-		printf("Error in procedure ListCreate: invalid parameter\n\n");
+		printf("Error in procedure ListCreate: invalid parameter");
 		return NULL;
 	}
 	new_list->head = NULL;
@@ -101,8 +101,8 @@ int ListInsert (LIST *list, void* item)
 	new_node->item = item;
 	/* Check if the list is empty */ 
 	if (list == NULL) 
-	{
-		printf("Error in procedure ListInsert: invalid parameter list");
+	{                                                               										
+		printf("Error in procedure ListInsert:invalid parameter list");
 		return -1;
 	}
 	/* Add node when list is empty */ 
@@ -149,7 +149,7 @@ int ListAppend (LIST *list, void* item)
 	/* Check if the list is empty */
         if (list == NULL)
         {
-                printf("Error in procedure ListAppend: invalid parameter list and item\n\n");
+                printf("Error in procedure ListAppend:invalid parameter list");
 		return -1;
         }
         /* Add node when list is empty */ 
@@ -187,8 +187,8 @@ int ListPrepend (LIST *list, void* item)
 	new_node->item = item;
 	/* Check if the list is empty */
         if (list == NULL)
-        {
-                printf("Error in procedure ListPrepend: invalid parameter list");
+        {	
+                printf("Error in procedur ListPrepend:invalid parameter list");
 		return -1;
         }
         /* Add node when list is empty */ 
