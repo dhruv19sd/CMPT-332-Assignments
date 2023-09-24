@@ -9,8 +9,11 @@
 
 #include <stdio.h> 
 #include <windows.h> 
-#include <ctype.h>
-#include "square.h"
+#include <square.h>
+#include <stdbool.h>
+
+extern bool keep_running = false;
+
 
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
@@ -64,13 +67,13 @@ int main (int argc, char *argv[])
 
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
-		printf("Something wrong with command line perameter. One of the perameter is not digit or is negative number.");
+		printf("Something wrong with command line perameter. One of the perameter is negative number.");
 		return -1;
 	}
 
-	PTHREAD p_thread = {threads, deadline, size};
+	PARENT_T dady_thread = {threads, deadline, size};
 
-	HANDLE parent_thread = CreateThread (NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, &p_thread, 0, NULL);
+	HANDLE parent_thread = CreateThread (NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, &dady_thread, 0, NULL);
 
 	if(parent_thread == NULL)
 	{
