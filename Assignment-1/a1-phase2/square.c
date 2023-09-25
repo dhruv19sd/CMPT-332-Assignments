@@ -14,11 +14,8 @@
 
 int Square(int N)
 {
-	(*counter++);
-	if(keep_running == false)
-	{
-		return 0;
-	}
+	count_of_square((int)GetCurrentThreadId());
+	
 	if (N == 0)
 	{
 		return 0;
