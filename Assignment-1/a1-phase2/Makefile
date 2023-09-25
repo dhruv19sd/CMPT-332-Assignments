@@ -45,10 +45,17 @@ partA1: partA1.o square.o
 	${CC} ${CFLAG} -I. -o partA1 partA1.o square.o
 
 partA1.o: partA1.c square.h
+<<<<<<< HEAD
+	${CC} ${CFLAG} -I. -o partA1.o partA1.c
+
+square.o: square.c square.h
+	${CC} ${CFLAG} -I. -o square.o square.c
+=======
 	${CC} ${CFLAG} -I. -c -o partA1.o partA1.c 
 
 square.o: square.c square.h
 	${CC} ${CFLAG} -I. -c -o square.o square.c
+>>>>>>> 5196df683910787abc36ff5c873700a36219138d
 
 
 clean:

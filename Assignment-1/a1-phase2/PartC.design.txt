@@ -1,5 +1,5 @@
 /*
- * A1-Phase1
+ * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -11,72 +11,237 @@
 
 ********************** Assignment Overview **********************
 
-In part C of the assignment, we are developing a list library using four files namely list.h, list_adders,c, list_movers.c and list_removers.c along with one testing file namely mytestlist.c. Each of these files plays a distinct role and has a specific task.
+In part C of the assignment, we are developing a list library using four files
+namely list.h, list_adders,c, list_movers.c and list_removers.c along with one
+testing file namely mytestlist.c. Each of these files plays a distinct role and
+has a specific task.
 
 
 ********************** list.h **********************
 
-The header file (list.h) contains will contain structure definitions and function prototypes. In this file, we will define two structures, one for LISTs and one for NODESs and we typedef that as LIST and NODE. 
+The header file (list.h) contains will contain structure definitions and
+function prototypes for creating, manipulating, and managing list.In this file,
+we will define two structures, one for LISTs and one for NODESs and we typedef
+that as LIST and NODE. 
 
--The NODE structure includes a void* field (item) to reference the item held by the node, and two NODE* field (next,prev) to point to the previous and next nodes in the list. 
- 	typedef struct node
-	{
-		void *item;
-		struct node *next;
-		struct node *prev;
+-The NODE structure includes a void* field (item) to reference the item held by
+the node, and two NODE* field (next,prev) to point to the previous and next
+nodes in the list.  
+	typedef struct node 
+	{ 
+		void *item; 
+		struct node *next; 
+		struct node *prev; 
 	}NODE;
 
--The LIST structure includes an int filed (size) to represent the number of items in the list and three NODE* field (head,tail,current_node) to reference the first, last and current node in the list. 
-	typedef struct
-	{
-		NODE *head;
-          	NODE *tail;
-          	NODE *current_node;
-          	int size;
- 	}LIST;
-
+-The LIST structure includes an int filed (size) to represent the number of
+items in the list and three NODE* field (head,tail,current_node) to reference
+the first, last and current node in the list.  
+	typedef struct 
+	{ 
+		NODE *head; 
+		NODE *tail; 
+		NODE *current_node; 
+		int size; 
+	}LIST;
 
 ********************** list_adders.c **********************
 
-In list_adders.c file, we will implement functions such as ListCreate, ListInsert, ListAdd, ListAppend, ListPrepend, and ListConcat. 
+In list_adders.c file, we will implement the following functions:
 
--The ListCreate() function creates a new, empty list, and returns its reference if a new list is created. On failure in creating a new list, it will return a NULL pointer. 
--The ListInsert() function adds item to list directly before the current item, and makes the new item the current one. If the current pointer is positioned at the beginning of the list, then the item is inserted at the start. This function returns 0 on success and -1 on failure.
--The ListAppend() function adds item to the end of list, and makes the new item the current one. This function returns 0 on success and -1 on failure. 
--The ListPrepend() function adds item to the front of list, and makes the new item the current one. This function returns 0 on success and -1 on failure. 
--The ListConcat() function takes two lists list1 and list2 as parameters. This function adds list2 to the end of list1 and the current pointer is set to the current pointer of list1. After this operation, list2 no longer exists. 
 
-However, each function will check for the correct type and range of parameter values and will print an error message if the interface rules have been broken by the user.
 
+1. int ListAdd(LIST *list, void* item)
+
+- This function adds an item to a linked list just before the current item and 
+  makes the new item the current one.
+- If the current pointer is at the start of the list, the item is added at the 
+  start.
+- It returns 0 on success and -1 on failure.
+
+- Pseudocode:
+
+int ListAdd(LIST *list, void* item)
+{
+	/*
+	 * Creates a new node (new_node) to hold the item.
+	 * Checks if the provided list is empty or invalid. If so, it returns
+	 * an error.
+	 * If the list is empty, set the new node as both the head and tail of 
+	 * the list.
+	 * If the current pointer is not at the start, insert the new node just
+         * before the current node.
+	 * Finally, it updates the current node and the list's size.
+ 	 */
+}
+
+2. int ListInsert(LIST *list, void* item)
+
+- This function adds an item to the linked list just after the current item and
+  makes the new item the current one.
+- If the current pointer is at the start of the list, the item is added at the 
+  start.
+- It returns 0 on success and -1 on failure.
+
+- Pseudocode:
+
+int ListInsert(LIST *list, void* item)
+{
+	/* 
+	 * Creates a new node (new_node) to hold the item.
+	 * Checks if the provided list is empty or invalid. If so, it returns 
+	 * an error.
+	 * If the list is empty, set the new node as both the head and tail of 
+	 * the list.
+	 * If the current pointer is at the start, insert the new node just 
+	 * after the current node.
+	 * Otherwise, insert the new node just after the current node and 
+	 * update the previous and next pointers accordingly.
+	 * Finally, it updates the current node and the list's size.
+	 */
+}
+
+3. int ListAppend(LIST *list, void* item)
+
+- This function adds an item to the end of the linked list and makes the new 
+  item the current one.
+- It returns 0 on success and -1 on failure.
+
+- Pseudocode:
+
+int ListAppend(LIST *list, void* item)
+{
+	/* 
+	 * Creates a new node (new_node) to hold the item.
+	 * Checks if the provided list is empty or invalid. If so, it returns
+	 * an error.
+	 * If the list is empty, set the new node as both the head and tail of 
+	 * the list.
+	 * If the list is not empty, it inserts the new node at the end of the 
+	 * list, updating the tail and next pointer of the previous tail node.
+	 * Finally, it updates the current node and the list's size.
+	 */
+}
+
+4. int ListPrepend(LIST *list, void* item)
+
+- This function adds an front to the end of the linked list and makes the new 
+  item the current one.
+- It returns 0 on success and -1 on failure.
+
+- Pseudocode:
+
+int ListPrepend(LIST *list, void* item)
+{
+	/* 
+	 * Creates a new node (new_node) to hold the item.
+	 * Checks if the provided list is empty or invalid. If so, it returns 
+	 * an error.
+	 * If the list is empty, set the new node as both the head and tail of 
+	 * the list.
+	 * If the list is not empty, it inserts the new node at the front of  
+	 * the list, updating the head and next pointer of the previous head 
+	 * node.
+	 * Finally, it updates the current node and the list's size.
+	 */
+}
 
 ********************** list_movers.c **********************
 
-In list_movers.c file, we will implement functions such as ListCount, ListFirst, ListLast, ListNext, listPrev, ListCurr, and ListSearch. 
+In list_movers.c file, we will implement the following functions: 
 
--The ListCount() function returns the number of items in list. 
--The ListFirst() function returns a pointer to the first item in list and makes the first item the current item. 
--The ListLast() function returns a pointer to the last item in list and makes the last item the current one.
--The ListNext() function advances the current node in the list by one and returns a pointer to the new current item. This function returns NULL if the current item is already at the end of the list. 
--The ListPrev() function moves the current node in the list one step backward, and returns a pointer to the new current item. If this operation attempts to go beyond the start of the list, it returns a NULL pointer. 
--The ListCurr() function returns a pointer to the current item in list. 
--The ListSearch() function searches the list from the current item to the end until either a match is found or the end of the list is reached. The match is determined by the comparator function, which takes two arguments: an item pointer and comparisonArg. If a match is found, it returns a pointer to the matched item, leaving the current pointer at that item. If no match is found, it returns NULL, and the current pointer remains at the end of the list. 
+1. int ListCount (LIST *list)
 
-However, each function will check for the correct type and range of parameter values and will print an error message if the interface rules have been broken by the user.
- 
+- This function returns the number of items in the list. If the list is invalid, 
+  it prints an error message and returns -1. Otherwise, it returns 0. This function
+  helps to determine how many items are in the list.
+
+2. void *ListFirst (LIST *list)
+
+- This function returns a pointer to the first item in the list and makes it the 
+  current item. If the list is invalid, it prints an error message and returns NULL.
+  Otherwise, it returns the first item. This function is used to set the current 
+  position to the beginning of the list.
+
+3. void *ListLast (LIST *list)
+
+- This function returns a pointer to the last item in the list and makes it the 
+  current item. If the list is invalid, it prints an error message and returns NULL. 
+  Otherwise, it returns the last item. It is useful for moving the current position 
+  to the end of the list.
+
+4. void *ListNext (LIST *list)
+
+- This function advances the current node in the list by one and returns a
+  pointer to the new current item. This function returns NULL if the current 
+  item is already at the end of the list. It is used to move the current position 
+  forward in the list. 
+
+5. void *ListPrev (LIST *list)
+
+- This function moves the current item backward in the list by one and returns
+  the new current item. If the current item is already at the start of the list
+  or the list is empty, it returns NULL. It is used to move the current position 
+  backward in the list.
+
+6. void *ListCurr (LIST *list)
+
+- This function simply returns the current item in the list. If the list is 
+  empty or doesn't exist, it returns NULL.It is used to access the item at the 
+  current position.
+
+7. void *ListSearch (LIST *list, int (*comparator)(void*, void*), void*
+   comparisonArg) 
+
+- This function searches for an item in the list starting from the 
+  current item andmoving forward. If a match is found or the end of the list 
+  is reached, it  returns the current item. If the list is empty or doesn't 
+  exist, it returns NULL.
+
+Each function also checks if the provided list is valid and prints an error message
+if there are invalid arguements.
 
 ********************** list_removers.c **********************
 
-In list_removers.c file, we will implement functions such as ListRemove, ListFree and ListTrim. 
+In list_removers.c file, we will implement the following functions: 
 
--The ListRemove() function will return the current item and take it off from the list and will make the next item in the list the current one. 
--The ListFree() function will delete the list. It also has itemFree which is a pointer to a routine that frees an item. 
--The ListTrim() function returns the last item in the list and removes it from the list. After this operation, the current pointer will be set to the new last item in the list. 
+1. void *ListRemove (LIST *list)
 
-However, each function will check for the correct type and range of parameter values and will print an error message if the interface rules have been broken by the user. 
+- This function removes the current item from the list and returns it while also
+  making the next item in the list the new current item. If the list is empty, it 
+  prints an error message. This function is used to traverse and extract items from 
+  the list.
+
+2. void ListFree (LIST *list, void (*itemFree))
+
+- This function is used to delete the entire list. It takes an additional argument,
+  itemFree, which is a function to free individual items in the list. If the list or 
+  the itemFree function is empty, it prints an error message. This function ensures 
+  that memory is properly released when you're done with the list. 
+
+3. void *ListTrim (LIST *list)
+
+- This function removes the last item from the list, setting the current pointer to
+  the new last item in the list. It returns the removed item. If the list is empty, 
+  it prints an error message. This function is used to extract and process items from 
+  the end of the list.
+
+4. void ListConcat (LIST *list1, LIST *list2)
+
+- This function combines two lists, where list2 is appended to the end of list1. The 
+  current pointer of list1 is set to its original position. After this operation,list2 
+  no longer exists. If either list1 or list2 is invalid, it prints an error message. 
+  This function helps to merge two lists together.
+
+Each function also checks if the provided list is valid and prints an error message 
+if there are invalid arguements.
 
 
-********************** mytest.c **********************
+********************** mytestlist.c **********************
 
-Finally, the mytest.c file will contain some tests for each function and we will ensure that our functions work correctly, finds and reports errors, and to make sure that the existing parts of the program still work as they should after every change or update.
+Finally, the mytestlist.c file will contain some tests for each function and we will
+ensure that our functions work correctly, finds and reports errors, and to make
+sure that the existing parts of the program still work as they should after
+every change or update.
 
  

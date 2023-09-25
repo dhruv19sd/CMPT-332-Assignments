@@ -1,0 +1,58 @@
+/*
+ * A1-Phase2
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+
+ ********************** Test Plan for list_adders.c **********************
+
+1. ListCreate Testing:
+
+- Create an empty list using the ListCreate function.
+- Check if the list was created successfully.
+- If successful, print "ListCreate succeeded," otherwise print "ListCreate 
+  failed."
+								
+2. ListAdd Testing:
+
+- Create an empty list using the ListCreate function.
+- Add three items (1, 2, 3) to the list using ListAdd.
+- Check if the list size is 3 and if the items are in the correct order 
+  1,2,3.
+- If successful, print "ListAdd succeeded," otherwise print "ListAdd 
+  failed."		
+
+3. ListInsert Testing:
+
+- Create an empty list using the ListCreate function.
+- Add another item (4) to the list using ListAdd.
+- Use ListInsert to insert 4 at the beginning of the list.
+- Check if the list size is 4 and if the elements are in the correct order 
+  4,1,2,3.
+- If successful, print "ListInsert succeeded," otherwise print 
+ "ListInsert failed."
+
+4. ListAppend Testing:
+
+- Create an empty list using the ListCreate function.
+- Add another item (5) to the list using ListAdd.
+- Use ListAppend to add another item 5 at the end of the list.
+- Check if the list size is 5 and if the elements are in the correct order
+  4,1,2,3,5.
+- If successful, print "ListAppend succeeded," otherwise print "ListAppend
+  failed.
+
+5. ListPrepend Testing:
+
+- Create an empty list using the ListCreate function.
+- Add another item (6) to the list using ListAdd.
+- Use ListPrepend to add another item 6 at the beginning of the list.
+- Check if the list size is 6 and if the elements are in the correct order 
+  6,4,1,2,3,5.
+- If successful, print "ListPrepend succeeded," otherwise print "ListPrepend 
+  failed."

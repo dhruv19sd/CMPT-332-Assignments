@@ -1,5 +1,5 @@
 /*
- * A1-Phase1
+ * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -15,16 +15,111 @@
 
 int main( int argc, char *argv[] )
 {
-	LIST *list1 = ListCreate();
-	LIST *list2 = ListCreate();
-	struct node *head_value;	
-	head_value = &(list1->head);
-	void *item_value;
-	item_value = &(head_value->item);
-	ListAdd (list1, item_value); /*list1->head->item);*/
-	ListInsert (list1, item_value); /*(list1->head)->item);*/
-	ListAppend (list1, item_value); /*(list1->head)->item);*/
-	ListPrepend (list1, item_value); /*(list1->head)->item);*/
+	LIST* my_list = ListCreate();
+
+	if (my_list != NULL) 
+	{
+		printf("ListCreate succeeded\n");
+	}
+	else 
+	{
+		printf("ListCreate failed\n");
+	}
+
+	/*************************************************************************/
+
+	/* ListAdd Testing */
+
+	int data1 = 1;
+	int data2 = 2;
+	int data3 = 3;
+	int data4 = 4;
+	int data5 = 5;
+	int data6 = 6;
+
+	ListAdd(my_list, &data1);
+	ListAdd(my_list, &data3); 
+	ListAdd(my_list, &data2); 
+
+	if (my_list->size == 3 &&
+		my_list->head->item == 1 &&
+		my_list->head->next->item == 2 &&
+		my_list->tail->item == 3) 
+	{
+		printf("ListAdd succeeded\n");
+	} 
+	else 
+	{
+		printf("ListAdd failed\n");
+	}
+
+	/*************************************************************************/
+
+	/* ListInsert Testing */
+
+	my_list->current_node == my_list->head;
+	ListInsert(my_list,&data4);
+
+	/* Item is added to the start*/
+	if (my_list->size == 4 &&
+        	my_list->head->item == 4 && 
+		my_list->head->next->item == 1 &&
+		my_list->head->next->next->item == 2 &&
+		my_list->tail->item == 3) 
+	{
+        	printf("ListInsert succeeded\n");
+    	}
+	else
+	{
+        	printf("ListInsert failed\n");
+    	}
+
+	/*************************************************************************/	
+
+	/* ListAppend Testing */
+
+	ListAppend(my_list,&data4);
+
+	/* Item is added to the end*/
+	if (my_list->size == 5 &&
+        	my_list->head->item == 4 && 
+		my_list->head->next->item == 1 &&
+		my_list->head->next->next->item == 2 &&
+		my_list->head->next->next->next->item == 3 &&
+		my_list->tail->item == 5) 
+	{
+        	printf("ListAppend succeeded\n");
+    	}
+	else
+	{
+        	printf("ListAppend failed\n");
+    	}
+
+	/*************************************************************************/
+	
+	/* ListPrepend Testing */
+
+	ListPrepend(my_list,&data6);
+
+	/* Item is added to the start*/
+	if (my_list->size == 6 &&
+        	my_list->head->item == 6 && 
+		my_list->head->next->item == 4 &&
+		my_list->head->next->next->item == 1 &&
+		my_list->head->next->next->next->item == 2 &&
+		my_list->head->next->next->next->next->item == 3 &&
+		my_list->tail->item == 5) 
+	{
+        	printf("ListPrepend succeeded\n");
+    	}
+	else
+	{
+        	printf("ListPrepend failed\n");
+    	}
+
+
+        LIST *list1 == ListCreate();
+	LIST *list2 == ListCreate();	 
 	ListConcat (list1, list2);
 	ListCount(list1);
 	ListFirst(list1);
@@ -35,7 +130,7 @@ int main( int argc, char *argv[] )
 	ListSearch(list1, 0, item_value);
 	ListRemove(list1);
 	ListFree(list1, item_value);
-	ListTrim(list1);
+	ListTrim(list1);*/
 	
 	return 0;
 }
