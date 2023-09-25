@@ -9,54 +9,49 @@
 
 #include <stdio.h> 
 #include <windows.h> 
-#include <square.h>
+#include "square.h"
 #include <stdbool.h>
 
 bool keep_running = true;
-CHILD_P *child_thread;
+CHILD_T *child_thread;
 
 void count_of_square(int thread_id)
 {
 	int i;
-	while(child_thread[i] != NULL)
+	int thread = child_thread[0].number_of_thread;
+	for(i = 0; i < thread; i++)
 	{
 		if(child_thread[i].thread_id == thread_id)
 		{
 			child_thread[i].count++;
+			return;
 		}
-		i++;
 	}
 }
 
 void print_info()
 {
 	int i;
-	while(child_thread[i] != NULL)
+	int thread = child_thread[0].number_of_thread;
+	for(i = 0; i < thread; i++)
 	{
-		printf("Thread ID: %d		Execution Time: %f		Number of Invocations: %d", child_thread[i].thread_id, child_thread[i].exce_time, child_thread[i].count);
-		i++;
+		printf("%d) \n", i+1);
+		printf("Thread ID: %d \n", child_thread[i].thread_id);
+		printf("Execution Time: %f \n", child_thread[i].exce_time);
+		printf("Number of Invocations: %d \n", child_thread[i].count);
 	}
+
+	printf("\nThread Successfully executed :)");
 }
 
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
-	/* CTHREAD *cthread = (*CTHREAD) child_void;
-	 * calling function Square()
-	 * noting time using GetSystemTime() and store into CTREAD->exce_time
-	 * terminating child threads 
-	 * Using while loop printing all details.
-
-	int answer = Square(2);
-	if(answer != 4)
-	{
-		printf("Square function is not working!");
-		return -1;
-	}
-	*/
-	CHILD_T *child_thread = (*CHILD_T) child_void;
-	child_thread->thread_id = (int)GetCurrentThreadId();
 	int i;
+	CHILD_T *child_thread = (CHILD_T*)child_void;
+	child_thread->thread_id = (int)GetCurrentThreadId();
+
 	SYSTEMTIME start_time, end_time;
+	
 	GetSystemTime(&start_time);
 	
 	for(i = 1; i <= (child_thread->square_size); i++)
@@ -68,7 +63,7 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 	}
 
 	GetSystemTime(&end_time);
-	child_thread->exce_time = (double)(end_time.wHour - start_time.wHour) * 3600 +  (double)(end_time.wMinute - end_time.wMinute) * 60 + (double)(end_time.wSecond - start_time.wSecond) + (double)(end_time.wMillisecond - start_time.wMillisecond) * 0.001;
+	child_thread->exce_time = (double)(end_time.wHour - start_time.wHour) * 3600 +  (double)(end_time.wMinute - end_time.wMinute) * 60 + (double)(end_time.wSecond - start_time.wSecond) + (double)(end_time.wMilliseconds - start_time.wMilliseconds) * 0.001;
 
 	return 0;
 	
@@ -88,16 +83,16 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 
 DWORD WINAPI create_parent_thread(LPVOID parent_void)
 {
-	PARENT_P *parent_thread = (*PARENT_P) parent_void;
+	PARENT_T *parent_thread = (PARENT_T*)parent_void;
 	int number_of_thread = parent_thread->threads_arg;
-	child_thread = (*CHILD_P) malloc((number_of_thread) * sizeof(CHILD_P));
 	HANDLE child[number_of_thread];
 	int i;
 	for(i = 0; i < number_of_thread; i++)
 	{
 		child_thread[i].square_size = parent_thread->size_args;
 		child_thread[i].count = 0;
-		child[i] = CreateThread (NULL, 0, (LPTHREAD_START_ROUTINE)create_child_thread, &child_thread[i], 0, NULL);
+		child_thread[i].number_of_thread = parent_thread->threads_arg;
+		child[i] = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_child_thread, &child_thread[i], 0, NULL);
 		if(child[i] == NULL)
 		{
 			printf("CreateThread function is not able to make thread for Child.");
@@ -105,7 +100,7 @@ DWORD WINAPI create_parent_thread(LPVOID parent_void)
 		}
 	}
 
-	Sleep((parent_thread->deadline_args) * 1000);
+	Sleep((parent_thread->deadline_arg) * 1000);
 
 	keep_running = false;
 
@@ -118,16 +113,19 @@ int main (int argc, char *argv[])
 {
        	if(argc != 4) 
 	{
-	       	printf("Invalid number of
-		argument, it should be 3 argument for threads, deadline and
-		size.");
+	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
 		return -1; 
 	}
 
-	int threads = atoi(argv[1]);
-	int deadline = atoi(argv[2]);
-	int size = atoi(argv[3]);
-	child_thread = (*CHILD_T) malloc((number_of_thread) * sizeof(CHILD_T));
+	int threads;
+	int deadline;
+	int size;
+
+	threads	= atoi(argv[1]);
+	deadline = atoi(argv[2]);
+	size = atoi(argv[3]);
+
+	child_thread = (CHILD_T*)malloc((threads) * sizeof(CHILD_T));
 
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
@@ -135,16 +133,20 @@ int main (int argc, char *argv[])
 		return -1;
 	}
 
-	PARENT_T dady_thread = {threads, deadline, size};
+	PARENT_T dady_thread = {threads_arg:threads, deadline_arg:deadline, size_args:size};
 
-	HANDLE parent_thread = CreateThread (NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, &dady_thread, 0, NULL);
+	HANDLE parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, &dady_thread, 0, NULL);
+
+	Sleep((deadline) * 1000);
+
+	keep_running = false;
 
 	if(parent_thread == NULL)
 	{
 		printf("CreateThread function is not able to make thread for parent.");
 		return -1;
 	}
-	
+
 	print_info();
 
 	return 0;
