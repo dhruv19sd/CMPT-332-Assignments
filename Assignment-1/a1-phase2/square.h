@@ -12,21 +12,22 @@
 #include <windows.h>
 #include <stdbool.h> 
 
-extern bool keep_running = false;
-
 typedef struct parent_thread_info
 {
 	int threads_arg;
 	int deadline_arg;
 	int size_args;
-}PTHREAD;
+}PARENT_T;
 
 typedef struct child_thread_info
 {
-	DWORD thread_id;
-	DWORD exce_time;
+	int thread_id;
+	int number_of_thread;
+	double exce_time;
 	int square_size;
-}CTHREAD;
+	int count;
+}CHILD_T;
 
 int Square (int N);
 
+void count_of_square(int thread_id);
