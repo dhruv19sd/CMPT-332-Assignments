@@ -12,8 +12,31 @@
 #include <square.h>
 #include <stdbool.h>
 
-extern bool keep_running = false;
+bool keep_running = true;
+CHILD_P *child_thread;
 
+void count_of_square(int thread_id)
+{
+	int i;
+	while(child_thread[i] != NULL)
+	{
+		if(child_thread[i].thread_id == thread_id)
+		{
+			child_thread[i].count++;
+		}
+		i++;
+	}
+}
+
+void print_info()
+{
+	int i;
+	while(child_thread[i] != NULL)
+	{
+		printf("Thread ID: %d		Execution Time: %f		Number of Invocations: %d", child_thread[i].thread_id, child_thread[i].exce_time, child_thread[i].count);
+		i++;
+	}
+}
 
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
@@ -30,21 +53,61 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 		return -1;
 	}
 	*/
+	CHILD_T *child_thread = (*CHILD_T) child_void;
+	child_thread->thread_id = (int)GetCurrentThreadId();
+	int i;
+	SYSTEMTIME start_time, end_time;
+	GetSystemTime(&start_time);
+	
+	for(i = 1; i <= (child_thread->square_size); i++)
+	{
+		if(keep_running)
+		{
+			Square(i);
+		}
+	}
+
+	GetSystemTime(&end_time);
+	child_thread->exce_time = (double)(end_time.wHour - start_time.wHour) * 3600 +  (double)(end_time.wMinute - end_time.wMinute) * 60 + (double)(end_time.wSecond - start_time.wSecond) + (double)(end_time.wMillisecond - start_time.wMillisecond) * 0.001;
+
 	return 0;
 	
 }
 
-DWORD WINAPI create_parent_thread(LPVOID parent_void)
-{
 	/*PTHREAD *pthread = (*PTHREAD) parent_void;
 	* Now we are making array of child thread and the size of array is
 	* p_thread->thread which is taken from the user.
 	* Creating CTHREAD array.
 	*Now we can create thread_id using inbuilt function of windows.h GetCurrentThreadId() and assign uniqe thread_id to each child through given CTHREAD array
 	*Using for loop we are going to make child thread using CreateThread() function until thread limit reached.
-	*Sleep until deadline.
+	*Sleep until deadline.		printf("CreateThread function is not able to make thread for parent.");
+		return -1;
+
 	*and close the child thread using CloseHandle() function.
 	*/
+
+DWORD WINAPI create_parent_thread(LPVOID parent_void)
+{
+	PARENT_P *parent_thread = (*PARENT_P) parent_void;
+	int number_of_thread = parent_thread->threads_arg;
+	child_thread = (*CHILD_P) malloc((number_of_thread) * sizeof(CHILD_P));
+	HANDLE child[number_of_thread];
+	int i;
+	for(i = 0; i < number_of_thread; i++)
+	{
+		child_thread[i].square_size = parent_thread->size_args;
+		child_thread[i].count = 0;
+		child[i] = CreateThread (NULL, 0, (LPTHREAD_START_ROUTINE)create_child_thread, &child_thread[i], 0, NULL);
+		if(child[i] == NULL)
+		{
+			printf("CreateThread function is not able to make thread for Child.");
+			return -1;
+		}
+	}
+
+	Sleep((parent_thread->deadline_args) * 1000);
+
+	keep_running = false;
 
 	return 0;
 }
@@ -64,6 +127,7 @@ int main (int argc, char *argv[])
 	int threads = atoi(argv[1]);
 	int deadline = atoi(argv[2]);
 	int size = atoi(argv[3]);
+	child_thread = (*CHILD_T) malloc((number_of_thread) * sizeof(CHILD_T));
 
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
@@ -80,6 +144,9 @@ int main (int argc, char *argv[])
 		printf("CreateThread function is not able to make thread for parent.");
 		return -1;
 	}
+	
+	print_info();
+
 	return 0;
 }
 
