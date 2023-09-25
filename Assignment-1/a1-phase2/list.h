@@ -1,5 +1,5 @@
 /*
- * A1-Phase1
+ * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -21,7 +21,7 @@ typedef struct node
 	struct node *next;
 	struct node *prev;
 
-}NODE;
+}NODE;  
 
 typedef struct
 {
@@ -32,9 +32,8 @@ typedef struct
  }LIST;
 
 
-/*LIST list[MAX_LIST];
-NODE node[MAX_NODE];*/
-
+LIST list[MAX_LIST];
+NODE node[MAX_NODE];
 
 LIST *ListCreate ();
 int ListCount (LIST *list);
