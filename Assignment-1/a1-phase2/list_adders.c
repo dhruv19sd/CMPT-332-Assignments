@@ -20,6 +20,10 @@
  */
 
 int flag, node_index, list_index;
+LIST *list_pool = NULL;
+NODE *node_pool = NULL;
+LIST *new_list = NULL;
+NODE *new_node = NULL;
 flag = 1;
 
 LIST *ListCreate ()
@@ -30,15 +34,43 @@ LIST *ListCreate ()
 		list_index = 1;
 		flag = 0;
 	}
-	//LIST *new_list = list + sizeof(LIST)*list_index;
-
-	LIST *new_list = &list;
-
-	if (new_list == NULL)
+	
+	if(list_pool == NULL)
 	{
-		printf("Error in procedure ListCreate: invalid parameter");
-		return NULL;
+		list_pool = (LIST*)malloc(MAX_LIST * sizeof(LIST));
+		if (list_pool == NULL)
+		{
+			return NULL;
+		}
 	}
+	
+	
+	
+	if(node_pool == NULL)
+	{
+		node_pool = (NODE*)malloc(MAX_NODE * sizeof(NODE));
+		if (node_pool == NULL)
+		{
+			return NULL;
+		}
+	}
+
+	int i = 0;
+	while (&list_pool[i] != NULL)
+	{
+		i++;
+	}
+	
+	new_list = &list_pool[i];
+	i = 0;
+
+	while (&node_pool[i] != NULL)
+	{
+		i++;
+	}
+
+	new_node = &node_pool[i];
+
 	new_list->head = NULL;
 	new_list->tail = NULL;
 	new_list->current_node = NULL;
@@ -59,7 +91,7 @@ LIST *ListCreate ()
 int ListAdd (LIST *list, void* item)
 {
 	//NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = &node;
+	NODE *new_node = &node_pool;
 	new_node->item = item;
 
 	/* Check if list is empty */ 
@@ -111,7 +143,7 @@ int ListAdd (LIST *list, void* item)
 int ListInsert (LIST *list, void* item)
 {
 	//NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = &node;
+	NODE *new_node = &node_pool;
 	new_node->item = item;
 
 	/* Check if the list is empty */ 
@@ -161,7 +193,7 @@ int ListInsert (LIST *list, void* item)
 int ListAppend (LIST *list, void* item)
 {
 	//NODE *new_node = node + sizeof(NODE)*node_index
-	NODE *new_node = &node;
+	NODE *new_node = &node_pool;
 	new_node->item = item;
 
 	/* Check if the list is empty */
@@ -205,7 +237,7 @@ int ListPrepend (LIST *list, void* item)
 	NODE node;
 
         //NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = node + (sizeof(NODE)*node_index);
+	NODE *new_node = &node_pool;
 	new_node->item = item;
 
 	/* Check if the list is empty */
