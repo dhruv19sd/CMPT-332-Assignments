@@ -18,9 +18,20 @@
  * This function makes a new, empty list and returns its reference on success.
  * It returns a NULL pointer on failure, otherwise it return new_list.
  */
+
+int flag, node_index, list_index;
+flag = 1;
+
 LIST *ListCreate ()
 {
-	//LIST new_list = {NULL,NULL,NULL,0};
+	if (flag == 1)
+	{
+		node_index = 1;
+		list_index = 1;
+		flag = 0;
+	}
+	//LIST *new_list = list + sizeof(LIST)*list_index;
+
 	LIST *new_list = &list;
 
 	if (new_list == NULL)
@@ -32,6 +43,8 @@ LIST *ListCreate ()
 	new_list->tail = NULL;
 	new_list->current_node = NULL;
 	new_list->size = 0;
+	list_index += 1;
+	
 	return new_list;
 }
 
@@ -45,10 +58,9 @@ LIST *ListCreate ()
 									
 int ListAdd (LIST *list, void* item)
 {
+	//NODE *new_node = node + sizeof(NODE)*node_index;
 	NODE *new_node = &node;
 	new_node->item = item;
-
-	/*NODE *new_node = new_node->item;*/
 
 	/* Check if list is empty */ 
 	if (list == NULL)
@@ -83,6 +95,7 @@ int ListAdd (LIST *list, void* item)
 
 	list->current_node = new_node;
 	list->size++;
+	node_index += 1;
 
 	return 0;
 }
@@ -97,8 +110,10 @@ int ListAdd (LIST *list, void* item)
  */
 int ListInsert (LIST *list, void* item)
 {
+	//NODE *new_node = node + sizeof(NODE)*node_index;
 	NODE *new_node = &node;
 	new_node->item = item;
+
 	/* Check if the list is empty */ 
 	if (list == NULL) 
 	{                                                               										
@@ -132,6 +147,7 @@ int ListInsert (LIST *list, void* item)
 
 	list->current_node = new_node;
 	list->size++;
+	node_index += 1;
 
 	return 0;
 }
@@ -144,8 +160,10 @@ int ListInsert (LIST *list, void* item)
  */
 int ListAppend (LIST *list, void* item)
 {
+	//NODE *new_node = node + sizeof(NODE)*node_index
 	NODE *new_node = &node;
 	new_node->item = item;
+
 	/* Check if the list is empty */
         if (list == NULL)
         {
@@ -171,6 +189,7 @@ int ListAppend (LIST *list, void* item)
 	
 	list->current_node = new_node;
 	list->size++;
+	node_index += 1;
 
 	return 0;
 }
@@ -183,8 +202,12 @@ int ListAppend (LIST *list, void* item)
  */
 int ListPrepend (LIST *list, void* item)
 {
-        NODE *new_node = &node;
+	NODE node;
+
+        //NODE *new_node = node + sizeof(NODE)*node_index;
+	NODE *new_node = node + (sizeof(NODE)*node_index);
 	new_node->item = item;
+
 	/* Check if the list is empty */
         if (list == NULL)
         {	
@@ -210,6 +233,7 @@ int ListPrepend (LIST *list, void* item)
 	
 	list->current_node = new_node;
 	list->size++;
+	node_index += 1;
 
 	return 0;
 }

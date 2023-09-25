@@ -33,6 +33,9 @@ int main( int argc, char *argv[] )
 	int data1 = 1;
 	int data2 = 2;
 	int data3 = 3;
+	int data4 = 4;
+	int data5 = 5;
+	int data6 = 6;
 
 	ListAdd(my_list, &data1);
 	ListAdd(my_list, &data3); 
@@ -53,9 +56,8 @@ int main( int argc, char *argv[] )
 	/*************************************************************************/
 
 	/* ListInsert Testing */
-	int data4 = 4;
 
-	my_list->current_node = list->head;
+	my_list->current_node == my_list->head;
 	ListInsert(my_list,&data4);
 
 	/* Item is added to the start*/
@@ -75,7 +77,6 @@ int main( int argc, char *argv[] )
 	/*************************************************************************/	
 
 	/* ListAppend Testing */
-	int data5 = 5;
 
 	ListAppend(my_list,&data4);
 
@@ -97,7 +98,6 @@ int main( int argc, char *argv[] )
 	/*************************************************************************/
 	
 	/* ListPrepend Testing */
-	int data6 = 6;
 
 	ListPrepend(my_list,&data6);
 
@@ -118,17 +118,8 @@ int main( int argc, char *argv[] )
     	}
 
 
-        /*LIST *list1 = ListCreate();
-	LIST *list2 = ListCreate();
-	struct node *head_value;	
-	head_value = &(list1->head);
-	void *item_value;
-	item_value = &(head_value->item);
-	ListAdd (list1, (void *)0);
-	ListAdd (list1, item_value); 
-	ListInsert (list1, item_value); 
-	ListAppend (list1, item_value); 
-	ListPrepend (list1, item_value); 
+        LIST *list1 == ListCreate();
+	LIST *list2 == ListCreate();	 
 	ListConcat (list1, list2);
 	ListCount(list1);
 	ListFirst(list1);

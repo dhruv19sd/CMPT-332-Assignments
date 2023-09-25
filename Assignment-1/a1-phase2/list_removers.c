@@ -11,7 +11,7 @@
 
 #include<stdio.h>
 #include<stdlib.h>
-
+										
 #include "list.h"
 																			
 /*
@@ -67,3 +67,21 @@ void *ListTrim (LIST *list)
 		return list->tail->item;
 	}
 }
+
+
+/*
+ * This function adds list2 to the end of list1. The current pointer is set to 
+ * the current pointer of list1. List2 no longer exists after the operation.
+ */
+void ListConcat (LIST *list1, LIST *list2)
+{
+	if (list1 == NULL || list2 == NULL)
+        {
+                printf("Error in procedure ListConcat: invalid parameter list\n\n");
+        }
+        else
+        {
+		printf("Got to procedure ListConcat\n\n");
+	}
+}
+

@@ -49,6 +49,8 @@ the first, last and current node in the list.
 
 In list_adders.c file, we will implement the following functions:
 
+
+
 1. int ListAdd(LIST *list, void* item)
 
 - This function adds an item to a linked list just before the current item and 
@@ -150,64 +152,94 @@ In list_movers.c file, we will implement the following functions:
 
 1. int ListCount (LIST *list)
 
-- This function counts the number of items in list. If the list is empty or
-  doesn't exist, it returns -1; otherwise, it returns 0.
+- This function returns the number of items in the list. If the list is invalid, 
+  it prints an error message and returns -1. Otherwise, it returns 0. This function
+  helps to determine how many items are in the list.
 
 2. void *ListFirst (LIST *list)
 
-- This function returns the first item in a list and sets it as the current 
-  item. If the list is empty or doesn't exist, it returns NULL.
+- This function returns a pointer to the first item in the list and makes it the 
+  current item. If the list is invalid, it prints an error message and returns NULL.
+  Otherwise, it returns the first item. This function is used to set the current 
+  position to the beginning of the list.
 
 3. void *ListLast (LIST *list)
 
-- This function returns returns the last item in the list and sets it as the 
-  current item.
+- This function returns a pointer to the last item in the list and makes it the 
+  current item. If the list is invalid, it prints an error message and returns NULL. 
+  Otherwise, it returns the last item. It is useful for moving the current position 
+  to the end of the list.
 
 4. void *ListNext (LIST *list)
 
 - This function advances the current node in the list by one and returns a
   pointer to the new current item. This function returns NULL if the current 
-  item is already at the end of the list.  
+  item is already at the end of the list. It is used to move the current position 
+  forward in the list. 
 
 5. void *ListPrev (LIST *list)
 
 - This function moves the current item backward in the list by one and returns
-  the new current item. If the current item is already at the start of the list  or the list is empty, it returns NULL.
+  the new current item. If the current item is already at the start of the list
+  or the list is empty, it returns NULL. It is used to move the current position 
+  backward in the list.
 
 6. void *ListCurr (LIST *list)
 
 - This function simply returns the current item in the list. If the list is 
-  empty or doesn't exist, it returns NULL.
+  empty or doesn't exist, it returns NULL.It is used to access the item at the 
+  current position.
 
 7. void *ListSearch (LIST *list, int (*comparator)(void*, void*), void*
    comparisonArg) 
 
-- This function searches for an item in the list starting from the current item  and moving forward. If a match is found or the end of the list is reached, it  returns the current item. If the list is empty or doesn't exist, it returns 
-  NULL.
+- This function searches for an item in the list starting from the 
+  current item andmoving forward. If a match is found or the end of the list 
+  is reached, it  returns the current item. If the list is empty or doesn't 
+  exist, it returns NULL.
 
-Each function also checks if the provided list is valid (not NULL) and prints 
-an error message if there are invalid arguements.
+Each function also checks if the provided list is valid and prints an error message
+if there are invalid arguements.
 
 ********************** list_removers.c **********************
 
-In list_removers.c file, we will implement functions such as ListRemove,
-ListFree and ListTrim. 
+In list_removers.c file, we will implement the following functions: 
 
--The ListRemove() function will return the current item and take it off from the
-list and will make the next item in the list the current one.  -The ListFree()
-function will delete the list. It also has itemFree which is a pointer to a
-routine that frees an item.  -The ListTrim() function returns the last item in
-the list and removes it from the list. After this operation, the current pointer
-will be set to the new last item in the list. 
+1. void *ListRemove (LIST *list)
 
-However, each function will check for the correct type and range of parameter
-values and will print an error message if the interface rules have been broken
-by the user. 
+- This function removes the current item from the list and returns it while also
+  making the next item in the list the new current item. If the list is empty, it 
+  prints an error message. This function is used to traverse and extract items from 
+  the list.
+
+2. void ListFree (LIST *list, void (*itemFree))
+
+- This function is used to delete the entire list. It takes an additional argument,
+  itemFree, which is a function to free individual items in the list. If the list or 
+  the itemFree function is empty, it prints an error message. This function ensures 
+  that memory is properly released when you're done with the list. 
+
+3. void *ListTrim (LIST *list)
+
+- This function removes the last item from the list, setting the current pointer to
+  the new last item in the list. It returns the removed item. If the list is empty, 
+  it prints an error message. This function is used to extract and process items from 
+  the end of the list.
+
+4. void ListConcat (LIST *list1, LIST *list2)
+
+- This function combines two lists, where list2 is appended to the end of list1. The 
+  current pointer of list1 is set to its original position. After this operation,list2 
+  no longer exists. If either list1 or list2 is invalid, it prints an error message. 
+  This function helps to merge two lists together.
+
+Each function also checks if the provided list is valid and prints an error message 
+if there are invalid arguements.
 
 
-********************** mytest.c **********************
+********************** mytestlist.c **********************
 
-Finally, the mytest.c file will contain some tests for each function and we will
+Finally, the mytestlist.c file will contain some tests for each function and we will
 ensure that our functions work correctly, finds and reports errors, and to make
 sure that the existing parts of the program still work as they should after
 every change or update.
