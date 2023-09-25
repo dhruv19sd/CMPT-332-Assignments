@@ -22,6 +22,7 @@ typedef struct parent_thread_info
 typedef struct child_thread_info
 {
 	int thread_id;
+	int number_of_thread;
 	double exce_time;
 	int square_size;
 	int count;
@@ -29,3 +30,4 @@ typedef struct child_thread_info
 
 int Square (int N);
 
+void count_of_square(int thread_id);
