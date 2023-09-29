@@ -49,8 +49,6 @@ the first, last and current node in the list.
 
 In list_adders.c file, we will implement the following functions:
 
-
-
 1. int ListAdd(LIST *list, void* item)
 
 - This function adds an item to a linked list just before the current item and 

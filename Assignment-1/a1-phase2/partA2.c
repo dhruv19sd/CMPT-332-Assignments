@@ -47,7 +47,11 @@ void print_info()
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
 	int i;
+<<<<<<< HEAD
 	CHILD_T *child_thread = (CHILD_T*)child_void;
+=======
+	CHILD_T child_thread = (CHILD_T)child_void;
+>>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e
 	child_thread->thread_id = (int)GetCurrentThreadId();
 
 	SYSTEMTIME start_time, end_time;
@@ -72,7 +76,11 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 
 DWORD WINAPI create_parent_thread(LPVOID parent_void)
 {
+<<<<<<< HEAD
 	PARENT_T *parent_thread = (PARENT_T*)parent_void;
+=======
+	PARENT_T parent_thread = (PARENT_T)parent_void;
+>>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e
 	int number_of_thread = parent_thread->threads_arg;
 	PID child[number_of_thread];
 	int i;
@@ -139,5 +147,9 @@ int main (int argc, char *argv[])
 	print_info();
 
 	return 0;
+<<<<<<< HEAD
 }
 +
+=======
+}
+>>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e

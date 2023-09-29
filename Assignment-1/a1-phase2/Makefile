@@ -1,5 +1,4 @@
-
-#A1-Phase1
+#A1-Phase2
 #Group 10
 #Name: Vidhi Dhorajia, Dhruv Dalwadi
 #NSID: ojk162, pzd905
@@ -12,7 +11,7 @@ OS= $(shell uname -s)
 AVAILABLE_FILE=
 
 ifeq ($(OS), Linux)
-	AVAILABLE_FILE = mytestlist
+	AVAILABLE_FILE = mytestlist partA2
 else
 	AVAILABLE_FILE = partA1
 endif
@@ -25,10 +24,8 @@ mytestlist: main.o liblist.a
 list_adders.o: list_adders.c list.h
 	${CC} ${CFLAG} -I. -o list_adders.o -c list_adders.c
 
-
 list_removers.o: list_removers.c list.h
 	${CC} ${CFLAG} -I. -o list_removers.o -c list_removers.c
-
 
 list_movers.o: list_movers.c list.h
 	${CC} ${CFLAG} -I. -o list_movers.o -c list_movers.c
@@ -39,23 +36,20 @@ main.o: mytestlist.c list.h
 liblist.a: list_adders.o list_movers.o list_removers.o
 	ar -c -r -s liblist.a list_adders.o list_movers.o list_removers.o
 
-
-
 partA1: partA1.o square.o
 	${CC} ${CFLAG} -I. -o partA1 partA1.o square.o
 
 partA1.o: partA1.c square.h
-<<<<<<< HEAD
-	${CC} ${CFLAG} -I. -o partA1.o partA1.c
-
-square.o: square.c square.h
-	${CC} ${CFLAG} -I. -o square.o square.c
-=======
-	${CC} ${CFLAG} -I. -c -o partA1.o partA1.c 
+	${CC} ${CFLAG} -I. -c -o partA1.o partA1.c
 
 square.o: square.c square.h
 	${CC} ${CFLAG} -I. -c -o square.o square.c
->>>>>>> 5196df683910787abc36ff5c873700a36219138d
+
+partA2: partA2.o square.o
+	${CC} ${CFLAG} -I. -o partA2 partA2.o square.o
+
+partA2.o: partA2.c square.h
+	${CC} ${CFLAG} -I. -c -o partA2.o partA2.c
 
 
 clean:

@@ -57,7 +57,7 @@ int main( int argc, char *argv[] )
 
 	/* ListInsert Testing */
 
-	my_list->current_node == my_list->head;
+	my_list->current_node = my_list->head;
 	ListInsert(my_list,&data4);
 
 	/* Item is added to the start*/
@@ -78,7 +78,7 @@ int main( int argc, char *argv[] )
 
 	/* ListAppend Testing */
 
-	ListAppend(my_list,&data4);
+	ListAppend(my_list,&data5);
 
 	/* Item is added to the end*/
 	if (my_list->size == 5 &&
@@ -118,8 +118,8 @@ int main( int argc, char *argv[] )
     	}
 
 
-        LIST *list1 == ListCreate();
-	LIST *list2 == ListCreate();	 
+        LIST *list1 = ListCreate();
+	LIST *list2 = ListCreate();	 
 	ListConcat (list1, list2);
 	ListCount(list1);
 	ListFirst(list1);
@@ -127,10 +127,8 @@ int main( int argc, char *argv[] )
 	ListNext(list1);
 	ListPrev(list1);
 	ListCurr(list1);
-	ListSearch(list1, 0, item_value);
 	ListRemove(list1);
-	ListFree(list1, item_value);
-	ListTrim(list1);*/
+	ListTrim(list1);
 	
 	return 0;
 }

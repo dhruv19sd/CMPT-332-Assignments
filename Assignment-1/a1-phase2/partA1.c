@@ -44,6 +44,7 @@ void print_info()
 	printf("\nThread Successfully executed :)");
 }
 
+
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
 	int i;
@@ -69,17 +70,6 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 	
 }
 
-	/*PTHREAD *pthread = (*PTHREAD) parent_void;
-	* Now we are making array of child thread and the size of array is
-	* p_thread->thread which is taken from the user.
-	* Creating CTHREAD array.
-	*Now we can create thread_id using inbuilt function of windows.h GetCurrentThreadId() and assign uniqe thread_id to each child through given CTHREAD array
-	*Using for loop we are going to make child thread using CreateThread() function until thread limit reached.
-	*Sleep until deadline.		printf("CreateThread function is not able to make thread for parent.");
-		return -1;
-
-	*and close the child thread using CloseHandle() function.
-	*/
 
 DWORD WINAPI create_parent_thread(LPVOID parent_void)
 {
@@ -106,7 +96,6 @@ DWORD WINAPI create_parent_thread(LPVOID parent_void)
 
 	return 0;
 }
-
 
 
 int main (int argc, char *argv[]) 
