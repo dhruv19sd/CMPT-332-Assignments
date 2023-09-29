@@ -1,0 +1,101 @@
+/*
+ * A1-Phase2
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+
+********************** Assignment Overview **********************
+
+- In part A of the assignment, we are writing a WINDOWS program that creates
+  multiple threads that each perform the same function (compute squares of
+  positive integers) in parallel until a deadline, without synchronization between
+  the processes/threads of any kind. 
+- The program will take three command-line arguements: the number of child
+  threads (threads), the deadline (deadline) and the maximum integer (size). We
+  will also use Win32 System calls: CreateThread(), GetSystemTime(), and Sleep().
+
+
+********************** Functionalities of Threads **********************
+
+- There are some functionalities for each thread which is listed below:
+
+1) Parent thread functionality:
+
+- Create M child threads using CreateThread().
+- The parent thread should then sleep until the deadline(using Sleep()).
+- If the deadline occurs before all children complete, inform the child threads
+  that they should exit. We will do this with an approach that if the deadline
+  has passed, the parent sets a global variable named something like keepRunning
+  to have the value FALSE. The child threads would read this variable each time
+  Square() is called from the main loop of the thread that calls Square().
+
+2) Child thread functionality:
+
+- Once these are created, each child then executes a procedure to calculate (but
+  not print out) the squares of each of the first numSquares positive integers
+  in a loop. 
+- It must also count the number of times it is invoked. We will use this
+  algorithm to compute Square(N): 
+	int Square(N) 
+	{ 
+		if (N == 0) return (0); 
+		returN (Square (N-1) + N + N - 1); 
+	}
+- One such example invocation is partA1 4 3 200. This creates 4 child threads,
+  and has each thread compute Square(1), Square(2), Square(3) ... Square(200)
+  with a deadline of 3 seconds from the time the parent thread starts running.
+- Upon exit, each child should print the following: 
+a) elapsed real time since the child began(using GetSystemTime())
+b) number of invocations of the Square() procedure by the current thread. 
+- We will do this by using a global array of counters, indexed by a parameter
+  (threadId) passed to the thread upon creation. So, the parent and child threads
+  then both have access to this counter.
+
+
+********************** Psudocode **********************
+
+void count_of_square(int thread_id)
+{
+	/* Retrieve the current thread's ID as a parameter, then cross-reference 
+	 * it with the thread IDs stored in the child_thread_info structure. If a 
+	 * match is found, increment the corresponding count by 1.
+	 */
+}
+
+void print_info()
+{
+	/* print info is printing all excecuted child thread with their id, excecution 
+	 * time and how many time square function called (counter).
+	 */
+}
+
+
+DWORD WINAPI create_child_thread(LPVOID child_void)
+{
+	/* executes a procedure to calculate the squares of each of the first numSquares
+	 * positive integers.
+	 * Upon exit, each child prints elapsed real time and number of invocations of the
+	 * square().
+	 */
+}
+
+DWORD WINAPI create_parent_thread(LPVOID parent_void)
+{
+	/* created child_thread using CreateThread
+	 * it then sleeps until the deadline
+	 * if deadline occurs before children completes, inform the child threads to exit.
+	 */
+}
+
+int main (int argc, char *argv[]) 
+{
+	/* Creating parent thread and testing implemented functions */
+}
+
+
+
