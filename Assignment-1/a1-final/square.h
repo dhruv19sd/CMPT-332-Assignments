@@ -9,7 +9,6 @@
  *
  */
 #include <stdio.h>
-#include <windows.h>
 #include <stdbool.h> 
 
 typedef struct parent_thread_info
