@@ -9,6 +9,8 @@ CC=gcc
 CFLAG= -std=gnu90 -Wall -Wextra -pedantic -g
 OS= $(shell uname -s)
 AVAILABLE_FILE=
+FILEPATH= /student/cmpt332/pthreads
+LINUX_PATH= /lib/Linuxx86_64
 
 ifeq ($(OS), Linux)
 	AVAILABLE_FILE = mytestlist partA2
@@ -45,12 +47,13 @@ partA1.o: partA1.c square.h
 square.o: square.c square.h
 	${CC} ${CFLAG} -I. -c -o square.o square.c
 
-partA2: partA2.o square.o
-	${CC} ${CFLAG} -I. -o partA2 partA2.o square.o
+partA2: partA2.o square_a2.o
+	${CC} ${CFLAG} -I${FILEPATH} -I. -o partA2 partA2.o square_a2.o -L${FILEPATH}${LINUX_PATH} -lpthreads -z noexecstack
 
 partA2.o: partA2.c square.h
-	${CC} ${CFLAG} -I. -c -o partA2.o partA2.c
+	${CC} ${CFLAG} -I${FILEPATH} -I. -c -o partA2.o partA2.c
 
-
+square_a2.o: square_a2.c square.h
+	${CC} ${CFLAG} -I. -c -o square_a2.o square_a2.c
 clean:
-	rm -f *.o mytestlist liblist.a partA1
+	rm -f *.o mytestlist liblist.a partA1 partA2
