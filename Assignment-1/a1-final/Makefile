@@ -13,7 +13,7 @@ FILEPATH= /student/cmpt332/pthreads
 LINUX_PATH= /lib/Linuxx86_64
 
 ifeq ($(OS), Linux)
-	AVAILABLE_FILE = mytestlist partA2
+	AVAILABLE_FILE = partA2 mytestlist
 else
 	AVAILABLE_FILE = partA1
 endif
