@@ -48,17 +48,18 @@ void print_info()
 		printf("Number of Invocations: %d \n", child_thread[i].count);
 	}
 
-	printf("\nThread Successfully executed :)");
+	printf("\nThreads Successfully executed :)");
 }
 
 
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
 	int i;
-	CHILD_T *child_thread = (CHILD_T*)child_void;
-	child_thread->thread_id = (int)GetCurrentThreadId();
-
 	SYSTEMTIME start_time, end_time;
+	CHILD_T *child_thread;
+
+       	child_thread = (CHILD_T*)child_void;
+	child_thread->thread_id = (int)GetCurrentThreadId();
 	
 	GetSystemTime(&start_time);
 	
@@ -80,10 +81,14 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 
 DWORD WINAPI create_parent_thread(LPVOID parent_void)
 {
-	PARENT_T *parent_thread = (PARENT_T*)parent_void;
-	int number_of_thread = parent_thread->threads_arg;
-	HANDLE child[number_of_thread];
-	int i;
+	PARENT_T *parent_thread;
+	int number_of_thread, i;
+	HANDLE *child;
+
+	parent_thread = (PARENT_T*)parent_void;
+	number_of_thread = parent_thread->threads_arg;
+	child = (HANDLE*)malloc(number_of_thread * sizeof(HANDLE)) ;
+
 	for(i = 0; i < number_of_thread; i++)
 	{
 		child_thread[i].square_size = parent_thread->size_args;
@@ -107,21 +112,24 @@ DWORD WINAPI create_parent_thread(LPVOID parent_void)
 
 int main (int argc, char *argv[]) 
 {
+
+	int threads;
+	int deadline;
+	int size;
+	PARENT_T *dady_thread;
+	HANDLE parent_thread; 
        	if(argc != 4) 
 	{
 	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
 		return -1; 
 	}
 
-	int threads;
-	int deadline;
-	int size;
-
 	threads	= atoi(argv[1]);
 	deadline = atoi(argv[2]);
 	size = atoi(argv[3]);
 
 	child_thread = (CHILD_T*)malloc((threads) * sizeof(CHILD_T));
+	dady_thread = (PARENT_T*)malloc(sizeof(PARENT_T));
 
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
@@ -129,9 +137,11 @@ int main (int argc, char *argv[])
 		return -1;
 	}
 
-	PARENT_T dady_thread = {threads_arg:threads, deadline_arg:deadline, size_args:size};
+	dady_thread->threads_arg = threads;
+       	dady_thread->deadline_arg = deadline;
+       	dady_thread->size_args = size;
 
-	HANDLE parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, &dady_thread, 0, NULL);
+	parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, dady_thread, 0, NULL);
 
 	Sleep((deadline) * 1000);
 
