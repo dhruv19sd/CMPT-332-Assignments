@@ -15,6 +15,13 @@
 bool keep_running = true;
 CHILD_T *child_thread;
 
+int thread_id()
+{
+	int thread_id;
+	thread_id = (int)GetCurrentThreadId();
+	return thread_id;
+}
+
 void count_of_square(int thread_id)
 {
 	int i;
