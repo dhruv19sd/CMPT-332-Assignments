@@ -40,6 +40,7 @@ void print_info()
 {
 	int i;
 	int thread = child_thread[0].number_of_thread;
+	
 	for(i = 0; i < thread; i++)
 	{
 		printf("%d) \n", i+1);
@@ -52,10 +53,10 @@ void print_info()
 PROCESS create_child_thread(void* child_void)
 {
 	int i;
-	CHILD_T *child_thread = (CHILD_T*)child_void;
-	child_thread->thread_id = (int)MyPid();
-
 	double start_time, end_time;
+	CHILD_T *child_thread;
+	child_thread = (CHILD_T*)child_void;
+	child_thread->thread_id = (int)MyPid();
 	
 	start_time = Time();
 	
@@ -76,39 +77,44 @@ PROCESS create_parent_thread(void* parent_void)
 {
 	PARENT_T *parent_thread = (PARENT_T*)parent_void;
 	int number_of_thread = parent_thread->threads_arg;
-	PID child[number_of_thread];
+	PID *child;
 	int i;
+	
+	child = (PID*)malloc(number_of_thread * sizeof(PID));
 	for(i = 0; i < number_of_thread; i++)
 	{
 		child_thread[i].square_size = parent_thread->size_args;
 		child_thread[i].count = 0;
 		child_thread[i].number_of_thread = parent_thread->threads_arg;
-		child[i] = Create((void(*)())create_child_thread, 10000,"child_thread", (void *)&child_thread[i], NORM, USR);
+		child[i] = Create((void(*)())create_child_thread, 10000,"child_thread", &child_thread[i], NORM, USR);
 		if(child[i] == PNUL)
 		{
 			printf("CreateThread function is not able to make thread for Child.");
-			return -1;
+			exit(1);
 		}
 	}
 
-	Sleep((parent_thread->deadline_arg));
+	Sleep((parent_thread->threads_arg)*1000);
 
 	keep_running = false;
 
-	return 0;
+	print_info();
 }
 
-int mainp (int argc, char *argv[]) 
+void mainp (int argc, char *argv[]) 
 {
-       	if(argc != 4) 
-	{
-	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
-		return -1; 
-	}
-
 	int threads;
 	int deadline;
 	int size;
+	PARENT_T *dady_thread;	
+	PID parent_thread;
+
+
+       	if(argc != 4) 
+	{
+	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
+		exit(1); 
+	}
 
 	threads	= atoi(argv[1]);
 	deadline = atoi(argv[2]);
@@ -119,20 +125,21 @@ int mainp (int argc, char *argv[])
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
 		printf("Something wrong with command line perameter. One of the perameter is negative number.");
-		return -1;
+		exit(1);
 	}
 
-	PARENT_T dady_thread = {threads, deadline,size};
+	dady_thread  = (PARENT_T*)malloc(sizeof(PARENT_T));
+	dady_thread->threads_arg = threads;
+	dady_thread->deadline_arg = deadline;
+	dady_thread->size_args = size;
+	
 
-	PID parent_thread = Create((void(*)())create_parent_thread, 10000, "parent_thread", (void *)&dady_thread, HIGH, USR);
+	parent_thread = Create((void(*)())create_parent_thread, 16000, "parent_thread", dady_thread, HIGH, USR);
 
-	keep_running = false;
 
 	if(parent_thread == PNUL)
 	{
 		printf("CreateThread function is not able to make thread for parent.");
-		return -1;
+		exit(1);
 	}
-	print_info();
-	return 0;
 }
