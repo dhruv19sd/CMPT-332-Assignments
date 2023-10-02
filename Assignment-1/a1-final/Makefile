@@ -47,8 +47,8 @@ partA1.o: partA1.c square.h
 square.o: square.c square.h
 	${CC} ${CFLAG} -I. -c -o square.o square.c
 
-partA2: partA2.o square_a2.o
-	${CC} ${CFLAG} -I${FILEPATH} -I. -o partA2 partA2.o square_a2.o -L${FILEPATH}${LINUX_PATH} -lpthreads -z noexecstack
+partA2: partA2.o square.o
+	${CC} ${CFLAG} -I${FILEPATH} -I. -o partA2 partA2.o square.o -L${FILEPATH}${LINUX_PATH} -lpthreads -z noexecstack
 
 partA2.o: partA2.c square.h
 	${CC} ${CFLAG} -I${FILEPATH} -I. -c -o partA2.o partA2.c
