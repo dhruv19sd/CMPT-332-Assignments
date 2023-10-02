@@ -15,6 +15,13 @@
 
 bool keep_running = true;
 CHILD_T *child_thread;
+
+int thread_id()
+{
+	int thread_id = MyPid();
+	return thread_id;
+}
+
 void count_of_square(int thread_id)
 {
 	int i;
@@ -118,12 +125,6 @@ int mainp (int argc, char *argv[])
 	PARENT_T dady_thread = {threads, deadline,size};
 
 	PID parent_thread = Create((void(*)())create_parent_thread, 10000, "parent_thread", (void *)&dady_thread, HIGH, USR);
-
-	if(Sleep(deadline) == -1)
-	{
-		printf("Out of Range!");
-		return -1;
-	}
 
 	keep_running = false;
 
