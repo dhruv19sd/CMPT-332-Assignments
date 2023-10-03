@@ -10,13 +10,12 @@ on the pipe to the parent, and exit; the parent should read the byte from the ch
 #include "kernel/stat.h"
 #include "user/user.h"
 
-int 
-main(int argc, char *argv[])
+int main(int argc, char *argv[])
 {
 	int p[2];	// pipe array
 	int pid;	// process id
-	char *buf[1];	// buffer
-4
+	char buf[1];	// buffer
+
 	pipe(p);	
 
 	// fork
@@ -36,7 +35,7 @@ main(int argc, char *argv[])
 		{
 			printf("%d: received ping\n", getpid());
 
-			if (write(p[1], buf, 1))	// write to parent through child
+			if (write(p[1], "a", 1))	// write to parent through child
 			{
 				printf("Write succeeded\n");
 			}
@@ -65,7 +64,7 @@ main(int argc, char *argv[])
 
 		exit(0);
 	}
-	
+	return 0;
 }	
 
 
