@@ -8,9 +8,10 @@ on the pipe to the parent, and exit; the parent should read the byte from the ch
 
 #include "kernel/types.h"
 #include "kernel/stat.h"
-#include "user/users.h"
+#include "user/user.h"
 
-int main(int argc, char *argv[])
+int 
+main(int argc, char *argv[])
 {
 	int p1[2];	// pipe 1 (parent write, child read)(parent to child)
 	int p2[2];	// pipe 2 (child write, parent read)(child to parent)
@@ -49,6 +50,25 @@ int main(int argc, char *argv[])
 
 			exit(0);
 		}
+	}
+	else
+	{
+		//close(p1[0]);	// close read end of pipe 1
+		//close(p2[1]);	// close write end of pipe 2
+
+		// parent reads from child
+		if (read (p2[0], buf, 1))  //
+		{
+			printf("%d: received pong\n");
+		}
+		else
+		{
+			printf("Read failed\n");
+		}
+
+		exit(0);
+	}
+	
 }	
 
 
