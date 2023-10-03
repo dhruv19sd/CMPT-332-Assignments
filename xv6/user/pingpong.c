@@ -14,7 +14,6 @@ int main(int argc, char *argv[])
 {
 	int p[2];	// pipe array
 	int pid;	// process id
-	char buf[1];	// buffer
 
 	pipe(p);	
 
@@ -30,38 +29,27 @@ int main(int argc, char *argv[])
 
 	if(pid == 0)	
 	{
-		// child reads from parent
-		if (read(p[0], buf, 1))	
-		{
-			printf("%d: received ping\n", getpid());
+		char buf[1];
 
-			if (write(p[1], "a", 1))	// write to parent through child
-			{
-				printf("Write succeeded\n");
-			}
-			else
-			{
-				printf("Write failed\n");
-			}
+		read(p[0], buf, 1);
 
-			exit(0);
-		}
+		printf("%d: received ping\n", getpid());
+		
+		exit(0);
+
 	}
 	else
 	{
-		//close(p1[0]);	// close read end of pipe 1
-		//close(p2[1]);	// close write end of pipe 2
+		char buf[1];	// buffer
 
-		// parent reads from child
-		if (read (p[0], buf, 1))  //
-		{
-			printf("%d: received pong\n, getpid()");
-		}
-		else
-		{
-			printf("Read failed\n");
-		}
+		write(p[1], "a", 1);
 
+		//wait((int*)0);
+
+		read (p[0], buf, 1);
+		
+		printf("%d: received pong\n", getpid());
+		
 		exit(0);
 	}
 	return 0;
