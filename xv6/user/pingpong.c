@@ -12,15 +12,11 @@ on the pipe to the parent, and exit; the parent should read the byte from the ch
 
 int main(int argc, char *argv[])
 {
-	int p[2];	// pipe array
-	int pid;	// process id
-
+	int p[2];
 	pipe(p);	
 
-	// fork
-	pid = fork();
+	int pid = fork();
 
-	// check if fork failed
 	if (pid < 0)	
 	{
 		printf("Fork creation failed\n");
@@ -34,22 +30,41 @@ int main(int argc, char *argv[])
 		read(p[0], buf, 1);
 
 		printf("%d: received ping\n", getpid());
+
+		if (buf[0] != 'a')
+		{
+			printf("Error: received wrong byte\n");
+			exit(0);
+		}
+
+		buf[0] = 'b';
+
+		write(p[1], buf, 1);
 		
 		exit(0);
 
 	}
 	else
 	{
-		char buf[1];	// buffer
+		char buf[1];
 
-		write(p[1], "a", 1);
+		buf[0] = 'a';
 
-		//wait((int*)0);
+		write(p[1], buf, 1);
 
-		read (p[0], buf, 1);
+		wait(0);
+
+		read(p[0], buf, 1);
+
+		if (buf[0] != 'b')
+		{
+			printf("Error: received wrong byte\n");
+			exit(0);
+		}
 		
+
 		printf("%d: received pong\n", getpid());
-		
+
 		exit(0);
 	}
 	return 0;
