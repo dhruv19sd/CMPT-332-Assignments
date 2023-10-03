@@ -30,6 +30,25 @@ int main(int argc, char *argv[])
 		printf("Fork creation failed\n");
 		exit(0);
 	}
+
+	if(pid == 0)	
+	{
+		// child reads from parent
+		if (read(p1[0], buf, 1))	
+		{
+			printf("%d: received ping\n", getpid());
+
+			if (write(p2[1], buf, 1))	// write to parent through child
+			{
+				printf("Write succeeded\n");
+			}
+			else
+			{
+				printf("Write failed\n");
+			}
+
+			exit(0);
+		}
 }	
 
 
