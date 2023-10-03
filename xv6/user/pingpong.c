@@ -13,14 +13,11 @@ on the pipe to the parent, and exit; the parent should read the byte from the ch
 int 
 main(int argc, char *argv[])
 {
-	int p1[2];	// pipe 1 (parent write, child read)(parent to child)
-	int p2[2];	// pipe 2 (child write, parent read)(child to parent)
+	int p[2];	// pipe array
 	int pid;	// process id
-	char buf[1];	// buffer
-
-	// create pipes	
-	pipe(p1);	
-	pipe(p2);
+	char *buf[1];	// buffer
+4
+	pipe(p);	
 
 	// fork
 	pid = fork();
@@ -35,11 +32,11 @@ main(int argc, char *argv[])
 	if(pid == 0)	
 	{
 		// child reads from parent
-		if (read(p1[0], buf, 1))	
+		if (read(p[0], buf, 1))	
 		{
 			printf("%d: received ping\n", getpid());
 
-			if (write(p2[1], buf, 1))	// write to parent through child
+			if (write(p[1], buf, 1))	// write to parent through child
 			{
 				printf("Write succeeded\n");
 			}
@@ -57,9 +54,9 @@ main(int argc, char *argv[])
 		//close(p2[1]);	// close write end of pipe 2
 
 		// parent reads from child
-		if (read (p2[0], buf, 1))  //
+		if (read (p[0], buf, 1))  //
 		{
-			printf("%d: received pong\n");
+			printf("%d: received pong\n, getpid()");
 		}
 		else
 		{
