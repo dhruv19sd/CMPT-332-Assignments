@@ -1,9 +1,11 @@
 /*
-Write a program that uses UNIX system calls to ''ping-pong'' a byte between two processes over a pair of pipes, one for each direction. 
-The parent should send a byte to the child; the child should print "<pid>: received ping", where <pid> is its process ID, write the byte
-on the pipe to the parent, and exit; the parent should read the byte from the child, print "<pid>: received pong"
-*/
-
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
 
 
 #include "kernel/types.h"
@@ -12,62 +14,72 @@ on the pipe to the parent, and exit; the parent should read the byte from the ch
 
 int main(int argc, char *argv[])
 {
+	/* Creating pipe */
 	int p[2];
 	pipe(p);	
 
+	/* Buffer to store byte */
+	char buf[1];
+
+	/* Creating child process */
 	int pid = fork();
 
+	/* Check if fork failed */
 	if (pid < 0)	
 	{
-		printf("Fork creation failed\n");
+		printf("Fork failed\n");
 		exit(0);
 	}
 
+	/* Child process */
 	if(pid == 0)	
 	{
-		char buf[1];
-
+		/* Read byte from parent process */
+		buf[0] = 'a';
 		read(p[0], buf, 1);
 
+		/* Print received ping along with its pid */
 		printf("%d: received ping\n", getpid());
 
+		/* Checks if the byte received is correct */
 		if (buf[0] != 'a')
 		{
-			printf("Error: received wrong byte\n");
+			printf(" Wrong byte received");
 			exit(0);
 		}
-
-		buf[0] = 'b';
-
-		write(p[1], buf, 1);
 		
+		/* Write byte to parent process */
+		write(p[1], buf, 1);
+	
+		/* Exit child process */
 		exit(0);
 
 	}
+	/* Parent process */
 	else
 	{
-		char buf[1];
-
+		/* Write byte to child process */
 		buf[0] = 'a';
 
+		/* Send byte to child process */
 		write(p[1], buf, 1);
 
-		wait(0);
-
+		/* Read byte from child process */
 		read(p[0], buf, 1);
 
-		if (buf[0] != 'b')
+		/* Checks if the byte received is correct */
+		if (buf[0] != 'a')
 		{
-			printf("Error: received wrong byte\n");
+			printf("Wrong byte received");
 			exit(0);
 		}
-		
 
+		/* Print received pong along with its pid */
 		printf("%d: received pong\n", getpid());
 
+		/* Exit parent process */
 		exit(0);
 	}
-	return 0;
 }	
 
 
