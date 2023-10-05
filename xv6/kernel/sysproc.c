@@ -92,12 +92,12 @@ sys_uptime(void)
   return xticks;
 }
 
+/* Implemented trace system call */
 uint64
 sys_trace(void)
 {
   int mask;
-  if (argint(0, &mask) < 0)
-    return -1;
-  myproc()->trace_mask = mask;  
+  argint(0, &mask);
+  myproc()->trace_mask = mask;  	
   return 0;  
 }
