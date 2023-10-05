@@ -10,7 +10,6 @@
 #include <stdio.h>
 #include <stdlib.h> 
 #include <pthread.h>
-#include <sys/time.h>
 #include "square.h"
 #include <stdbool.h>
 #include <unistd.h>
@@ -50,7 +49,7 @@ void print_info()
 		printf("Execution Time: %f \n", child_thread[i].exce_time);
 		printf("Number of Invocations: %d \n", child_thread[i].count);
 	}
-	printf("\nThread Successfully executed :)");
+	printf("\nThread Successfully executed :)\n");
 }
 void *create_child_thread(void* child_void)
 {
@@ -68,11 +67,12 @@ void *create_child_thread(void* child_void)
 		{
 			Square(i);
 		}
+		
 	}
 
 	end_time = time(NULL);
 	child_thread->exce_time = (end_time - start_time);
-	return NULL;
+	pthread_exit(0);
 	
 }
 
@@ -104,7 +104,7 @@ void *create_parent_thread(void* parent_void)
 
 	keep_running = false;
 
-	return NULL;
+	pthread_exit(0);
 }
 
 int main (int argc, char *argv[]) 
@@ -151,7 +151,8 @@ int main (int argc, char *argv[])
 	}
 	
 	sleep(deadline);
-	
-	print_info();	
+
+	print_info();
+			
 	return 0;
 }
