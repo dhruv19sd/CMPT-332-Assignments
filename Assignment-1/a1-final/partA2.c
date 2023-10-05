@@ -48,7 +48,7 @@ void print_info()
 		printf("Execution Time: %f \n", child_thread[i].exce_time);
 		printf("Number of Invocations: %d \n", child_thread[i].count);
 	}
-	printf("\nThread Successfully executed :)");
+	printf("\nThread Successfully executed :) \n");
 }
 PROCESS create_child_thread(void* child_void)
 {
@@ -94,11 +94,26 @@ PROCESS create_parent_thread(void* parent_void)
 		}
 	}
 
-	Sleep((parent_thread->threads_arg)*1000);
+	Sleep((parent_thread->threads_arg)*100);
 
 	keep_running = false;
 
 	print_info();
+
+	for (i = 2; i <= number_of_thread+1 ; i++)
+	{
+		if(PExists(i))
+		{
+			if (Kill(i) == PNUL)
+			{
+				printf("There is some problemm with killing threads.");
+				exit(1);
+			}
+		}
+	}
+	free(child);
+	free(child_thread);
+	printf("All memory are cleaned up and also all threads are killed :)");
 }
 
 void mainp (int argc, char *argv[]) 
