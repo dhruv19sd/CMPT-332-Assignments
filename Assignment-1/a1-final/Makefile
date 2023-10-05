@@ -13,7 +13,7 @@ FILEPATH= /student/cmpt332/pthreads
 LINUX_PATH= /lib/Linuxx86_64
 
 ifeq ($(OS), Linux)
-	AVAILABLE_FILE = partA2 mytestlist
+	AVAILABLE_FILE = partA2 partA3 mytestlist
 else
 	AVAILABLE_FILE = partA1
 endif
@@ -53,7 +53,11 @@ partA2: partA2.o square.o
 partA2.o: partA2.c square.h
 	${CC} ${CFLAG} -I${FILEPATH} -I. -c -o partA2.o partA2.c
 
-square_a2.o: square_a2.c square.h
-	${CC} ${CFLAG} -I. -c -o square_a2.o square_a2.c
+partA3: partA3.o square.o
+	${CC} ${CFLAG} -I${FILEPATH} -I. -o partA3 partA3.o square.o -L${FILEPATH}${LINUX_PATH} -lpthreads -z noexecstack
+
+partA3.o: partA3.c square.h
+	${CC} ${CFLAG} -I${FILEPATH} -I. -c -o partA3.o partA3.c
+
 clean:
-	rm -f *.o mytestlist liblist.a partA1 partA2
+	rm -f *.o mytestlist liblist.a partA1 partA2 partA3
