@@ -27,8 +27,8 @@ Below is a step-by-step breakdown of our approach:
 
 3. Child Process Creation:
 -  We will utilize the "fork()" system call to create a child process. It is
-  important to verify the success of the "fork()" operation to ensure that the
-  child process is created successfully.
+   important to verify the success of the "fork()" operation to ensure that the
+   child process is created successfully.
 
 4. Child Process Behavior:
 
