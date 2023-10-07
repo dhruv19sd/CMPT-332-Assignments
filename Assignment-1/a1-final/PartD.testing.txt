@@ -16,7 +16,8 @@ specified in the assignment. We will compile and execute the program using the
 "make qemu" command, followed by running "pingpong". We will verify that the
 program's output matches with the expected output provided in the assignment
 specifications. We will also do some additional runs of the "pingpong" program
-two more times to ensure consistency and correct behaviour.
+two more times to ensure consistency and correct behaviour and finally one more
+test case for erroe handling.
 
 
 
@@ -65,4 +66,13 @@ $ pingpong
 7: received pong
 $
 
-*******************************************************************************
+*****************************
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ pingpong
+exec failed
+
