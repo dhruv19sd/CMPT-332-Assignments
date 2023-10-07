@@ -1,4 +1,5 @@
 /*
+ * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi 
  * NSID: ojk162, pzd905 
@@ -44,7 +45,7 @@ int main(int argc, char *argv[])
 		/* Checks if the byte received is correct */
 		if (buf[0] != 'a')
 		{
-			printf(" Wrong byte received");
+			printf("Wrong byte received");
 			exit(0);
 		}
 		
