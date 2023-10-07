@@ -10,14 +10,14 @@
 
 version = $1
 
-if [ "$#" -lt 1 ]
+if [ "$# -lt 1 ]
 then 
 	echo "Please enter version of partA"
 
 else
 	if [ version = "A1" ]
 	then 
-		if [ "$#" == 4 ]
+		if [ "$#" ==  ]
 		then
 			if [[ $2 != ^[0-9]+$ ]]
 			then
