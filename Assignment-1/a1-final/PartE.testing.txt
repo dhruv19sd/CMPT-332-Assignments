@@ -13,16 +13,48 @@ Instructions on how the markers can reproduce testing for Part E:
 
 - Run "make qemu" command and ensure that xv6 kernel is booted and ready 
   for use.
-- Test case 1:
-  - Command :
-  - Expected output: 
-3: syscall read -> 1023
-3: syscall read -> 961
-3: syscall read -> 321
-3: syscall read -> 0
+- Now, perform the following commands and you will see the expected 
+  output:
+
+Command - trace 32 grep hello README
+Observation - Includes syscall traces of "read"
+Expected output - 3: syscall read -> 1023
+	       	  3: syscall read -> 961
+		  3: syscall read -> 321
+		  3: syscall read -> 0
+
+Command - trace 2147483647 grep hello README
+Observation - Includes syscall traces of various system calls, including "exec"
+              "open", "read" and "close"
+Expected output - 4: syscall trace -> 0
+		  4: syscall exec -> 3
+		  4: syscall open -> 3
+		  4: syscall read -> 1023
+		  4: syscall read -> 961
+		  4: syscall read -> 321
+		  4: syscall read -> 0
+	 	  4: syscall close -> 0
+
+Command - grep hello README
+Observation - Nothing
+Expected output - No trace output
 
 
+Command - trace 2 usertests forkforkfork
+Observation - Includes syscall traces of "fork" operations as multiple proceses
+	      are created.
+Expected output - usertests starting
+		  6: syscall fork -> 7
+		  test forkforkfork: 6: syscall fork -> 8
+		  8: syscall fork -> 9
+		  9: syscall fork -> 10
+		  (Additional fork messages)
+		  OK
+		  6: syscall fork -> 69
+      		  ALL TESTS PASSED
 
+
+*******************************************************************************
 
 
 Test result for Part E:
