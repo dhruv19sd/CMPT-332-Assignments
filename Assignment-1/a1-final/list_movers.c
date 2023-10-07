@@ -23,13 +23,12 @@ int ListCount (LIST *list)
 {
         if (list == NULL)
         {
-                printf("Error in procedure ListCount: invalid parameter list\n\n");
+		printf("Error in procedure ListCount: invalid parameter list\n\n");
 		return -1;
         }
         else
         {
-                printf("Got to procedure ListCount\n\n");
-		return 0;
+		return (list->size);
         }
 }
 
@@ -45,9 +44,14 @@ void *ListFirst (LIST *list)
 		printf("Error in procedure ListFirst: invalid parameter list\n\n");
 		return NULL;
 	}
+	else if(list->size == 0)
+	{
+		printf("List is empty. \n\n");
+		return NULL;
+	}
 	else
 	{
-		printf("Got to procedure ListFirst\n\n");
+		list->current_node = list->head;
 		return list->head->item;
 	}
 }
@@ -64,9 +68,14 @@ void *ListLast (LIST *list)
 		printf("Error in procedure ListLast: invalid parameter list\n\n");
 		return NULL;
 	}
+	else if(list->size == 0)
+	{
+		printf("List is empty. \n\n");
+		return NULL;
+	}
 	else
 	{
-		printf("Got to procedure ListLast\n\n");
+		list->current_node = list->tail
 		return list->tail->item;
 	}
 }
@@ -84,10 +93,20 @@ void *ListNext (LIST *list)
 		printf("Error in procedure ListNext: invalid parameter list\n\n");
 		return NULL;
 	}
+	else if(list->size == 0)
+	{
+		printf("List is empty. \n\n");
+		return NULL;
+	}
+	else if(list->current_node == list->tail)
+	{
+		printf("Current node is at the end of the list so I cannot procede next.");
+		return NULL;
+	}
 	else
 	{
-		printf("Got to procedure ListNext\n\n");
-		return list->current_node->next->item;
+		list->current_node = list->current_node->next_node;
+		return list->current_node->item;
 	}
 }
 										
@@ -96,6 +115,7 @@ void *ListNext (LIST *list)
  * to the new current item. If this operation attempts to back up the current 
  * item beyond the start of the list, a NULL pointer is returned.
  * Returns list->current_node->prev->item on succes and NULL on failure.
+ *
  */
 void *ListPrev (LIST *list)
 {
@@ -105,10 +125,20 @@ void *ListPrev (LIST *list)
 		return NULL;
 
 	}
+	else if(list->size == 0)
+	{
+		printf("List is empty. \n\n");
+		return NULL;
+	}
+	else if(list->current_node == list->head)
+	{
+		printf("List is at the biggining of list so I cannot procede Previous.");
+		return NULL;
+	}
 	else
 	{
-		printf("Got to procedure ListPrev\n\n");
-		return list->current_node->prev->item;
+		list->current_node = list->current_node->prev_node;
+		return list->current_node->item;
 	}        
 }
 
@@ -122,6 +152,11 @@ void *ListCurr (LIST *list)
 	if (list == NULL)
 	{
 		printf("Error in procedure ListCurr: invalid parameter list\n\n");
+		return NULL;
+	}
+	else if(list->size == 0)
+	{
+		printf("List is empty. \n\n");
 		return NULL;
 	}
 	else
