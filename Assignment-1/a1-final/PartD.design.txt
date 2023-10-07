@@ -58,3 +58,6 @@ Below is a step-by-step breakdown of our approach:
      process ID of the parent.
    - Exit the parent process using the "exit()" system call.
 
+6. Makefile:
+
+- Add _pingpong to the UPROGS definition in Makefile.
