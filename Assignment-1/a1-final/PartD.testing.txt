@@ -8,6 +8,20 @@
  *
  */
 
+
+Part D test plan:
+
+The testing for Part D is straight forward and will follow the instructions
+specified in the assignment. We will compile and execute the program using the
+"make qemu" command, followed by running "pingpong". We will verify that the
+program's output matches with the expected output provided in the assignment
+specifications. We will also do some additional runs of the "pingpong" program
+two more times to ensure consistency and correct behaviour.
+
+
+
+Part D test results:
+
 xv6 kernel is booting
 
 hart 1 starting
@@ -18,6 +32,22 @@ $ pingpong
 3: received pong
 $
 
+*****************************
+
+xv6 kernel is booting
+
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ pingpong
+4: received ping
+3: received pong
+$ pingpong
+6: received ping
+5: received pong
+$
+
+*****************************
 
 xv6 kernel is booting
 
@@ -34,3 +64,5 @@ $ pingpong
 8: received ping
 7: received pong
 $
+
+*******************************************************************************
