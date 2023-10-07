@@ -17,3 +17,20 @@ $ pingpong
 4: received ping
 3: received pong
 $
+
+
+xv6 kernel is booting
+
+hart 2 starting
+hart 1 starting
+init: starting sh
+$ pingpong
+4: received ping
+3: received pong
+$ pingpong
+6: received ping
+5: received pong
+$ pingpong
+8: received ping
+7: received pong
+$
