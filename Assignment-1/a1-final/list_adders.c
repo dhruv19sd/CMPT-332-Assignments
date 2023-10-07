@@ -11,6 +11,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #include <list.h>
 										
@@ -19,63 +20,35 @@
  * It returns a NULL pointer on failure, otherwise it return new_list.
  */
 
-int flag, node_index, list_index;
-LIST *list_pool = NULL;
-NODE *node_pool = NULL;
-LIST *new_list = NULL;
-NODE *new_node = NULL;
-flag = 1;
+LIST *list_pool;
+NODE *node_pool;
+bool assigning_list = true; 
+int available_list = 0, available_node = 0;
 
 LIST *ListCreate ()
 {
-	if (flag == 1)
+	List *new_list;
+	if(assigning_list)
 	{
-		node_index = 1;
-		list_index = 1;
-		flag = 0;
-	}
-	
-	if(list_pool == NULL)
-	{
-		list_pool = (LIST*)malloc(MAX_LIST * sizeof(LIST));
-		if (list_pool == NULL)
-		{
-			return NULL;
-		}
-	}
-	
-	
-	
-	if(node_pool == NULL)
-	{
-		node_pool = (NODE*)malloc(MAX_NODE * sizeof(NODE));
-		if (node_pool == NULL)
-		{
-			return NULL;
-		}
+		list_pool = (LIST*)malloc( MAX_LIST * sizeof(LIST));
+		node_pool = (NODE*)malloc( MAX_NODE * sizeof(NODE));
+		assigning_list = false;
 	}
 
-	int i = 0;
-	while (&list_pool[i] != NULL)
-	{
-		i++;
-	}
 	
-	new_list = &list_pool[i];
-	i = 0;
-
-	while (&node_pool[i] != NULL)
+	if ( available_list >= MAX_LIST )
 	{
-		i++;
-	}
+		printf("There is no list available in List pool.");
+		return NULL;
+	}		
 
-	new_node = &node_pool[i];
+	new_list = list_pool + available_list;
+	available_list += 1;
 
 	new_list->head = NULL;
 	new_list->tail = NULL;
 	new_list->current_node = NULL;
 	new_list->size = 0;
-	list_index += 1;
 	
 	return new_list;
 }
@@ -90,44 +63,47 @@ LIST *ListCreate ()
 									
 int ListAdd (LIST *list, void* item)
 {
-	//NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = &node_pool;
-	new_node->item = item;
+
+	NODE *new_node;
+	NODE *temp_current_node;
 
 	/* Check if list is empty */ 
-	if (list == NULL)
+	if (available_node >= MAX_NODE)
 	{
-		printf("Error in procedure ListAdd: invalid parameter list");
+		printf("List is full, which means we don;t have any free node in list.");
 		return -1;
 	}
+	new_node = node_pool + available_node;
+	available_node += 1;
+	new_node->item = item;
+
 	/* Add node when list is empty */ 
-	else if (list->size == 0)
+	if (list->size == 0)
 	{
+		new_node->next_node = NULL;
 		list->head = new_node;
 		list->tail = new_node;	
-		new_node->prev = NULL;
-		new_node->next = NULL;
 	}
 	/* Insert at the end*/
 	else if (list->current_node == list->tail)
 	{
-		new_node->prev = list->current_node;
-		new_node->next = NULL;
-		list->current_node->next = new_node;
+		new_node->prev_node = list->current_node;
+		new_node->next_node = NULL;
+		list->current_node->next_node = new_node;
 		list->tail = new_node;
 	}
 	/* Insert in the middle */
 	else
 	{
-		new_node->prev = list->current_node;
-		new_node->next = list->current_node->next;
-		new_node->next->prev = new_node;
-		list->current_node->next = new_node;
+		new_node->prev_node = list->current_node;
+		new_node->next_node = list->current_node->next_node;
+		new_node->next_node->prev_node = new_node;
+		list->current_node->next_node = new_node;
 	}
 
 	list->current_node = new_node;
-	list->size++;
-	node_index += 1;
+	list->size += 1;
+	available_node += 1;
 
 	return 0;
 }

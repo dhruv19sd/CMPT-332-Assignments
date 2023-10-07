@@ -9,7 +9,6 @@
  *
  */
 #include <stdio.h>
-#include <windows.h>
 #include <stdbool.h> 
 
 typedef struct parent_thread_info
@@ -31,3 +30,5 @@ typedef struct child_thread_info
 int Square (int N);
 
 void count_of_square(int thread_id);
+
+int thread_id();

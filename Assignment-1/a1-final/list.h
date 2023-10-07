@@ -18,8 +18,9 @@
 typedef struct node
 {
 	void *item;
-	struct node *next;
-	struct node *prev;
+	int index;
+	struct node *next_node;
+	struct node *prev_node;
 
 }NODE;  
 
@@ -30,10 +31,6 @@ typedef struct
           NODE *current_node;
           int size;
  }LIST;
-
-
-LIST list[MAX_LIST];
-NODE node[MAX_NODE];
 
 LIST *ListCreate ();
 int ListCount (LIST *list);

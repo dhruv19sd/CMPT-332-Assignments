@@ -14,7 +14,7 @@
 
 int Square(int N)
 {
-	count_of_square((int)GetCurrentThreadId());
+	count_of_square(thread_id());
 	
 	if (N == 0)
 	{

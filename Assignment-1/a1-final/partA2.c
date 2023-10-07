@@ -9,11 +9,19 @@
 
 #include <stdio.h> 
 #include <os.h> 
+#include <sys/time.h>
 #include "square.h"
 #include <stdbool.h>
+#include <time.h>
 
 bool keep_running = true;
 CHILD_T *child_thread;
+
+int thread_id()
+{
+	int thread_id = MyPid();
+	return thread_id;
+}
 
 void count_of_square(int thread_id)
 {
@@ -33,6 +41,7 @@ void print_info()
 {
 	int i;
 	int thread = child_thread[0].number_of_thread;
+	
 	for(i = 0; i < thread; i++)
 	{
 		printf("%d) \n", i+1);
@@ -40,23 +49,17 @@ void print_info()
 		printf("Execution Time: %f \n", child_thread[i].exce_time);
 		printf("Number of Invocations: %d \n", child_thread[i].count);
 	}
-
-	printf("\nThread Successfully executed :)");
+	printf("\nThread Successfully executed :) \n");
 }
-
-DWORD WINAPI create_child_thread(LPVOID child_void)
+PROCESS create_child_thread(void* child_void)
 {
 	int i;
-<<<<<<< HEAD
-	CHILD_T *child_thread = (CHILD_T*)child_void;
-=======
-	CHILD_T child_thread = (CHILD_T)child_void;
->>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e
-	child_thread->thread_id = (int)GetCurrentThreadId();
-
-	SYSTEMTIME start_time, end_time;
+	struct timespec start_time, end_time;
+	CHILD_T *child_thread;
+	child_thread = (CHILD_T*)child_void;
+	child_thread->thread_id = (int)MyPid();
 	
-	GetSystemTime(&start_time);
+	clock_gettime(CLOCK_REALTIME, &start_time);
 	
 	for(i = 1; i <= (child_thread->square_size); i++)
 	{
@@ -66,57 +69,68 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 		}
 	}
 
-	GetSystemTime(&end_time);
-	child_thread->exce_time = (double)(end_time.wHour - start_time.wHour) * 3600 +  (double)(end_time.wMinute - end_time.wMinute) * 60 + (double)(end_time.wSecond - start_time.wSecond) + (double)(end_time.wMilliseconds - start_time.wMilliseconds) * 0.001;
 
-	return 0;
-	
+	clock_gettime(CLOCK_REALTIME, &end_time);
+	child_thread->exce_time = ((double)end_time.tv_sec*1000 + (double)end_time.tv_nsec/1000000) -  ((double)start_time.tv_sec*1000 + (double)start_time.tv_nsec/1000000);	
 }
 
-
-DWORD WINAPI create_parent_thread(LPVOID parent_void)
+PROCESS create_parent_thread(void* parent_void)
 {
-<<<<<<< HEAD
 	PARENT_T *parent_thread = (PARENT_T*)parent_void;
-=======
-	PARENT_T parent_thread = (PARENT_T)parent_void;
->>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e
 	int number_of_thread = parent_thread->threads_arg;
-	PID child[number_of_thread];
+	PID *child;
 	int i;
+	
+	child = (PID*)malloc(number_of_thread * sizeof(PID));
 	for(i = 0; i < number_of_thread; i++)
 	{
 		child_thread[i].square_size = parent_thread->size_args;
 		child_thread[i].count = 0;
 		child_thread[i].number_of_thread = parent_thread->threads_arg;
-		child[i] = Create(create_child_thread,0,"child_thread", &child_thread[i], NORM, USR);
-		if(child[i] == NULL)
+		child[i] = Create((void(*)())create_child_thread, 10000,"child_thread", &child_thread[i], NORM, USR);
+		if(child[i] == PNUL)
 		{
 			printf("CreateThread function is not able to make thread for Child.");
-			return -1;
+			exit(1);
 		}
 	}
 
-	Sleep((parent_thread->deadline_arg) * 1000);
+	Sleep((parent_thread->threads_arg)*100);
 
 	keep_running = false;
 
-	return 0;
+	print_info();
+
+	for (i = 2; i <= number_of_thread+1 ; i++)
+	{
+		if(PExists(i))
+		{
+			if (Kill(i) == PNUL)
+			{
+				printf("There is some problemm with killing threads.");
+				exit(1);
+			}
+		}
+	}
+	free(child);
+	free(child_thread);
+	printf("All memory are cleaned up and also all threads are killed :)");
 }
 
-
-
-int main (int argc, char *argv[]) 
+void mainp (int argc, char *argv[]) 
 {
-       	if(argc != 4) 
-	{
-	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
-		return -1; 
-	}
-
 	int threads;
 	int deadline;
 	int size;
+	PARENT_T *dady_thread;	
+	PID parent_thread;
+
+
+       	if(argc != 4) 
+	{
+	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
+		exit(1); 
+	}
 
 	threads	= atoi(argv[1]);
 	deadline = atoi(argv[2]);
@@ -127,29 +141,21 @@ int main (int argc, char *argv[])
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
 		printf("Something wrong with command line perameter. One of the perameter is negative number.");
-		return -1;
+		exit(1);
 	}
 
-	PARENT_T dady_thread = {threads_arg:threads, deadline_arg:deadline, size_args:size};
+	dady_thread  = (PARENT_T*)malloc(sizeof(PARENT_T));
+	dady_thread->threads_arg = threads;
+	dady_thread->deadline_arg = deadline;
+	dady_thread->size_args = size;
+	
 
-	PID parent_thread = Create(create_parent_thread,0,"parent_thread", &dady_thread, HIGH, USR);
+	parent_thread = Create((void(*)())create_parent_thread, 16000, "parent_thread", dady_thread, HIGH, USR);
 
-	Sleep((deadline) * 1000);
 
-	keep_running = false;
-
-	if(parent_thread == NULL)
+	if(parent_thread == PNUL)
 	{
 		printf("CreateThread function is not able to make thread for parent.");
-		return -1;
+		exit(1);
 	}
-
-	print_info();
-
-	return 0;
-<<<<<<< HEAD
 }
-+
-=======
-}
->>>>>>> 388fb5ce8596c4a0f806cf6e0679ccbffc000d9e
