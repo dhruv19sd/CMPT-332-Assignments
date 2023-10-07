@@ -1,0 +1,51 @@
+
+In this part, we will implement a program in `pingpong.c` using UNIX system
+calls to facilitate the exchange of a byte between two processes: the parent 
+and the child. The program will print appropriate messages when each process
+receives the expected byte, ensuring a "ping-pong" communication pattern.
+Below is a step-by-step breakdown of our approach:
+
+1. Pipe Creation:
+
+-  We will start by creating two pipes using the "pipe()" system call. These
+   pipes will establish bidirectional communication channels, enabling data
+   exchange between the parent and child processes.
+
+2. Buffer Initialization:
+
+-  We will initialize a buffer, which will serve as temporary storage for the
+   byte being transferred between the processes via the pipe.
+
+3. Child Process Creation:
+-  We will utilize the "fork()" system call to create a child process. It is
+  important to verify the success of the "fork()" operation to ensure that the
+  child process is created successfully.
+
+4. Child Process Behavior:
+
+-  We will begin by our code by checking if the current process is the child
+   process by comparing the value of pid. Once confirmed, it will perform these
+   steps:
+   - Read a byte from the parent process using the "read()" system call and
+     store it in the buffer.
+   - Print a message in the format "<pid>: received ping," where "<pid>" is the
+     process ID of the child.
+   - Verify if the received byte matches the expected value. If not, an error
+     message will be printed.
+   - Write the received byte back to the parent process using the "write()"
+     system call.
+   - Exit the child process using the "exit()" system call.
+
+5. Parent Process Behavior:
+
+-  If the current process is not the child process, it signifies that it is the
+   parent process. The parent process will perform the following steps:
+   - Write a byte to the child process using the "write()" system call.
+   - Read a byte from the child process using the "read()" system call and 
+     store it in the buffer.
+   - Verify if the received byte matches the expected value. If not, an error
+     message will be printed.
+   - Print a message in the format "<pid>: received pong," where "<pid>" is the
+     process ID of the parent.
+   - Exit the parent process using the "exit()" system call.
+
