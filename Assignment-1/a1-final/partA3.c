@@ -13,6 +13,7 @@
 #include "square.h"
 #include <stdbool.h>
 #include <unistd.h>
+#include <time.h>
 
 bool keep_running = true;
 CHILD_T *child_thread;
@@ -54,24 +55,28 @@ void print_info()
 void *create_child_thread(void* child_void)
 {
 	int i;
-	double start_time, end_time;
+	struct timespec start_time, end_time;
 	CHILD_T *child_thread;
 	child_thread = (CHILD_T*)child_void;
 	child_thread->thread_id = pthread_self();
 	
-	start_time = time(NULL);
+	clock_gettime(CLOCK_REALTIME, &start_time);
 	
 	for(i = 1; i <= (child_thread->square_size); i++)
 	{
-		if(keep_running)
+		if(!keep_running)
 		{
-			Square(i);
+			pthread_exit(0);
+			child_thread->exce_time = ((double)end_time.tv_sec*1000 + (double)end_time.tv_nsec/1000000) -  ((double)start_time.tv_sec*1000 + (double)start_time.tv_nsec/1000000);
+			exit(0);
 		}
+		
+		Square(i);
 		
 	}
 
-	end_time = time(NULL);
-	child_thread->exce_time = (end_time - start_time);
+	clock_gettime(CLOCK_REALTIME, &end_time);
+	child_thread->exce_time = ((double)end_time.tv_sec*1000 + (double)end_time.tv_nsec/1000000) -  ((double)start_time.tv_sec*1000 + (double)start_time.tv_nsec/1000000);
 	pthread_exit(0);
 	
 }
