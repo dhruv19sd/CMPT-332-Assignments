@@ -1,0 +1,121 @@
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
+
+
+Instructions on how the markers can reproduce testing for Part E:
+
+- Run "make qemu" command and ensure that xv6 kernel is booted and ready 
+  for use.
+- Test case 1:
+  - Command :
+  - Expected output: 
+3: syscall read -> 1023
+3: syscall read -> 961
+3: syscall read -> 321
+3: syscall read -> 0
+
+
+
+
+
+Test result for Part E:
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ trace 32 grep hello README
+3: syscall read -> 1023
+3: syscall read -> 961
+3: syscall read -> 321
+3: syscall read -> 0
+$ trace 2147483647 grep hello README
+4: syscall trace -> 0
+4: syscall exec -> 3
+4: syscall open -> 3
+4: syscall read -> 1023
+4: syscall read -> 961
+4: syscall read -> 321
+4: syscall read -> 0
+4: syscall close -> 0
+$ grep hello README
+$ trace 2 usertests forkforkfork
+usertests starting
+6: syscall fork -> 7
+test forkforkfork: 6: syscall fork -> 8
+8: syscall fork -> 9
+9: syscall fork -> 10
+9: syscall fork -> 11
+10: syscall fork -> 12
+9: syscall fork -> 13
+11: syscall fork -> 14
+12: syscall fork -> 15
+9: syscall fork -> 16
+11: syscall fork -> 17
+10: syscall fork -> 18
+9: syscall fork -> 19
+11: syscall fork -> 20
+10: syscall fork -> 21
+9: syscall fork -> 22
+12: syscall fork -> 23
+10: syscall fork -> 24
+11: syscall fork -> 25
+12: syscall fork -> 26
+10: syscall fork -> 27
+11: syscall fork -> 28
+12: syscall fork -> 29
+9: syscall fork -> 30
+10: syscall fork -> 31
+11: syscall fork -> 32
+9: syscall fork -> 33
+12: syscall fork -> 34
+11: syscall fork -> 35
+9: syscall fork -> 36
+10: syscall fork -> 37
+11: syscall fork -> 38
+9: syscall fork -> 39
+10: syscall fork -> 40
+11: syscall fork -> 41
+9: syscall fork -> 42
+10: syscall fork -> 43
+11: syscall fork -> 44
+9: syscall fork -> 45
+10: syscall fork -> 46
+12: syscall fork -> 47
+9: syscall fork -> 48
+10: syscall fork -> 49
+12: syscall fork -> 50
+11: syscall fork -> 51
+9: syscall fork -> 52
+10: syscall fork -> 53
+11: syscall fork -> 54
+9: syscall fork -> 55
+12: syscall fork -> 56
+10: syscall fork -> 57
+11: syscall fork -> 58
+12: syscall fork -> 59
+9: syscall fork -> 60
+10: syscall fork -> 61
+12: syscall fork -> 62
+11: syscall fork -> 63
+10: syscall fork -> 64
+9: syscall fork -> 65
+11: syscall fork -> 66
+12: syscall fork -> 67
+10: syscall fork -> 68
+9: syscall fork -> -1
+11: syscall fork -> -1
+12: syscall fork -> -1
+10: syscall fork -> -1
+OK
+6: syscall fork -> 69
+ALL TESTS PASSED
+$
