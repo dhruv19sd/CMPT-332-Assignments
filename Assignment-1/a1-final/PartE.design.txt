@@ -1,0 +1,65 @@
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
+
+Part E Design Document
+
+For this part, we will be making a trace system call that will control tracing
+by taking an integer "mask" as an argument, specifying which system calls to 
+trace. When a traced system call returns, it will print a line containing the 
+process ID, the system call name, and its return value. Here are the list of 
+files which we will be changing for this part:
+
+1. User/user.h
+-  Add the function prototype in this header file to make the trace system call
+   accessible and it can compile.
+
+2. User/usys.pl
+-  Add a stub for the trace system call to make it accessible and enable the
+   program to compile.
+										
+3. Kernel/syscall.h
+-  Add a syscall number for ‘trace’ to this file so that it can access system
+   call and compile properly.
+
+4. Kernel/proc.h
+-  We will declare an int variable named ‘trace_mask’ inside ‘proc’ struct to
+   store the trace mask given by user.
+
+5. Kernel/proc.c
+-  In this file, we will modify the fork() function.
+-  Set ‘np->trace_mask = p->trace_mask’ to copy the trace mask from the parent
+   process to child process.
+
+6. Kernel/sysproc.c
+-  We will add a uint64 sys_trace function to implement the trace function.
+-  It will take one integer variable named ‘mask’ to store user input.
+-  After that, it will call ‘argint(0, &mask)’ to retrieve and store the
+   user input in ‘mask’ variable and will then assign the value of mask to
+   trace_mask within the block using the ‘myproc()’ function.
+-  Finally, the function returns 0 to signal successful execution of the
+   ‘trace’ system call.
+
+7. Kernel/syscall.c
+-  Add ‘extern uint64 sys_trace(void)’ function that handles system calls.
+-  Add ‘sys_trace’ function to ‘syscall’ array that maps syscall numbers.
+-  Create an array ‘names[]’ of type char* for indexing the syscalls.
+-  In `void syscall(void)` function, the bitwise operation will help to
+   check if the trace_mask enables which system call to trace.
+-  If the trace mask enables the tracing, print the output using
+   ‘printf("%d: syscall %s -> %d\n", p->pid, names[num],p->trapframe->a0);’
+   where ‘p->pid’ is the process id, ‘names[num]’ is the system call name 
+   and ‘p>trapframe->a0;’ is the return value of system call.
+
+8. Makefile
+-  Add _trace to the UPROGS definition in Makefile.		
+
+
+
+

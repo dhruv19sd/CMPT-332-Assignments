@@ -97,6 +97,7 @@ allocpid()
   acquire(&pid_lock);
   pid = nextpid;
   nextpid = nextpid + 1;
+ 
   release(&pid_lock);
 
   return pid;
@@ -294,7 +295,11 @@ fork(void)
     release(&np->lock);
     return -1;
   }
+
   np->sz = p->sz;
+
+  /* copies the trace mask from parent to child process */
+  np->trace_mask = p->trace_mask;
 
   /* copy saved user registers. */
   *(np->trapframe) = *(p->trapframe);
@@ -320,7 +325,7 @@ fork(void)
 
   acquire(&np->lock);
   np->state = RUNNABLE;
-  release(&np->lock);
+  release(&np->lock); 
 
   return pid;
 }
@@ -686,3 +691,5 @@ procdump(void)
     printf("\n");
   }
 }
+
+

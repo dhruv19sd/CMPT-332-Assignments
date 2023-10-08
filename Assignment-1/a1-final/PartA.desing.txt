@@ -1,5 +1,4 @@
 /*
- * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -9,9 +8,9 @@
  *
  */
 
-********************** Assignment Overview **********************
+********************** Part A1 **********************
 
-- In part A of the assignment, we are writing a WINDOWS program that creates
+- In part A1 of the assignment, we are writing a WINDOWS program that creates
   multiple threads that each perform the same function (compute squares of
   positive integers) in parallel until a deadline, without synchronization between
   the processes/threads of any kind. 
@@ -24,7 +23,7 @@
 
 - There are some functionalities for each thread which is listed below:
 
-1) Parent thread functionality:
+1) Parent thread functionality(create_parent_thread):
 
 - Create M child threads using CreateThread().
 - The parent thread should then sleep until the deadline(using Sleep()).
@@ -34,7 +33,7 @@
   to have the value FALSE. The child threads would read this variable each time
   Square() is called from the main loop of the thread that calls Square().
 
-2) Child thread functionality:
+2) Child thread functionality(create_child_thread):
 
 - Once these are created, each child then executes a procedure to calculate (but
   not print out) the squares of each of the first numSquares positive integers
@@ -56,46 +55,138 @@ b) number of invocations of the Square() procedure by the current thread.
   (threadId) passed to the thread upon creation. So, the parent and child threads
   then both have access to this counter.
 
+- Other functions:
 
-********************** Psudocode **********************
+3) int thread_id()
 
-void count_of_square(int thread_id)
-{
-	/* Retrieve the current thread's ID as a parameter, then cross-reference 
-	 * it with the thread IDs stored in the child_thread_info structure. If a 
-	 * match is found, increment the corresponding count by 1.
-	 */
-}
+- Declare an integer variable thread_id to store the thread ID.
+- Using GetCurrentThreadId() function to retrieve the current thread's ID.
+- Finally, it will returns the thread_id.
 
-void print_info()
-{
-	/* print info is printing all excecuted child thread with their id, excecution 
-	 * time and how many time square function called (counter).
-	 */
-}
+4) void count_of_square(int thread_id)
+
+- This function will take a thread_id as an argument and will iterate through an 
+  array of child_thread structures, comparing the thread_id passed as an argument 
+  with the thread_id values stored in each child_thread.
+- When it will find a match, it increments the count field of the corresponding 
+  child_thread structure. 
+
+5) void print_info()
+
+- It will starts by iterating through the child_thread array.
+- For each thread in the array, it will print thread index, thread ID, execution
+  time and number of invocations.
+- After successfully printing the information, it will print a message indicating 
+  that threads were successfully executed.
+
+6) Main function:
+
+- Take three command-line arguements threads, deadline, and size.
+- Define custom data structures PARENT_T and CHILD_T to store arguements for 
+  parent and child thread.
+- Allocates memory for the child_thread and dady_thread structure and then the
+  code checks for the input validation.
+- Creates a parent thread using CreateThread().
+- Sleeps for a duration specified by deadline (in seconds).
+- Signals threads to terminate after the sleep.
+- After the sleep duration, the keep_running variable is set to false 
+  to signal all threads to terminate.
+- If the parent_thread is NULL, it indicates that the thread creation failed,
+  and an error message is printed, followed by returning -1 to indicate failure.
+- Call the print_info() function to print the output.
 
 
-DWORD WINAPI create_child_thread(LPVOID child_void)
-{
-	/* executes a procedure to calculate the squares of each of the first numSquares
-	 * positive integers.
-	 * Upon exit, each child prints elapsed real time and number of invocations of the
-	 * square().
-	 */
-}
+********************** Part A2 **********************
 
-DWORD WINAPI create_parent_thread(LPVOID parent_void)
-{
-	/* created child_thread using CreateThread
-	 * it then sleeps until the deadline
-	 * if deadline occurs before children completes, inform the child threads to exit.
-	 */
-}
+- For part A2 of the assignment, we have to repeat part A in UBC pthreads(Linux).
+  The difference here would be the syntax of the thread calls and the process 
+  communication. 
+- If the timer expires before children threads are finished, the 
+  parent should Kill() the children threads, instead of having them check the shared
+  flag. We will do this by iterating a loop and after that free the memory for 'child' 
+  and 'child_thread'.
+- In this case, the parent would be responsible for printing out the statistics 
+  for each child that had not finished executing when the deadline occurred.
 
-int main (int argc, char *argv[]) 
-{
-	/* Creating parent thread and testing implemented functions */
-}
 
+- The difference of the syntax is listed below:
+
+1) WINDOWS: WORD WINAPI create_child_thread(LPVOID child_void)
+   LINUX: PROCESS create_child_thread(void* child_void)
+
+2) WINDOWS: SYSTEMTIME start_time, end_time;
+   LINUX: struct timespec start_time, end_time;
+
+3) WINDOWS: child_thread->thread_id = (int)GetCurrentThreadId();
+   LINUX: child_thread->thread_id = (int)MyPid();
+
+4) WINDOWS: GetSystemTime(&start_time);
+   LINUX: clock_gettime(CLOCK_REALTIME, &start_time);
+
+5) WINDOWS: GetSystemTime(&end_time);
+   LINUX: clock_gettime(CLOCK_REALTIME, &end_time);
+
+6) WINDOWS: DWORD WINAPI create_parent_thread(LPVOID parent_void)
+   LINUX: PROCESS create_parent_thread(void* parent_void)
+
+7) WINDOWS: HANDLE *child;
+   LINUX: PID *child;
+
+8) WINDOWS: child = (HANDLE*)malloc(number_of_thread * sizeof(HANDLE));
+   LINUX: child = (PID*)malloc(number_of_thread * sizeof(PID));
+   
+9) WINDOWS: int main (int argc, char *argv[]) 
+   LINUX: void mainp (int argc, char *argv[]) 
+
+10) WINDOWS: HANDLE parent_thread; 
+    LINUX: PID parent_thread; 
+
+11) WINDOWS: parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, dady_thread, 0, NULL); 
+    LINUX: parent_thread = Create((void(*)())create_parent_thread, 16000, "parent_thread", dady_thread, HIGH, USR);
+
+10) WINDOWS: HANDLE parent_thread; 
+   LINUX: PID parent_thread; 
+
+
+********************** Part A3 **********************
+
+- For part A3 of the assignment, we have to repeat part A in Posix pthreads(Linux).
+  The difference here would be the syntax of the thread operations.
+- In this part, we can exit threads in any manner so we will use a loop to check 
+  if the value of 'keep_running' is false or not. 
+- It will terminate the current thread if keep_running is false, calculates the 
+  thread's execution time, and exits the entire process with a success status code.
+
+- The difference of the syntax is listed below:
+
+1) WINDOWS: int thread_id = (int)GetCurrentThreadId();
+   LINUX: int thread_id = pthread_self();
+
+2) WINDOWS: DWORD WINAPI create_child_thread(LPVOID child_void)
+   LINUX: void *create_child_thread(void* child_void)
+
+3) WINDOWS: SYSTEMTIME start_time, end_time;
+   LINUX: struct timespec start_time, end_time;
+
+4) WINDOWS: child_thread->thread_id = (int)GetCurrentThreadId();
+   LINUX: child_thread->thread_id = pthread_self();
+
+5) WINDOWS: GetSystemTime(&start_time);
+   LINUX: clock_gettime(CLOCK_REALTIME, &start_time);
+
+6) WINDOWS: GetSystemTime(&end_time);
+   LINUX: clock_gettime(CLOCK_REALTIME, &end_time);
+
+7) WINDOWS: DWORD WINAPI create_parent_thread(LPVOID parent_void)
+   LINUX: void *create_parent_thread(void* parent_void)
+
+8) WINDOWS: HANDLE *child;
+   LINUX: pthread_t *child;
+
+9) WINDOWS: child = (HANDLE*)malloc(number_of_thread * sizeof(HANDLE));
+   LINUX: child = (pthread_t*))malloc(number_of_thread * sizeof(pthread_t));
+
+10) WINDOWS: parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, dady_thread, 0, NULL); 
+    LINUX: num_parent = pthread_create( &parent_thread,NULL, create_parent_thread, dady_thread);
 
 
