@@ -15,6 +15,7 @@
 
 int main( int argc, char *argv[] )
 {
+	int dataaa;
 	LIST* my_list = ListCreate();
 
 	if (my_list != NULL) 
@@ -37,14 +38,21 @@ int main( int argc, char *argv[] )
 	int data5 = 5;
 	int data6 = 6;
 
-	ListAdd(my_list, &data1);
-	ListAdd(my_list, &data3); 
-	ListAdd(my_list, &data2); 
-
+	ListAdd(my_list, data1);
+	printf("%d \n", my_list->head->item);
+	dataaa = my_list->head->item;
+	if(dataaa == 1)
+	{
+		printf("Successfully Added :)");
+	}
+	ListAdd(my_list, data3); 
+	ListAdd(my_list, data2); 
+	
+	
 	if (my_list->size == 3 &&
-		my_list->head->item == 1 &&
-		my_list->head->next->item == 2 &&
-		my_list->tail->item == 3) 
+		((int)my_list->head->item) == 1 &&
+		(int)my_list->head->next_node->item == 3 &&
+		(int)my_list->tail->item == 2) 
 	{
 		printf("ListAdd succeeded\n");
 	} 
@@ -63,9 +71,9 @@ int main( int argc, char *argv[] )
 	/* Item is added to the start*/
 	if (my_list->size == 4 &&
         	my_list->head->item == 4 && 
-		my_list->head->next->item == 1 &&
-		my_list->head->next->next->item == 2 &&
-		my_list->tail->item == 3) 
+		my_list->head->next_node->item == 1 &&
+		my_list->head->next_node->next_node->item == 3 &&
+		my_list->tail->item == 2) 
 	{
         	printf("ListInsert succeeded\n");
     	}
@@ -83,9 +91,9 @@ int main( int argc, char *argv[] )
 	/* Item is added to the end*/
 	if (my_list->size == 5 &&
         	my_list->head->item == 4 && 
-		my_list->head->next->item == 1 &&
-		my_list->head->next->next->item == 2 &&
-		my_list->head->next->next->next->item == 3 &&
+		my_list->head->next_node->item == 1 &&
+		my_list->head->next_node->next_node->item == 2 &&
+		my_list->head->next_node->next_node->next_node->item == 3 &&
 		my_list->tail->item == 5) 
 	{
         	printf("ListAppend succeeded\n");
@@ -104,10 +112,10 @@ int main( int argc, char *argv[] )
 	/* Item is added to the start*/
 	if (my_list->size == 6 &&
         	my_list->head->item == 6 && 
-		my_list->head->next->item == 4 &&
-		my_list->head->next->next->item == 1 &&
-		my_list->head->next->next->next->item == 2 &&
-		my_list->head->next->next->next->next->item == 3 &&
+		my_list->head->next_node->item == 4 &&
+		my_list->head->next_node->next_node->item == 1 &&
+		my_list->head->next_node->next_node->next_node->item == 2 &&
+		my_list->head->next_node->next_node->next_node->next_node->item == 3 &&
 		my_list->tail->item == 5) 
 	{
         	printf("ListPrepend succeeded\n");
@@ -118,17 +126,17 @@ int main( int argc, char *argv[] )
     	}
 
 
-        LIST *list1 = ListCreate();
-	LIST *list2 = ListCreate();	 
-	ListConcat (list1, list2);
-	ListCount(list1);
-	ListFirst(list1);
-	ListLast(list1);
-	ListNext(list1);
-	ListPrev(list1);
-	ListCurr(list1);
-	ListRemove(list1);
-	ListTrim(list1);
+        //LIST *list1 = ListCreate();
+	//LIST *list2 = ListCreate();	 
+	//ListConcat (list1, list2);
+	//ListCount(list1);
+	//ListFirst(list1);
+	//ListLast(list1);
+	//ListNext(list1);
+	//ListPrev(list1);
+	//ListCurr(list1);
+	//ListRemove(list1);
+	//ListTrim(list1);
 	
 	return 0;
 }

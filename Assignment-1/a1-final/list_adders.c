@@ -27,7 +27,7 @@ int available_list = 0, available_node = 0;
 
 LIST *ListCreate ()
 {
-	List *new_list;
+	LIST *new_list;
 	if(assigning_list)
 	{
 		list_pool = (LIST*)malloc( MAX_LIST * sizeof(LIST));
@@ -61,28 +61,35 @@ LIST *ListCreate ()
  * Returns 0 on success, -1 on failure.
  */
 									
-int ListAdd (LIST *list, void* item)
+int ListAdd (LIST *list, void* i)
 {
-
 	NODE *new_node;
-	NODE *temp_current_node;
 
-	/* Check if list is empty */ 
+	/* Check if node is available or not */
 	if (available_node >= MAX_NODE)
 	{
 		printf("List is full, which means we don;t have any free node in list.");
 		return -1;
 	}
+
+	/* Check if the list is empty */ 
+	if (list == NULL) 
+	{                                                               										
+		printf("Error in procedure ListInsert:invalid parameter list");
+		return -1;
+	}
+	
 	new_node = node_pool + available_node;
 	available_node += 1;
-	new_node->item = item;
+	new_node->item = i;
 
 	/* Add node when list is empty */ 
 	if (list->size == 0)
 	{
-		new_node->next_node = NULL;
 		list->head = new_node;
-		list->tail = new_node;	
+		list->tail = new_node;
+		new_node->prev_node= NULL;
+		new_node->next_node= NULL;	
 	}
 	/* Insert at the end*/
 	else if (list->current_node == list->tail)
@@ -103,7 +110,6 @@ int ListAdd (LIST *list, void* item)
 
 	list->current_node = new_node;
 	list->size += 1;
-	available_node += 1;
 
 	return 0;
 }
@@ -116,11 +122,16 @@ int ListAdd (LIST *list, void* item)
  *
  *  Returns 0 on success, -1 on failure.
  */
-int ListInsert (LIST *list, void* item)
+int ListInsert (LIST *list, void* i)
 {
-	//NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = &node_pool;
-	new_node->item = item;
+	NODE *new_node;
+	
+	/* Check if node is available or not */
+	if (available_node >= MAX_NODE)
+	{
+		printf("List is full, which means we don;t have any free node in list.");
+		return -1;
+	}
 
 	/* Check if the list is empty */ 
 	if (list == NULL) 
@@ -128,34 +139,40 @@ int ListInsert (LIST *list, void* item)
 		printf("Error in procedure ListInsert:invalid parameter list");
 		return -1;
 	}
+	
+	new_node = node_pool + available_node;
+	available_node += 1;
+	new_node->item = i;
+
 	/* Add node when list is empty */ 
-	else if (list->size == 0)
+	if (list->size == 0)
 	{
 		list->head = new_node;
 		list->tail = new_node;	
-		new_node->prev = NULL;
-		new_node->next = NULL;
+		new_node->prev_node= NULL;
+		new_node->next_node= NULL;
 	}
+
 	/* Insert at the start*/
 	else if (list->current_node == list->head)
 	{
-		new_node->prev = NULL;
-		new_node->next = list->current_node;
-		list->current_node->prev = new_node;
+		new_node->prev_node= NULL;
+		new_node->next_node= list->current_node;
+		list->current_node->prev_node= new_node;
 		list->head = new_node;
 	}
+
 	/* Insert in the middle */
 	else
 	{
-		new_node->prev = list->current_node->prev;
-		new_node->next = list->current_node;
-		new_node->prev->next = new_node;
-		list->current_node->prev = new_node;
+		new_node->prev_node= list->current_node->prev_node;
+		new_node->next_node= list->current_node;
+		new_node->prev_node->next_node= new_node;
+		list->current_node->prev_node= new_node;
 	}
 
 	list->current_node = new_node;
-	list->size++;
-	node_index += 1;
+	list->size += 1;
 
 	return 0;
 }
@@ -168,36 +185,45 @@ int ListInsert (LIST *list, void* item)
  */
 int ListAppend (LIST *list, void* item)
 {
-	//NODE *new_node = node + sizeof(NODE)*node_index
-	NODE *new_node = &node_pool;
+	NODE *new_node;
+
+	/* Check if node is available or not */
+	if (available_node >= MAX_NODE)
+	{
+		printf("List is full, which means we don;t have any free node in list.");
+		return -1;
+	}
+
+	/* Check if the list is empty */ 
+	if (list == NULL) 
+	{                                                               										
+		printf("Error in procedure ListInsert:invalid parameter list");
+		return -1;
+	}
+
+	new_node = node_pool + available_node;
+	available_node += 1;
 	new_node->item = item;
 
-	/* Check if the list is empty */
-        if (list == NULL)
-        {
-                printf("Error in procedure ListAppend:invalid parameter list");
-		return -1;
-        }
         /* Add node when list is empty */ 
-	else if (list->size == 0)
+	if (list->size == 0)
 	{
 		list->head = new_node;
 		list->tail = new_node;	
-		new_node->prev = NULL;
-		new_node->next = NULL;	
+		new_node->prev_node= NULL;
+		new_node->next_node= NULL;	
 	}
 	/* Insert at the end*/
 	else
 	{
-		new_node->prev = list->tail;
-		new_node->next = NULL;
+		new_node->prev_node= list->tail;
+		new_node->next_node= NULL;
 		list->tail = new_node;
-		list->tail->next = new_node;
+		list->tail->next_node= new_node;
 	}
 	
 	list->current_node = new_node;
-	list->size++;
-	node_index += 1;
+	list->size += 1;
 
 	return 0;
 }
@@ -210,38 +236,45 @@ int ListAppend (LIST *list, void* item)
  */
 int ListPrepend (LIST *list, void* item)
 {
-	NODE node;
+	NODE *new_node;
 
-        //NODE *new_node = node + sizeof(NODE)*node_index;
-	NODE *new_node = &node_pool;
+	/* Check if node is available or not */
+	if (available_node >= MAX_NODE)
+	{
+		printf("List is full, which means we don;t have any free node in list.");
+		return -1;
+	}
+
+	/* Check if the list is empty */ 
+	if (list == NULL) 
+	{                                                               										
+		printf("Error in procedure ListInsert:invalid parameter list");
+		return -1;
+	}
+
+	new_node = node_pool + available_node;
+	available_node += 1;
 	new_node->item = item;
 
-	/* Check if the list is empty */
-        if (list == NULL)
-        {	
-                printf("Error in procedur ListPrepend:invalid parameter list");
-		return -1;
-        }
         /* Add node when list is empty */ 
-	else if (list->size == 0)
+	if (list->size == 0)
 	{
 		list->head = new_node;
 		list->tail = new_node;	
-		new_node->prev = NULL;
-		new_node->next = NULL;	
+		new_node->prev_node= NULL;
+		new_node->next_node= NULL;	
 	}
 	/* Insert at the front*/
 	else
 	{
-		new_node->prev = NULL;
-		new_node->next = list->head;
+		new_node->prev_node= NULL;
+		new_node->next_node= list->head;
 		list->head = new_node;
-		list->head->prev = new_node;
+		list->head->prev_node= new_node;
 	}
 	
 	list->current_node = new_node;
-	list->size++;
-	node_index += 1;
+	list->size += 1;
 
 	return 0;
 }
