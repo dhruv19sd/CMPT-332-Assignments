@@ -60,7 +60,7 @@ void *ListRemove (LIST *list)
 	{
 		list->current_node->prev_node->next_node = removed_node->next_node;
 		list->current_node = removed_node->next_node;
-		list->current_node->prev_node = removed_node->next_node;
+		list->current_node->prev_node = removed_node->prev_node;
 		 
 	}
 	
@@ -164,8 +164,8 @@ void ListConcat (LIST *list1, LIST *list2)
 		list1->tail = list2->tail;
 		list1->current_node = list1->head;
 	}
-        else
-        {
+    else
+    {
 		list1->tail->next_node = list2->head;
 		list2->head->prev_node = list1->tail;
 		list1->tail = list2->tail;

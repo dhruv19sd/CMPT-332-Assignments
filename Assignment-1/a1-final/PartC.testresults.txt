@@ -1,0 +1,92 @@
+/*
+ * A1-Phase3
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+
+List is created successfully.
+
+*******************************************************************
+         Testing For list_adder.c file functions.
+*******************************************************************
+Item added successfully trough ListAdd() method.
+
+Item added successfully through ListAppend() method.
+
+Item added successfully through ListAdd() method.
+
+Item added successfully.through ListAppend() method
+
+Item added successfullythrough ListPrepend() method.
+
+Item added successfully through ListInsert() method.
+
+List contents:
+12 
+28 
+19 
+3 
+20 
+1 
+
+Total Number of Items: 6
+
+
+    Testing completed for list_adder.c file functions.
+
+*******************************************************************
+         Testing For list_movers.c file functions.
+*******************************************************************
+Got the expected result for ListFirst() method.
+
+Got the expected result for ListLast() method.
+
+Current node is at the end of the list so I cannot procede next.Got the expected result for ListNext() method.
+
+Got the expected result for ListPrev() method.
+
+Got the expected result for ListFirst() method.
+
+
+    Testing completed for list_movers.c file functions.
+
+*******************************************************************
+         Testing For list_removers.c file functions.
+*******************************************************************
+Got the expected result for ListRemove() method.
+
+List contents after executing ListRemove() method:
+12 
+28 
+19 
+3 
+1 
+Got the expected result for ListTrim() method.
+
+List contents after executing ListTrim() method:
+12 
+28 
+19 
+3 
+List is free now.
+List contents after executing ListConcat() method:
+12 
+28 
+19 
+3 
+5376 
+22025824 
+22025856 
+22025888 
+22025920 
+73 
+
+
+*******************************************************************
+         Testing completed succesfully for all Functions.  :))
+*******************************************************************

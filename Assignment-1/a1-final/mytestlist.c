@@ -1,5 +1,5 @@
 /*
- * A1-Phase2
+ * A1-Phase3
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -11,132 +11,283 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-#include "list.h"
+#include <list.h>
 
-int main( int argc, char *argv[] )
+int intComparator(void *first_arg, void* second_arg)
 {
-	int dataaa;
-	LIST* my_list = ListCreate();
-
-	if (my_list != NULL) 
+	if(*(int*)first_arg == *(int*)second_arg)
 	{
-		printf("ListCreate succeeded\n");
-	}
-	else 
-	{
-		printf("ListCreate failed\n");
+		return 0;
 	}
 
-	/*************************************************************************/
+	return 1;
+}
 
-	/* ListAdd Testing */
+void freeItem(void *free_any)
+{
+	free(free_any);
+	return;
+}
 
-	int data1 = 1;
-	int data2 = 2;
-	int data3 = 3;
-	int data4 = 4;
-	int data5 = 5;
-	int data6 = 6;
 
-	ListAdd(my_list, data1);
-	printf("%d \n", my_list->head->item);
-	dataaa = my_list->head->item;
-	if(dataaa == 1)
+int main()
+{
+	LIST *test_list;
+	LIST *test_list2;
+	NODE *current;
+	int *result;
+	int *test1, *test2, *test3, *test4, *test5, *test6;
+	int *test7, *test8, *test9, *test10, *test11, *test12;
+
+	test1 = (int*)malloc(sizeof(int));	
+	test2 = (int*)malloc(sizeof(int));	
+	test3 = (int*)malloc(sizeof(int));	
+	test4 = (int*)malloc(sizeof(int));	
+	test5 = (int*)malloc(sizeof(int));	
+	test6 = (int*)malloc(sizeof(int));	
+	test7 = (int*)malloc(sizeof(int));	
+	test8 = (int*)malloc(sizeof(int));	
+	test9 = (int*)malloc(sizeof(int));	
+	test10 = (int*)malloc(sizeof(int));	
+	test11 = (int*)malloc(sizeof(int));	
+	test12 = (int*)malloc(sizeof(int));	
+	test_list = ListCreate();
+	test_list2 = ListCreate();
+	if(test_list == NULL && test_list2 == NULL)
 	{
-		printf("Successfully Added :)");
+		printf("Error has been occur during allocating new list.\n\n");
 	}
-	ListAdd(my_list, data3); 
-	ListAdd(my_list, data2); 
-	
-	
-	if (my_list->size == 3 &&
-		((int)my_list->head->item) == 1 &&
-		(int)my_list->head->next_node->item == 3 &&
-		(int)my_list->tail->item == 2) 
-	{
-		printf("ListAdd succeeded\n");
-	} 
-	else 
-	{
-		printf("ListAdd failed\n");
-	}
-
-	/*************************************************************************/
-
-	/* ListInsert Testing */
-
-	my_list->current_node = my_list->head;
-	ListInsert(my_list,&data4);
-
-	/* Item is added to the start*/
-	if (my_list->size == 4 &&
-        	my_list->head->item == 4 && 
-		my_list->head->next_node->item == 1 &&
-		my_list->head->next_node->next_node->item == 3 &&
-		my_list->tail->item == 2) 
-	{
-        	printf("ListInsert succeeded\n");
-    	}
 	else
 	{
-        	printf("ListInsert failed\n");
-    	}
+		printf("List is created successfully.\n\n");
+	}
 
-	/*************************************************************************/	
 
-	/* ListAppend Testing */
-
-	ListAppend(my_list,&data5);
-
-	/* Item is added to the end*/
-	if (my_list->size == 5 &&
-        	my_list->head->item == 4 && 
-		my_list->head->next_node->item == 1 &&
-		my_list->head->next_node->next_node->item == 2 &&
-		my_list->head->next_node->next_node->next_node->item == 3 &&
-		my_list->tail->item == 5) 
+	printf("*******************************************************************");
+	printf("\n         Testing For list_adder.c file functions.\n");
+	printf("*******************************************************************\n");
+	
+	*test1 = 19;
+	ListAdd(test_list, test1);
+	if( (*(int*)ListCurr(test_list)) == *test1)
 	{
-        	printf("ListAppend succeeded\n");
-    	}
+		printf("Item added successfully trough ListAdd() method.\n\n");
+	}
 	else
 	{
-        	printf("ListAppend failed\n");
-    	}
+		printf("Item did not added at the right place. Expected item: %d\n\n", *test1);
+	}
 
-	/*************************************************************************/
-	
-	/* ListPrepend Testing */
 
-	ListPrepend(my_list,&data6);
-
-	/* Item is added to the start*/
-	if (my_list->size == 6 &&
-        	my_list->head->item == 6 && 
-		my_list->head->next_node->item == 4 &&
-		my_list->head->next_node->next_node->item == 1 &&
-		my_list->head->next_node->next_node->next_node->item == 2 &&
-		my_list->head->next_node->next_node->next_node->next_node->item == 3 &&
-		my_list->tail->item == 5) 
+	*test2 = 3;
+	ListAppend(test_list, test2);
+	if( (*(int*)ListCurr(test_list)) == *test2)
 	{
-        	printf("ListPrepend succeeded\n");
-    	}
+		printf("Item added successfully through ListAppend() method.\n\n");
+	}
 	else
 	{
-        	printf("ListPrepend failed\n");
-    	}
+		printf("Item did not added at the right place. Expected item: %d\n\n", *test2);
+	}
 
 
-        //LIST *list1 = ListCreate();
-	//LIST *list2 = ListCreate();	 
-	//ListConcat (list1, list2);
-	//ListCount(list1);
-	//ListFirst(list1);
-	//ListLast(list1);
-	//ListNext(list1);
-	//ListPrev(list1);
-	//ListCurr(list1);
-	//ListRemove(list1);
-	//ListTrim(list1);
+	*test3 = 20;
+	ListAdd(test_list, test3);
+	if( (*(int*)ListCurr(test_list)) == *test3)
+	{
+		printf("Item added successfully through ListAdd() method.\n\n");
+	}
+	else
+	{
+		printf("Item did not added at the right place. Expected item: %d\n\n", *test3);
+	}
+
+	*test4 = 1;
+	ListAppend(test_list, test4);
+	if( (*(int*)ListCurr(test_list)) == *test4)
+	{
+		printf("Item added successfully.through ListAppend() method\n\n");
+	}
+	else
+	{
+		printf("Item did not added at the right place. Expected item: %d\n\n", *test4);
+	}
+
+	*test5 = 28;
+	ListPrepend(test_list, test5);
+	if( (*(int*)ListCurr(test_list)) == *test5)
+	{
+		printf("Item added successfullythrough ListPrepend() method.\n\n");
+	}
+	else
+	{
+		printf("Item did not added at the right place. Expected item: %d\n\n", *test5);
+	}
+
+	*test6 = 12;
+	ListInsert(test_list, test6);
+	if( (*(int*)ListCurr(test_list)) == *test6)
+	{
+		printf("Item added successfully through ListInsert() method.\n\n");
+	}
+	else
+	{	
+		printf("\nItem did not added at the right place. Expected item: %d\n\n", *test6);
+	}
+
+
+    printf("List contents:\n");
+    current = test_list->head;
+    while (current != NULL) {
+        int *data = (int *)current->item;
+        printf("%d \n", *data);
+        current = current->next_node;
+    }
+
+    printf("\n");
+	printf("Total Number of Items: %d\n\n", ListCount(test_list));
+
+	printf("\n    Testing completed for list_adder.c file functions.\n\n");
+
+	printf("*******************************************************************");
+	printf("\n         Testing For list_movers.c file functions.\n");
+	printf("*******************************************************************\n");
+
+	result = (int*)ListFirst(test_list);
+	if(result == (int*)(test_list->head->item))
+	{
+		printf("Got the expected result for ListFirst() method.\n\n");
+	}
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", *(int*)(test_list->head->item), *result);
+	}
+
+	result = (int*)ListLast(test_list);
+	if(result == (int*)(test_list->tail->item))
+	{
+		printf("Got the expected result for ListLast() method.\n\n");
+	}
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", *(int*)(test_list->tail->item), *result);
+	}
+
+	result = (int*)ListNext(test_list);
+	if(result == NULL)
+	{
+		printf("Got the expected result for ListNext() method.\n\n");
+	}
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", *(int*)(NULL), *result);
+	}
+
+	result = (int*)ListPrev(test_list);
+	if(result == (int*)(test_list->tail->prev_node->item))
+	{
+		printf("Got the expected result for ListPrev() method.\n\n");
+	}
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", *(int*)(test_list->tail->prev_node->item), *result);
+	}
+
+	result = (int*)ListCurr(test_list);
+	if(result == (int*)(test_list->current_node->item))
+	{/*
+ * A1-Phase2
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+		printf("Got the expected result for ListFirst() method.\n\n");
+	}
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", *(int*)(test_list->current_node->item), *result);
+	}
 	
+	printf("\n    Testing completed for list_movers.c file functions.\n\n");
+
+	printf("*******************************************************************");
+	printf("\n         Testing For list_removers.c file functions.\n");
+	printf("*******************************************************************\n");
+
+	result = (int*)ListRemove(test_list);
+
+	if(*result == 20)
+	{
+		printf("Got the expected result for ListRemove() method.\n\n");
+	}
+
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", 20, *result);
+	}
+
+
+	printf("List contents after executing ListRemove() method:\n");
+    current = test_list->head;
+    while (current != NULL) {
+        int *data = (int *)current->item;
+        printf("%d \n", *data);
+        current = current->next_node;
+    }
+
+	result = (int*)ListTrim(test_list);
+
+	if(*result == 1)
+	{
+		printf("Got the expected result for ListTrim() method.\n\n");
+	}
+
+	else
+	{
+		printf("Expected result: %d, Actual Result: %d\n\n", 1, *result);
+	}
+
+	printf("List contents after executing ListTrim() method:\n");
+    current = test_list->head;
+    while (current != NULL) {
+        int *data = (int *)current->item;
+        printf("%d \n", *data);
+        current = current->next_node;
+    }
+
+	*test7 = 34;
+	*test8 = 23;
+	*test9 = 45;
+	*test10 = 64;
+	*test11 = 75;
+	*test12 = 73;
+
+	ListAdd(test_list2, test7);
+	ListAdd(test_list2, test8);
+	ListAdd(test_list2, test9);
+	ListAdd(test_list2, test10);
+	ListAdd(test_list2, test11);
+	ListAdd(test_list2, test12);
+
+	ListConcat(test_list, test_list2);
+
+	printf("\nList contents after executing ListConcat() method:\n");
+	current = test_list->head;
+    while (current != NULL) {
+        int *data = (int *)current->item;
+        printf("%d \n", *data);
+        current = current->next_node;
+    }
+
+
+		printf("\n\n*******************************************************************");
+	printf("\n         Testing completed succesfully for all Functions.  :))\n");
+	printf("*******************************************************************\n");
+
+
 	return 0;
 }
