@@ -73,11 +73,9 @@ void *ListLast (LIST *list)
 		printf("List is empty. \n\n");
 		return NULL;
 	}
-	else
-	{
-		list->current_node = list->tail
-		return list->tail->item;
-	}
+
+	list->current_node = list->tail;
+	return list->tail->item;
 }
 
 /*
@@ -161,7 +159,6 @@ void *ListCurr (LIST *list)
 	}
 	else
 	{
-		printf("Got to procedure ListCurr\n\n");
 		return list->current_node->item;
 	}
 }
@@ -178,10 +175,23 @@ void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonA
 		printf("Error in procedure ListSearch: invalid parameter list\n\n");
 		return NULL;
 	}
-	else
+	else if(list->size == 0)
 	{
-		printf("Got to procedure ListSearch\n\n");
-		return list->current_node->item;
+		printf("List is empty");
+		return NULL;
 	}
+	
+	while((comparator(comparisonArg, list->current_node->item) != 1) && (list->current_node != NULL))
+	{
+		list->current_node = list->current_node->next_node;
+	}
+	
+	if(list->current_node == NULL)
+	{
+		printf("No item found");
+		return NULL;
+	}
+	
+	return list->current_node->item;
 }
 
