@@ -1,5 +1,5 @@
 /*
- * A1-Phase2
+ * A1-Phase3
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -195,7 +195,16 @@ int main()
 
 	result = (int*)ListCurr(test_list);
 	if(result == (int*)(test_list->current_node->item))
-	{
+	{/*
+ * A1-Phase2
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
 		printf("Got the expected result for ListFirst() method.\n\n");
 	}
 	else
