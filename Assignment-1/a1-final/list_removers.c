@@ -1,5 +1,4 @@
 /*
- * A1-Phase1
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi

@@ -1,5 +1,4 @@
 /*
- * A1-Phase2
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -12,19 +11,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-
 #include <list.h>
-										
-/*
- * This function makes a new, empty list and returns its reference on success.
- * It returns a NULL pointer on failure, otherwise it return new_list.
- */
-
+									
 LIST *list_pool;
 NODE *node_pool;
 bool assigning_list = true; 
 int available_list = 0, available_node = 0;
 
+/*
+ * This function makes a new, empty list and returns its reference on success.
+ * It returns a NULL pointer on failure, otherwise it return new_list.
+ */
 LIST *ListCreate ()
 {
 	LIST *new_list;
@@ -35,7 +32,6 @@ LIST *ListCreate ()
 		assigning_list = false;
 	}
 
-	
 	if ( available_list >= MAX_LIST )
 	{
 		printf("There is no list available in List pool.");
@@ -61,7 +57,7 @@ LIST *ListCreate ()
  * Returns 0 on success, -1 on failure.
  */
 									
-int ListAdd (LIST *list, void* i)
+int ListAdd (LIST list, void i)
 {
 	NODE *new_node;
 
@@ -122,7 +118,7 @@ int ListAdd (LIST *list, void* i)
  *
  *  Returns 0 on success, -1 on failure.
  */
-int ListInsert (LIST *list, void* i)
+int ListInsert (LIST list, void i)
 {
 	NODE *new_node;
 	
@@ -183,7 +179,7 @@ int ListInsert (LIST *list, void* i)
  *
  * Returns 0 on success, -1 on failure.
  */
-int ListAppend (LIST *list, void* item)
+int ListAppend (LIST list, void item)
 {
 	NODE *new_node;
 
@@ -218,8 +214,8 @@ int ListAppend (LIST *list, void* item)
 	{
 		new_node->prev_node= list->tail;
 		new_node->next_node= NULL;
+		list->tail->next_node = new_node;
 		list->tail = new_node;
-		list->tail->next_node= new_node;
 	}
 	
 	list->current_node = new_node;
@@ -234,7 +230,7 @@ int ListAppend (LIST *list, void* item)
  *
  * Returns 0 on success, -1 on failure.
  */
-int ListPrepend (LIST *list, void* item)
+int ListPrepend (LIST list, void item)
 {
 	NODE *new_node;
 
@@ -278,4 +274,3 @@ int ListPrepend (LIST *list, void* item)
 
 	return 0;
 }
-

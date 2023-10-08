@@ -1,5 +1,4 @@
 /*
- * A1-Phase1
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -168,7 +167,7 @@ void *ListCurr (LIST *list)
  * match is found or the end of the list is reached. 
  * Returns list->current_node->item on succes and NULL on failure.
  */
-void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonArg)
+void ListSearch (LIST *list, int (*comparator)(void, void*), void* comparisonArg)
 {
 	if (list == NULL)
 	{
@@ -194,4 +193,3 @@ void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonA
 	
 	return list->current_node->item;
 }
-

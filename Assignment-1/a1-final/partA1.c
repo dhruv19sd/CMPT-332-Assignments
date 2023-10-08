@@ -1,4 +1,5 @@
 /*
+ * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi 
  * NSID: ojk162, pzd905 
@@ -12,9 +13,11 @@
 #include "square.h"
 #include <stdbool.h>
 
+
 bool keep_running = true;
 CHILD_T *child_thread;
 
+/* This function returns the thread id */
 int thread_id()
 {
 	int thread_id;
@@ -22,6 +25,7 @@ int thread_id()
 	return thread_id;
 }
 
+/* This functions count the number of invocation of square function */
 void count_of_square(int thread_id)
 {
 	int i;
@@ -36,6 +40,7 @@ void count_of_square(int thread_id)
 	}
 }
 
+/* This function prints the information of all the threads */
 void print_info()
 {
 	int i;
@@ -51,18 +56,21 @@ void print_info()
 	printf("\nThreads Successfully executed :)");
 }
 
-
+/* This function creates the child thread */
 DWORD WINAPI create_child_thread(LPVOID child_void)
 {
 	int i;
 	SYSTEMTIME start_time, end_time;
 	CHILD_T *child_thread;
 
+	/* Returns the current thread id */
        	child_thread = (CHILD_T*)child_void;
 	child_thread->thread_id = (int)GetCurrentThreadId();
 	
+	/* Returns the start time */
 	GetSystemTime(&start_time);
 	
+	/* This loop calls the square function */
 	for(i = 1; i <= (child_thread->square_size); i++)
 	{
 		if(keep_running)
@@ -71,24 +79,27 @@ DWORD WINAPI create_child_thread(LPVOID child_void)
 		}
 	}
 
+	/* Returns the end time */
 	GetSystemTime(&end_time);
 	child_thread->exce_time = (double)(end_time.wHour - start_time.wHour) * 3600 +  (double)(end_time.wMinute - end_time.wMinute) * 60 + (double)(end_time.wSecond - start_time.wSecond) + (double)(end_time.wMilliseconds - start_time.wMilliseconds) * 0.001;
-
 	return 0;
-	
 }
 
-
+/* This function creates the parent thread */
 DWORD WINAPI create_parent_thread(LPVOID parent_void)
-{
+{	
 	PARENT_T *parent_thread;
 	int number_of_thread, i;
 	HANDLE *child;
 
+	/* Returns the number of thread */
 	parent_thread = (PARENT_T*)parent_void;
 	number_of_thread = parent_thread->threads_arg;
+
+	/* Allocate the memory for child thread */
 	child = (HANDLE*)malloc(number_of_thread * sizeof(HANDLE)) ;
 
+	/* This loop creates the child thread */
 	for(i = 0; i < number_of_thread; i++)
 	{
 		child_thread[i].square_size = parent_thread->size_args;
@@ -102,51 +113,63 @@ DWORD WINAPI create_parent_thread(LPVOID parent_void)
 		}
 	}
 
+	/* Sleep for the deadline time */
 	Sleep((parent_thread->deadline_arg) * 1000);
 
+	/* Terminates the child thread */
 	keep_running = false;
-
 	return 0;
 }
 
-
 int main (int argc, char *argv[]) 
 {
-
+	/* Three command line parameters */
 	int threads;
 	int deadline;
 	int size;
+
+	/* Child and parent thread */
 	PARENT_T *dady_thread;
 	HANDLE parent_thread; 
+
+	/* Check the number of command line parameters */
        	if(argc != 4) 
 	{
 	       	printf("Invalid number of argument, it should be 3 argument for threads, deadline and size.");
 		return -1; 
 	}
 
+	/* Convert the command line parameters into integer */
 	threads	= atoi(argv[1]);
 	deadline = atoi(argv[2]);
 	size = atoi(argv[3]);
 
+	/* Allocate the memory for child and parent thread */
 	child_thread = (CHILD_T*)malloc((threads) * sizeof(CHILD_T));
 	dady_thread = (PARENT_T*)malloc(sizeof(PARENT_T));
 
+	/* Check the command line parameters */
 	if(threads < 0 || deadline < 0 || size < 0)
 	{
 		printf("Something wrong with command line perameter. One of the perameter is negative number.");
 		return -1;
 	}
 
+	/* Check the memory allocation */
 	dady_thread->threads_arg = threads;
        	dady_thread->deadline_arg = deadline;
        	dady_thread->size_args = size;
 
+	/* Create the parent thread */
 	parent_thread = CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)create_parent_thread, dady_thread, 0, NULL);
 
+	/* Sleep for the deadline time */
 	Sleep((deadline) * 1000);
 
+	/* Terminates the child thread */
 	keep_running = false;
 
+	/* Check the parent thread */
 	if(parent_thread == NULL)
 	{
 		printf("CreateThread function is not able to make thread for parent.");
@@ -154,7 +177,6 @@ int main (int argc, char *argv[])
 	}
 
 	print_info();
-
 	return 0;
 }
 

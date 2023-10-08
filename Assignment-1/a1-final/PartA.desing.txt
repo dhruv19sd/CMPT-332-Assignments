@@ -108,7 +108,6 @@ b) number of invocations of the Square() procedure by the current thread.
 - In this case, the parent would be responsible for printing out the statistics 
   for each child that had not finished executing when the deadline occurred.
 
-
 - The difference of the syntax is listed below:
 
 1) WINDOWS: WORD WINAPI create_child_thread(LPVOID child_void)
