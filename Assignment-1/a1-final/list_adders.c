@@ -218,8 +218,8 @@ int ListAppend (LIST *list, void* item)
 	{
 		new_node->prev_node= list->tail;
 		new_node->next_node= NULL;
+		list->tail->next_node = new_node;
 		list->tail = new_node;
-		list->tail->next_node= new_node;
 	}
 	
 	list->current_node = new_node;
