@@ -45,7 +45,7 @@ int ListAppend (LIST *list, void* item);
 int ListPrepend (LIST *list, void* item);
 void *ListRemove (LIST *list);
 void ListConcat (LIST *list1, LIST *list2);
-void ListFree (LIST *list, void *itemFree);
+void ListFree (LIST *list, void(*itemFree)(void*));
 void *ListTrim (LIST *list);
 void *ListSearch (LIST *list, int (*comparator)(void*, void*), void* comparisonArg);
 
