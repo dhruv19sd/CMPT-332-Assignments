@@ -1,5 +1,5 @@
 /*
- * A1-Phase2
+ * A1-Phase3
  * Group 10
  *
  * Name: Vidhi Dhorajia, Dhruv Dalwadi
@@ -11,48 +11,47 @@
 
  ********************** Test Plan for list_adders.c **********************
 
-1. ListCreate Testing:
+1. Testing List Creation:
+   - Initialize two LIST objects, test_list and test_list2.
+   - Ensure both lists are created successfully.
 
-- Create an empty list using the ListCreate function.
-- Check if the list was created successfully.
-- If successful, print "ListCreate succeeded," otherwise print "ListCreate 
-  failed."
-								
-2. ListAdd Testing:
+2. Testing List Addition:
+   - Add items to test_list using ListAdd, ListAppend, and ListPrepend functions.
+   - Verify that each item is added at the correct position in the list.
 
-- Create an empty list using the ListCreate function.
-- Add three items (1, 2, 3) to the list using ListAdd.
-- Check if the list size is 3 and if the items are in the correct order 
-  1,2,3.
-- If successful, print "ListAdd succeeded," otherwise print "ListAdd 
-  failed."		
+3. Testing List Insertion:
+   - Use ListInsert to add an item to test_list.
+   - Confirm that the item is inserted correctly.
 
-3. ListInsert Testing:
+4. Testing List Count:
+   - Check the count of items in test_list using ListCount.
+   - Ensure it matches the expected count.
 
-- Create an empty list using the ListCreate function.
-- Add another item (4) to the list using ListAdd.
-- Use ListInsert to insert 4 at the beginning of the list.
-- Check if the list size is 4 and if the elements are in the correct order 
-  4,1,2,3.
-- If successful, print "ListInsert succeeded," otherwise print 
- "ListInsert failed."
+5. Testing List Navigation:
+   - Use ListFirst, ListLast, ListNext, and ListPrev functions.
+   - Verify that the functions return the expected results.
 
-4. ListAppend Testing:
+6. Testing List Removal:
+   - Execute ListRemove on test_list.
+   - Confirm that the correct item is removed from the list.
+   - Check the updated list contents.
+   - Execute ListTrim on test_list.
+   - Confirm that the correct item is trimmed from the list.
+   - Check the updated list contents.
 
-- Create an empty list using the ListCreate function.
-- Add another item (5) to the list using ListAdd.
-- Use ListAppend to add another item 5 at the end of the list.
-- Check if the list size is 5 and if the elements are in the correct order
-  4,1,2,3,5.
-- If successful, print "ListAppend succeeded," otherwise print "ListAppend
-  failed.
+7. Testing List Concatenation:
+   - Add items to test_list2.
+   - Concatenate test_list2 to test_list using ListConcat.
+   - Verify that the items from test_list2 are added to the end of test_list.
 
-5. ListPrepend Testing:
+8. Testing List Cleanup:
+   - Free memory allocated for all dynamically allocated items and lists.
 
-- Create an empty list using the ListCreate function.
-- Add another item (6) to the list using ListAdd.
-- Use ListPrepend to add another item 6 at the beginning of the list.
-- Check if the list size is 6 and if the elements are in the correct order 
-  6,4,1,2,3,5.
-- If successful, print "ListPrepend succeeded," otherwise print "ListPrepend 
-  failed."
+9. Overall Testing Completion:
+   - Confirm that all tests have been executed without errors.
+
+10. Test Summary:
+   - Summarize the test results and indicate whether all functions behaved as expected.
+
+11. Cleanup and Exit:
+   - Free memory and terminate the program.

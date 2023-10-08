@@ -1,0 +1,58 @@
+# A1-Phase3
+# Group 10
+# Name: Vidhi Dhorajia, Dhruv Dalwadi
+# NSID: ojk162, pzd905
+# Student no: 11331124, 11356773
+# Course name: CMPT 332
+
+
+***********************************
+Test Plan for PartA1:
+***********************************
+
+Input 1:
+$ ./partA1.exe 20 20 2000
+
+Input 2:
+$ ./partA1.exe 3 3 5000
+
+Input 3:
+$ ./partA1.exe 10 10 200
+
+Input 4:
+$ ./partA1.exe 10 10 2000
+
+
+***********************************
+Test Cases for partA2:
+***********************************
+
+Input 1:
+$ ./partA2 1 2 2
+
+Input 2:
+$ ./partA2 2 1
+
+Input 3:
+$ ./partA2 -1 3 0
+
+Input 4:
+$ ./partA2 5 5 5
+
+
+***********************************
+Test Cases for partA3:
+***********************************
+
+Input 1:
+$ ./partA3 2 7 6
+
+Input 2:
+$ ./partA3 6 8
+
+Input 3:
+$ ./partA2 0 8 -3
+
+Input 4:
+$ ./partA2 4 3 2
+
