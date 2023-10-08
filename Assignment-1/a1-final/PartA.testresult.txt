@@ -5,7 +5,7 @@
 # Student no: 11331124, 11356773
 # Course name: CMPT 332
 
-*******************************************************************************
+******************************************************************************
 Results for PartA1:
 ******************************************************************************
 
@@ -200,7 +200,7 @@ Thread Successfully executed :)
 
 *******************************************************************************
 Results for PartA2:
-******************************************************************************
+*******************************************************************************
 
 Output 1:
 1)
@@ -213,10 +213,12 @@ All memory are cleaned up and also all threads are killed :)
 exiting threads
 
 Output 2:
-Invalid number of argument, it should be 3 argument for threads, deadline and size.
+Invalid number of argument, it should be 3 argument for threads, deadline and 
+size.
 
 Output 3:
-Something wrong with command line perameter. One of the perameter is negative number.
+Something wrong with command line perameter. One of the perameter is negative 
+number.
 
 Output 4:
 1) 
@@ -262,10 +264,12 @@ Number of Invocations: 27
 Thread Successfully executed :)
 
 Output 2:
-Invalid number of argument, it should be 3 argument for threads, deadline and size.
+Invalid number of argument, it should be 3 argument for threads, deadline and 
+size.
 
 Output 3:
-Something wrong with command line perameter. One of the perameter is negative number.
+Something wrong with command line perameter. One of the perameter is negative
+number.
 
 Output 4:
 1) 

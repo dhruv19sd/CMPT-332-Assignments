@@ -16,7 +16,8 @@
    - Ensure both lists are created successfully.
 
 2. Testing List Addition:
-   - Add items to test_list using ListAdd, ListAppend, and ListPrepend functions.
+   - Add items to test_list using ListAdd, ListAppend, and ListPrepend
+     functions.
    - Verify that each item is added at the correct position in the list.
 
 3. Testing List Insertion:
@@ -42,7 +43,8 @@
 7. Testing List Concatenation:
    - Add items to test_list2.
    - Concatenate test_list2 to test_list using ListConcat.
-   - Verify that the items from test_list2 are added to the end of test_list.
+   - Verify that the items from test_list2 are added to the end of 
+     test_list.
 
 8. Testing List Cleanup:
    - Free memory allocated for all dynamically allocated items and lists.
@@ -51,7 +53,8 @@
    - Confirm that all tests have been executed without errors.
 
 10. Test Summary:
-   - Summarize the test results and indicate whether all functions behaved as expected.
+   - Summarize the test results and indicate whether all functions behaved as
+     expected.
 
 11. Cleanup and Exit:
    - Free memory and terminate the program.

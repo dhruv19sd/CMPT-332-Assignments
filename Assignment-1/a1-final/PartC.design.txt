@@ -29,8 +29,8 @@ nodes in the list.
 	typedef struct node 
 	{ 
 		void *item; 
-		struct node *next; 
-		struct node *prev; 
+		struct node *next_node; 
+		struct node *prev_node; 
 	}NODE;
 
 -The LIST structure includes an int filed (size) to represent the number of

@@ -18,7 +18,6 @@
 typedef struct node
 {
 	void *item;
-	int index;
 	struct node *next_node;
 	struct node *prev_node;
 
