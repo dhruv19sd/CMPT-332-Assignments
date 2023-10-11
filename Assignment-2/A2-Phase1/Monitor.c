@@ -7,3 +7,24 @@
  * Course name: CMPT 332
  *
  */
+
+#include<stdio.h>
+#include<Monitor.h>
+
+
+void MonEnter()
+{
+}
+
+void MonLeave()
+{
+}
+
+void MonWait()
+{
+}
+
+void MonSignal()
+{
+}
+
