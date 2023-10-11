@@ -7,3 +7,8 @@
  * Course name: CMPT 332
  *
  */
+
+void MonEnter(void);
+void MonLeave(void);
+void MonWait(void);
+void MonSignal(void);
