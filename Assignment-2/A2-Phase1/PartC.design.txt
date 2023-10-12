@@ -7,3 +7,75 @@
  * Course name: CMPT 332
  *
  */
+
+ 
+****** Assignment Overview ****** 
+
+- For this assignent, we are going to implement create a simple "chat"-like
+  facility that enables someone at one terminal to communicate with another 
+  user at another terminal using the UDP transport protocol and the UBC 
+  Pthreads package.
+
+****** Assignment 2 - Phase 1 ******
+
+- This design document will simply contain the skeleton code for every 
+  procedure that we will design.
+- The program will contain five main threads, each serving a 
+  specific purpose:
+1. 'await_for_input()': Reads input data from the console.
+2. 'await_for_UDP_datagram()': Manages UDP datagrams.
+3. 'print_to_screen()': Displays data on the screen.
+4. 'send_data()': Sends messages to UNIX processes.
+5. 'server_thread()': Coordinates the exchange of messages among threads.
+
+****** Functionality ******
+
+1. await_for_input()
+- Listens for console input.
+- Acts as the entry point for user input.
+
+2.wait_for_UDP_datagram()
+- Waits for and handles incoming UDP datagrams.
+
+3.print_to_screen()
+- Prints data to the screen, providing visual representation.
+
+4.send_data()
+- Sends messages to UNIX processes.
+- Manages outgoing data communication.
+
+5.server_thread()
+- Coordinates the exchange of messages among threads.
+
+****** Main Function (mainp) ****** 
+
+1. Command-Line Arguments
+   - The program will take command-line arguments in the following format:
+     
+     <portnumber> <machinename> <portnumber>
+     
+   - It validates the presence of three arguments and prints an error message
+     if the format is incorrect.
+
+2. Port Number Validation
+   - Verifies that the provided port numbers fall within the range of 30001 to 
+     40000.
+   - Prints an error message and exits the program if the port numbers are
+     invalid.
+
+3. Thread Creation
+   - Creates five threads for each of the following components:
+     - 'await_for_input'
+     - 'await_for_UDP_datagram'
+     - 'print_to_screen'
+     - 'send_data'
+     - 'server_thread'
+   - Sets thread priorities and provides meaningful names and descriptions.
+
+- The program will also for thread creation success and exits with an error
+  message in case of any failure.
+
+- The provided pseudocode describing our solution strategy is correct because 
+  it serves as a blueprint for the development of the multi-threaded server 
+  application. It also outlines the system architecture, thread 
+  functionalities, and key components.
