@@ -14,6 +14,7 @@
 #include<list.h>
 #include<rtthreads.h>
 
+/* Creating semaphores*/
 RttSem enterQ;
 RttSem urgentQ;
 RttSem mutex;
@@ -23,6 +24,7 @@ RttSem cv2;
 RttSem cv3;
 RttSem cv4;
 
+/* Creatring lists*/
 LIST *cv1_list;
 LIST *cv2_list;
 LIST *cv3_list;
@@ -31,7 +33,6 @@ LIST *enterQ_list;
 LIST *urgentQ_list;
 
 bool monitor_occupied = false;
-
 
 void MonInit()
 {
@@ -54,27 +55,35 @@ void MonInit()
 
 void MonEnter()
 {
-
+	printf("Got to procedure MonEnter()\n");
 }
 
 void MonLeave()
 {
-	
+	printf("Got to procedure MonLeave()\n");
 }
 
 void MonWait(int cv)
 {
         if(cv > 2 || cv < 0)
-		{
-			printf("Invalid cv.");
-		}
+	{
+		printf("Invalid cv\n");
+	}
+	else
+	{
+		printf("Got to procedure MonWait()\n");
+	}
 }
 
 void MonSignal(int cv)
 {
-	    if(cv > 2 || cv < 0)
-		{
-			printf("Invalid cv.");
-		}
+	if(cv > 2 || cv < 0)
+	{
+		printf("Invalid cv\n");
+	}
+	else
+	{
+		printf("Got to procedure MonSignal()\n");
+	}
 }
 
