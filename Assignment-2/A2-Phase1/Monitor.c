@@ -11,20 +11,35 @@
 #include<stdio.h>
 #include<Monitor.h>
 
+LIST *entryq;
+LIST *urgentq;
+LIST *cv_wait;
+LIST *cv_signal;
+
+PID MonServer()
+{
+        
+}
+void MonInit(int numCond)
+{
+
+}
 
 void MonEnter()
 {
+
 }
 
 void MonLeave()
 {
+
 }
 
-void MonWait()
+void MonWait(int cv)
 {
 }
 
-void MonSignal()
+void MonSignal(int cv)
 {
 }
 
