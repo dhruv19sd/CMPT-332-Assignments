@@ -11,6 +11,7 @@
 #include<stdio.h>
 #include<Monitor.h>
 #include<stdbool.h>
+#include<list.h>
 #include<rtthreads.h>
 
 RttSem enterQ;
