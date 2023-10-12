@@ -59,26 +59,22 @@ void MonEnter()
 
 void MonLeave()
 {
-        if(ListCount(entryq) > 0)
-        {
-                ListTrim(entryq);
-        }
-        else if(ListCount(urgentq) > 0)
-        {
-                ListTrim(urgentq);
-        }
-        else
-        {       
-               monBusy = 0; 
-        }
+	
 }
 
 void MonWait(int cv)
 {
-        
+        if(cv > 2 || cv < 0)
+		{
+			printf("Invalid cv.");
+		}
 }
 
 void MonSignal(int cv)
 {
+	    if(cv > 2 || cv < 0)
+		{
+			printf("Invalid cv.");
+		}
 }
 
