@@ -8,7 +8,7 @@
  *
  */
 
-void MonInit(int numCond);
+void MonInit();
 void MonEnter();
 void MonLeave();
 void MonWait(int cv);
