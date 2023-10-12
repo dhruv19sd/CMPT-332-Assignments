@@ -67,6 +67,14 @@ int mainp()
   attr.startingtime = RTTZEROTIME;
   attr.priority = RTTNORM;
   attr.deadline = RTTNODEADLINE;
+void MonEnter()
+{
+}
+
+void MonEnter()
+{
+}
+
 
   setbuf(stdout, 0);
 
