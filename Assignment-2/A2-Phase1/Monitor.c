@@ -10,18 +10,45 @@
 
 #include<stdio.h>
 #include<Monitor.h>
+#include<stdbool.h>
+#include<rtthreads.h>
 
-LIST *entryq;
-LIST *urgentq;
-LIST *cv_wait;
-LIST *cv_signal;
-int monBusy = 0;
+RttSem enterQ;
+RttSem urgentQ;
+RttSem mutex;
+
+RttSem cv1;
+RttSem cv2;
+RttSem cv3;
+RttSem cv4;
+
+LIST *cv1_list;
+LIST *cv2_list;
+LIST *cv3_list;
+LIST *cv4_list;
+LIST *enterQ_list;
+LIST *urgentQ_list;
+
+bool monitor_occupied = false;
 
 
-void MonInit(int numCond)
+void MonInit()
 {
-	entryq = ListCreate();
-	urgentq = ListCreate();
+	enterQ_list = ListCreate();
+	urgentQ_list = ListCreate();
+	cv1_list = ListCreate();
+	cv2_list = ListCreate();
+	cv3_list = ListCreate();
+	cv4_list = ListCreate();
+
+	RttAllocSem(&enterQ, 1, RTTFCFS);
+	RttAllocSem(&urgentQ, 0, RTTFCFS);
+	RttAllocSem(&mutex, 1, RTTFCFS);
+	RttAllocSem(&cv1, 0, RTTFCFS);
+	RttAllocSem(&cv2, 0, RTTFCFS);
+	RttAllocSem(&cv3, 0, RTTFCFS);
+	RttAllocSem(&cv4, 0, RTTFCFS);
+
 }
 
 void MonEnter()
