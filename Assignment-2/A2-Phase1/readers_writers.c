@@ -18,7 +18,7 @@
 #include <rtthreads.h>
 #include <RttCommon.h>
 
-#include <reader-writer-monitor.h>
+#include <reader_writer_monitor.h>
 
 #define SLEEPMAX 20
 #define STKSIZE 65536
@@ -67,14 +67,6 @@ int mainp()
   attr.startingtime = RTTZEROTIME;
   attr.priority = RTTNORM;
   attr.deadline = RTTNODEADLINE;
-void MonEnter()
-{
-}
-
-void MonEnter()
-{
-}
-
 
   setbuf(stdout, 0);
 
