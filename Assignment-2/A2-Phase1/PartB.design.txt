@@ -7,3 +7,132 @@
  * Course name: CMPT 332
  *
  */
+
+***************** Assignment Overview ***************** 
+
+- For this assignent, we are going to implement the functions of monitors using
+  semaphores for synchronization. This will require implementation of condition
+  variables and the 'wait' and 'signal' operations, referred to as MonWait() 
+  and MonSignal() in accordance with standard terminology.In this assignment, 
+  the goal is to implement Monitors exclusively using Rtt Threads.
+
+
+***************** Assignment 2 - Phase 1 *****************
+
+- This design document will simply contain the skeleton code for every 
+  procedure that we will design.
+- For this phase, we are going to implement four main procedures: MonEnter(), 
+  MonLeave(), MonWait(), and MonSignal(). 
+- We also need lists for each CV (condition variable) and an enterq and an 
+  urgentq. Lists will make it easy to debug what is going on and will give 
+  practice with list operations.
+
+***************** Monitor.h *****************
+
+- In the header file, we will implement the function prototypes for monitors:
+
+  void MonInit();
+  void MonEnter();
+  void MonLeave();
+  void MonWait(int cv);
+  void MonSignal(int cv);
+
+- We will also include MonInit() to create lists and semaphores.
+
+***************** Monitor.c *****************
+
+- In this file, we will create semaphores for enterQ, urgentQ, mutex and 
+  each condition variable (at least 4) using Rtt Threads.
+- We will also make lists for each CV, an enterq and an urgentq.
+- A global variable named 'monitor_occupied' to check whether the monitor 
+  is occupied or not. 
+
+1. void MonInit()
+   {
+        /* Initializes semaphores and lists */
+   }
+
+2. void MonEnter()
+   {
+        if (urgentQ is not empty)
+        { 
+          Take item off urgentQ
+          V(urgentQ semaphore)
+          Release the mutex
+        }
+        else if (enterQ is not empty)
+        { 
+          Take item off enterQ
+          V(enterQ semaphore)
+          Release the mutex
+        }
+        else
+        {
+          Set monBusy to false
+          Release the mutex
+        }
+   }
+
+3. void MonLeave()
+   {
+        /* Send message to the server and leaves */
+   }
+
+4. void MonWait(int cv)
+ {
+        Acquire the mutex
+        Add calling thread to cv_waitinglist
+
+        if (urgentQ is not empty)
+        { 
+          Take item off urgentQ
+          V(urgentQ semaphore)
+        }
+        else if (enterQ is not empty)
+        { 
+          Take item off enterQ
+          V(enterQ semaphore)
+        }
+        else
+        {
+          Set monBusy to false
+        }
+
+        Release the mutex
+        P(cv_semaphore)
+   }
+
+5. void MonSignal()
+{
+        Acquire the mutex
+
+        if (cvlist is not empty)
+        { 
+          Take the first item off the CV_waitinglist
+          Add current thread to urgentQ
+          Release the mutex
+          V(cv_semaphore)
+          Block on the urgentQ semaphore
+        }
+        else
+        {
+          Release the mutex
+        }
+   }
+
+- MonWait() and MonSignal() will also check the parameters which is being 
+  called from reader_writer_monitor.c and prints an error message if the
+  parameters will be invalid.
+
+- We also renamed some procedures in reader_writer_monitor.c file such as
+  RttMonInit -> MonInit;
+  RttMonEnter -> MonEnter;
+  RttMonLeave -> MonLeave;
+  RttMonWait -> MonWait;
+  RttMonSignal-> MonSignal;
+
+- The provided pseudocode describing our solution strategy is correct because
+  outlines the structure of a monitor implemented using semaphores for 
+  synchronization. It also includes functions for entering the 
+  monitor(MonEnter), leaving the monitor (MonLeave), waiting on a condition 
+  variable (MonWait), and signaling a condition variable (MonSignal).  
