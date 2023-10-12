@@ -15,14 +15,13 @@ LIST *entryq;
 LIST *urgentq;
 LIST *cv_wait;
 LIST *cv_signal;
+int monBusy = 0;
 
-PID MonServer()
-{
-        
-}
+
 void MonInit(int numCond)
 {
-
+	entryq = ListCreate();
+	urgentq = ListCreate();
 }
 
 void MonEnter()
@@ -32,11 +31,23 @@ void MonEnter()
 
 void MonLeave()
 {
-
+        if(ListCount(entryq) > 0)
+        {
+                ListTrim(entryq);
+        }
+        else if(ListCount(urgentq) > 0)
+        {
+                ListTrim(urgentq);
+        }
+        else
+        {       
+               monBusy = 0; 
+        }
 }
 
 void MonWait(int cv)
 {
+        
 }
 
 void MonSignal(int cv)
