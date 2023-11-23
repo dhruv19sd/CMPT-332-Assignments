@@ -6,6 +6,7 @@
 #include "proc.h"
 #include "defs.h"
 
+
 struct cpu cpus[NCPU];
 
 struct proc proc[NPROC];
@@ -17,12 +18,8 @@ struct spinlock pid_lock;
 
 
 /* CMPT 332 GROUP 10 Change, Fall 2023 */
-
-struct proc *runnable_proc[NPROC];
-int total_runable_proc; 
-
-
-struct queue *q;
+struct proc *ready_queue[NPROC];
+int total_ready_queue;
 
 extern void forkret(void);
 static void freeproc(struct proc *p);
@@ -50,45 +47,6 @@ proc_mapstacks(pagetable_t kpgtbl)
     uint64 va = KSTACK((int) (p - proc));
     kvmmap(kpgtbl, va, (uint64)pa, PGSIZE, PTE_R | PTE_W);
   }
-}
-
-/* CMPT 332 GROUP 10 Change, Fall 2023 */
-
-void insert(struct proc *proc) {
-  if ((total_runable_proc + 1 == NPROC)) {
-    return;
-  }
-  total_runable_proc = total_runable_proc + 1;
-  runnable_proc[total_runable_proc + 1] = proc;
-
-}
-
-struct proc* delete(struct proc *proc) 
-{
-  struct proc *p;
-  int i;
-  if (total_runable_proc == -1) 
-  {
-    return 0;
-  }
-
-  i = 0;
-  while(runnable_proc[i] != proc)
-  {
-    i++;
-  }
-
-  p = runnable_proc[i];
-
-  while(i < total_runable_proc)
-  {
-    runnable_proc[i] = runnable_proc[i+1];
-    i++;
-  }
-
-  total_runable_proc = total_runable_proc-1;
-
-  return p;
 }
 
 /* initialize the proc table. */
@@ -159,8 +117,6 @@ static struct proc*
 allocproc(void)
 {
   struct proc *p;
-
-  total_runable_proc = -1;
 
   for(p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
@@ -284,9 +240,14 @@ void
 userinit(void)
 {
   struct proc *p;
+  /*struct proc *pp;*/
 
   p = allocproc();
   initproc = p;
+
+
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
+  total_ready_queue = 0;
   
   /* allocate one user page and copy initcode's instructions */
   /* and data into it. */
@@ -301,6 +262,8 @@ userinit(void)
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
+  ready_queue[total_ready_queue] = p;
+  total_ready_queue++;
 
   release(&p->lock);
 }
@@ -375,6 +338,9 @@ fork(void)
 
   acquire(&np->lock);
   np->state = RUNNABLE;
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
+  ready_queue[total_ready_queue] = np;
+  total_ready_queue++;
   release(&np->lock); 
 
   return pid;
@@ -489,6 +455,26 @@ wait(uint64 addr)
   }
 }
 
+void remove(struct proc *p)
+{
+    int i;
+
+    for(i=0 ; i < total_ready_queue; i++)
+    {
+      if(ready_queue[i] == p)
+      {
+        break;
+      }
+    }
+
+    while(i < total_ready_queue)
+    {
+      ready_queue[i] = ready_queue[i+1];
+      i++;
+    }
+    total_ready_queue--;
+}
+
 /* Per-CPU process scheduler. */
 /* Each CPU calls scheduler() after setting itself up. */
 /* Scheduler never returns.  It loops, doing: */
@@ -500,6 +486,7 @@ void
 scheduler(void)
 {
   struct proc *p;
+  int i;
   struct cpu *c = mycpu();
 
   c->proc = 0;
@@ -509,16 +496,16 @@ scheduler(void)
     /* processes are waiting. */
     intr_on();
 
-    for(p = proc; p < &proc[NPROC]; p++) {
+    /*for(p = ; p < &proc[NPROC]; p++)*/
+    for (i =0; i < total_ready_queue; i++) {
+      p = ready_queue[i];
       acquire(&p->lock);
       if(p->state == RUNNABLE) {
         /* Switch to chosen process.  It is the process's job */
         /* to release its lock and then reacquire it */
         /* before jumping back to us. */
-        insert(p);
         p->state = RUNNING;
         c->proc = p;
-
 
         swtch(&c->context, &p->context);
 
@@ -559,11 +546,14 @@ sched(void)
   swtch(&p->context, &mycpu()->context);
   mycpu()->intena = intena;
 
-  printf("total PID: %d\n", total_runable_proc);
+  //acquire(wait_lock);
+  printf("CEEEEEE PID: %d\n", p->pid);
+  printf("total PID: %d\n", total_ready_queue);
 
-  for(i = 0; i < total_runable_proc; i++)
+
+  for(i = 0; i < total_ready_queue; i++)
   {
-    printf("Current PID: %d\n", runnable_proc[i]);  
+    printf("Current PID: %d\n", ready_queue[i]->pid);  
   }
 }
 
