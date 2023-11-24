@@ -412,8 +412,6 @@ fork(void)
   {
     distributed = 10;
   }
-  np->parent->fair_share = distributed;
-
   release(&wait_lock);
 
   acquire(&np->lock);
