@@ -1,0 +1,96 @@
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi
+ * NSID: ojk162, pzd905
+ * Student no: 11331124, 11356773
+ * Course name: CMPT 332
+ *
+ */
+
+************************ Assignment Overview ************************ 
+
+In Part A of the assignment, We extended the xv6 scheduler to implement 
+fair share scheduling. This will involve modifying the struct proc in proc.h
+by adding attributes like fair_share to assign shares to processes and 
+cpu_run_time to track how many times each process has run through the 
+scheduler. We will also added functions enqueue() and dequeue() to manage the
+runnable process queue based on fair share values. In the scheduler, our plan 
+is to adjust the scheduling algorithm to consider fair shares when selecting 
+processes to run.Finally, we will be creating a test program (scheduler_test.c)
+to verify that our fair share scheduling implementation distributes CPU time 
+fairly among processes according to their shares and will ensure that our 
+changes will appropriately integrate into the Makefile for compilation and
+linkage with the xv6 kernel.
+
+
+************************ proc.c ************************ 
+
+* To start with, we will create a pointer array of struct proc for ready queue,
+ followed by creating a variable named total_ready_queue which will keep track
+ of the processess which is in ready queue.  
+
+* We will create a function named void enqueue(struct proc* p) which will add 
+  the process when the state is runnable and adds it if the process is not in 
+  ready queue. When a process is added, it is sorted by descending order 
+  through 
+  (fair_share - cpu_run_time).
+
+* After that, a new function named dequeue will be created and this will remove
+  the first process from the ready queue.
+
+* In allocproc(), whenever a pocess is allocated, the value of the fair share 
+  will be computed as (100 / pid). This is our fair share distribution for 
+  processes.
+
+* In userinit(), it will initialize the ready queue and initialiize o to 
+  total_ready_queue. Whenever, the process is in runnable state, we will add 
+  that process to ready queue through enqueue() such as functions like 
+  userinit(), fork(), yield(), wakeup() and kill().
+    
+* In fork(), whenever child is cretaed, the fair share of its parent is divided
+  by 2 and is assigned to child's fair share. Whenever, the parent's fair share
+  is less than 10, it assigns 10 fair share to its child. 
+
+* In scheduler(), we will use a for loop to take the first elemnt of the ready
+  queue through dequeue() function and then increase the cpu_run_time by 1.
+
+
+************************ proc.h ************************ 
+
+* In this, we will add two variables in struct proc named fair_share which will
+  keep a track of the shares of the processes and cpu_run_time which will 
+  increase everytime when a process is running through scheduler.
+
+
+**********************Scheduler Working explaination*********************
+* Initialization: Initialize fair_share values for all processes to 0.
+    When a new process is created, assign it to a parent process.
+
+* Assigning Fair Shares to Parent Processes: Upon process creation, distribute
+    fair shares among parent processes equally. This ensures that all parent 
+    processes have an equal starting point.
+
+* Creating Child Processes: When a parent process forks a child process, 
+  the child inherits the fair_share value of its parent.
+    Adjusting Fair Shares for Child Processes: 
+    When assigning fair shares to a child process based on its parent's 
+    fair_share value, perform the following steps:
+        a. Calculate the child's fair_share as follows:
+            child_fair_share = parent_fair_share / 2 (integer division).
+
+        b. Check if the calculated child_fair_share is less than 10.
+            If child_fair_share < 10, set child_fair_share to 10.
+
+        c. Assign the calculated or adjusted child_fair_share to the 
+           child process.
+
+    Scheduling Priority:
+        Use the (fair_share - cpu_run_time) values as a basis for scheduling 
+        priority. Processes with higher (fair_share - cpu_run_time) values get
+        a higher priority in the scheduling queue, ensuring that processes with
+        more fair shares receive more CPU time.
+
+    Execution:
+        The scheduler periodically selects the next process to run based on 
+        their fair_share values and scheduling priority.
