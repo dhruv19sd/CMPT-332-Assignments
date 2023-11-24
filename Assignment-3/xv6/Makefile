@@ -140,7 +140,7 @@ UPROGS=\
 	$U/_zombie\
 	$U/_pingpong\
 	$U/_trace\
-	$U/_scheduler_test\
+	$U/_scheduler_test
 
 
 fs.img: mkfs/mkfs README $(UEXTRA) $(UPROGS)
