@@ -36,6 +36,7 @@ struct spinlock wait_lock;
 void enqueue(struct proc* p)
 {
   int i;
+  int j;
   int f;
   f = 0;
   for(i = 0; i < total_ready_queue; i++)
@@ -43,18 +44,25 @@ void enqueue(struct proc* p)
 
     if(ready_queue[i]->pid == p->pid)
     {
-      //printf("fgfg");
       f = 1;
     }
+    if (ready_queue[i]->fair_share > p->fair_share) {
+      break;
+    }
   }
+
   if(f == 0)
   {
-    ready_queue[total_ready_queue] = p;
+    for (j = total_ready_queue; j > i; j--) 
+    {
+      ready_queue[j] = ready_queue[j - 1];
+    }
+
+    ready_queue[i] = p;
     total_ready_queue++;
     printf("Successfully Added: %d\n", p->pid);
-
   }
-    
+
 }
 
 struct proc* dequeue()
@@ -181,6 +189,8 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  p->fair_share = (100/p->pid);
+
 
   /* Allocate a trapframe page. */
   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
@@ -225,6 +235,8 @@ freeproc(struct proc *p)
   p->chan = 0;
   p->killed = 0;
   p->xstate = 0;
+  p->fair_share = 0;
+  p->cpu_run_time = 0;
   p->state = UNUSED;
 }
 
@@ -347,6 +359,7 @@ growproc(int n)
 int
 fork(void)
 {
+  int distributed;
   int i, pid;
   struct proc *np;
   struct proc *p = myproc();
@@ -388,12 +401,15 @@ fork(void)
 
   acquire(&wait_lock);
   np->parent = p;
+  distributed = np->parent->fair_share/2;
+  np->parent->fair_share = distributed;
   //printf("Parent PID: %d\n", np->parent->pid);
   release(&wait_lock);
 
   acquire(&np->lock);
   np->state = RUNNABLE;
   /* CMPT 332 GROUP 10 Change, Fall 2023 */
+  np->fair_share = distributed;
   enqueue(np);
   release(&np->lock); 
 
@@ -577,6 +593,8 @@ scheduler(void)
       {
 
         printf("PID: %d\n", p->pid);
+        
+        printf("Fair Share: %d\n", p->fair_share);
 
         /* Switch to chosen process.  It is the process's job */
         /* to release its lock and then reacquire it */
