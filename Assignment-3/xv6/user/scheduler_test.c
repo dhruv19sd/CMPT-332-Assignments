@@ -2,6 +2,7 @@
 #include "kernel/stat.h"
 #include "user/user.h"
 
+int count;
 
 int
 do_rand(unsigned long *ctx)
@@ -48,29 +49,51 @@ void printfunc(int *pid)
     }
 }
 
+int Square(int N)
+{
+	
+	count++;
+
+	if (N == 0)
+	{
+		return 0;
+	}
+
+	return (Square(N-1) + N + N - 1);
+}
+
 void main()
 {
     int i = 0;
     int j =0;
-    int pid[5];
-    int parent_pid[5];
+    int pid[2];
+    int parent_pid[2];
+    int counter[2];
     printf("");
-    for(i = 0; i < 5; i++)
+    for(i = 0; i < 2; i++)
     {
         pid[i] = fork();
         if(pid[i] == 0)
         {
-            printf("PID11: %d \n", pid[i]);
+            count = 0;
+            Square(10);
+            printf("Current PID is %d and total number of count is %d\n", pid[i], count);
         }
         else if(pid[i] > 0)
         {
+            Square(10);
+            counter[j] = count;
             parent_pid[j] = pid[i];
             j++;
             wait(&pid[i]);
         }
     }
 
-    printf("Parent Parent PID: %d \n", parent_pid[0]);
+    for(i = 0; i < 2; i++)
+    {
+        printf("Parent PID: %d and count is %d \n", parent_pid[i], counter[i]);
+    }
+
     //printfunc(pid);
 
     // for(i=0; i<5 ; i++)
