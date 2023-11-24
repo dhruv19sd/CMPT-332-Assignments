@@ -93,6 +93,10 @@ struct proc {
   int pid;                     /* Process ID */
   int trace_mask;              /* trace mask for each process */      
 
+  /*CMPT-332 Group 10 Fall 2023*/
+  int fair_share;
+  int cpu_run_time;
+
   /* wait_lock must be held when using this: */
   struct proc *parent;         /* Parent process */
 
