@@ -33,6 +33,7 @@ extern char trampoline[]; /* trampoline.S */
 struct spinlock wait_lock;
 
 
+/* CMPT 332 GROUP 10 Change, Fall 2023 */
 void enqueue(struct proc* p)
 {
   int i;
@@ -59,11 +60,12 @@ void enqueue(struct proc* p)
 
     ready_queue[i] = p;
     total_ready_queue++;
-    // printf("Successfully Added: %d\n", p->pid);
   }
 
 }
 
+
+/* CMPT 332 GROUP 10 Change, Fall 2023 */
 struct proc* dequeue()
 {
   int i;
@@ -83,8 +85,6 @@ struct proc* dequeue()
     }
     total_ready_queue--;
   }
-
-    // printf("Successfully Remove: %d\n", temp->pid);
   
   return temp;
 }
@@ -188,6 +188,7 @@ allocproc(void)
 found:
   p->pid = allocpid();
   p->state = USED;
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   p->fair_share = (100/p->pid);
 
 
@@ -328,6 +329,8 @@ userinit(void)
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
+
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   enqueue(p);
 
   release(&p->lock);
@@ -358,6 +361,8 @@ growproc(int n)
 int
 fork(void)
 {
+
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   int distributed;
   int i, pid;
   struct proc *np;
@@ -400,17 +405,20 @@ fork(void)
 
   acquire(&wait_lock);
   np->parent = p;
+
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   distributed = np->parent->fair_share/2;
   if(distributed < 10)
   {
     distributed = 10;
   }
   np->parent->fair_share = distributed;
-  //printf("Parent PID: %d\n", np->parent->pid);
+
   release(&wait_lock);
 
   acquire(&np->lock);
   np->state = RUNNABLE;
+
   /* CMPT 332 GROUP 10 Change, Fall 2023 */
   np->fair_share = distributed;
   enqueue(np);
@@ -528,26 +536,6 @@ wait(uint64 addr)
   }
 }
 
-// void remove(struct proc *p)
-// {
-//     int i;
-
-//     for(i=0 ; i < total_ready_queue; i++)
-//     {
-//       if(ready_queue[i] == p)
-//       {
-//         break;
-//       }
-//     }
-
-//     while(i < total_ready_queue)
-//     {
-//       ready_queue[i] = ready_queue[i+1];
-//       i++;
-//     }
-//     total_ready_queue--;
-// }
-
 /* Per-CPU process scheduler. */
 /* Each CPU calls scheduler() after setting itself up. */
 /* Scheduler never returns.  It loops, doing: */
@@ -569,24 +557,7 @@ scheduler(void)
     /* processes are waiting. */
     intr_on();
 
-    // for(p = proc; p < &proc[NPROC]; p++)
-    // {
-    //   acquire(&p->lock);
-    //   if(p->state == RUNNABLE) {
-
-    //     /* Switch to chosen process.  It is the process's job */
-    //     /* to release its lock and then reacquire it */
-    //     /* before jumping back to us. */
-    //     p->state = RUNNING;
-    //     c->proc = p;
-    //     //printf("PID1: %d\n", p->pid);
-    //     swtch(&c->context, &p->context);
-
-    //     /* Process is done running for now. */
-    //     /* It should have changed its p->state before coming back. */
-    //     c->proc = 0;
-
-    // }
+    /* CMPT 332 GROUP 10 Change, Fall 2023 */
     for (i =0; i < total_ready_queue; i++) {
 
       p = dequeue();
@@ -599,12 +570,11 @@ scheduler(void)
         /* to release its lock and then reacquire it */
         /* before jumping back to us. */
         p->state = RUNNING;
+
         if(p->cpu_run_time < p->fair_share)
         {
           p->cpu_run_time++;
         }
-        // printf("PID: %d\n", p->pid);
-        // printf("Fair Share %d and cpuTime %d \n", p->fair_share, p->cpu_run_time);
         c->proc = p;
 
         swtch(&c->context, &p->context);
@@ -631,7 +601,6 @@ void
 sched(void)
 {
   int intena;
-  // int i;
   struct proc *p = myproc();
 
   if(!holding(&p->lock))
@@ -647,14 +616,6 @@ sched(void)
   swtch(&p->context, &mycpu()->context);
   mycpu()->intena = intena;
 
-  //acquire(wait_lock);
-  // printf("CEEEEEE PID: %d\n", p->pid);
-  // printf("total PID: %d\n", total_ready_queue);
-
-  // for(i = 0; i < total_ready_queue; i++)
-  // {
-  //   printf("Current PID: %d\n", ready_queue[i]->pid);  
-  // }
 }
 
 /* Give up the CPU for one scheduling round. */
@@ -664,6 +625,8 @@ yield(void)
   struct proc *p = myproc();
   acquire(&p->lock);
   p->state = RUNNABLE;
+
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   enqueue(p);
   sched();
   release(&p->lock);
@@ -736,6 +699,8 @@ wakeup(void *chan)
       acquire(&p->lock);
       if(p->state == SLEEPING && p->chan == chan) {
         p->state = RUNNABLE;
+
+        /* CMPT 332 GROUP 10 Change, Fall 2023 */
         enqueue(p);
       }
       release(&p->lock);
@@ -758,6 +723,8 @@ kill(int pid)
       if(p->state == SLEEPING){
         /* Wake process from sleep(). */
         p->state = RUNNABLE;
+
+        /* CMPT 332 GROUP 10 Change, Fall 2023 */
         enqueue(p);
       }
       release(&p->lock);
