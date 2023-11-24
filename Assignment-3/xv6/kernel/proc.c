@@ -41,12 +41,11 @@ void enqueue(struct proc* p)
   f = 0;
   for(i = 0; i < total_ready_queue; i++)
   {
-
-    if(ready_queue[i]->pid == p->pid)
+    if(ready_queue[i]->pid == p->pid || p->fair_share - p->cpu_run_time <= 0)
     {
       f = 1;
     }
-    if (ready_queue[i]->fair_share > p->fair_share) {
+    if ((ready_queue[i]->fair_share - ready_queue[i]->cpu_run_time) > (p->fair_share - p->cpu_run_time )) {
       break;
     }
   }
@@ -60,7 +59,7 @@ void enqueue(struct proc* p)
 
     ready_queue[i] = p;
     total_ready_queue++;
-    printf("Successfully Added: %d\n", p->pid);
+    // printf("Successfully Added: %d\n", p->pid);
   }
 
 }
@@ -85,7 +84,7 @@ struct proc* dequeue()
     total_ready_queue--;
   }
 
-    printf("Successfully Remove: %d\n", temp->pid);
+    // printf("Successfully Remove: %d\n", temp->pid);
   
   return temp;
 }
@@ -402,6 +401,10 @@ fork(void)
   acquire(&wait_lock);
   np->parent = p;
   distributed = np->parent->fair_share/2;
+  if(distributed < 10)
+  {
+    distributed = 10;
+  }
   np->parent->fair_share = distributed;
   //printf("Parent PID: %d\n", np->parent->pid);
   release(&wait_lock);
@@ -592,14 +595,16 @@ scheduler(void)
       if(p->state == RUNNABLE) 
       {
 
-        printf("PID: %d\n", p->pid);
-        
-        printf("Fair Share: %d\n", p->fair_share);
-
         /* Switch to chosen process.  It is the process's job */
         /* to release its lock and then reacquire it */
         /* before jumping back to us. */
         p->state = RUNNING;
+        if(p->cpu_run_time < p->fair_share)
+        {
+          p->cpu_run_time++;
+        }
+        // printf("PID: %d\n", p->pid);
+        // printf("Fair Share %d and cpuTime %d \n", p->fair_share, p->cpu_run_time);
         c->proc = p;
 
         swtch(&c->context, &p->context);
