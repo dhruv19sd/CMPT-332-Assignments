@@ -37,15 +37,41 @@ rand(void)
     return (do_rand(&rand_next));
 }
 
+void printfunc(int *pid)
+{
+    int i;
+    for(i =0 ; i < 5; i++)
+    {
+        sleep(0);
+        fprintf(1,"PID: %d \n", pid[i]);
+        sleep(0);
+    }
+}
+
 void main()
 {
     int i = 0;
-    // int pid[5];
+    int j =0;
+    int pid[5];
+    int parent_pid[5];
     printf("");
     for(i = 0; i < 5; i++)
     {
-        fork();
+        pid[i] = fork();
+        if(pid[i] == 0)
+        {
+            printf("PID11: %d \n", pid[i]);
+        }
+        else if(pid[i] > 0)
+        {
+            parent_pid[j] = pid[i];
+            j++;
+            wait(&pid[i]);
+        }
     }
+
+    printf("Parent Parent PID: %d \n", parent_pid[0]);
+    //printfunc(pid);
 
     // for(i=0; i<5 ; i++)
     // {
