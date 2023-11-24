@@ -4,7 +4,7 @@
 
 int count;
 
-int
+uint64
 do_rand(unsigned long *ctx)
 {
 /*
@@ -15,7 +15,7 @@ do_rand(unsigned long *ctx)
  * Park and Miller, Communications of the ACM, vol. 31, no. 10,
  * October 1988, p. 1195.
  */
-    long hi, lo, x;
+    uint64 hi, lo, x;
 
     /* Transform to [1, 0x7ffffffe] range. */
     x = (*ctx % 0x7ffffffe) + 1;
@@ -32,7 +32,7 @@ do_rand(unsigned long *ctx)
 
 unsigned long rand_next = 1;
 
-int
+uint64
 rand(void)
 {
     return (do_rand(&rand_next));
@@ -49,7 +49,7 @@ void printfunc(int *pid)
     }
 }
 
-int Square(int N)
+uint64 Square(uint64 N)
 {
 	
 	count++;
@@ -65,33 +65,30 @@ int Square(int N)
 void main()
 {
     int i = 0;
-    int j =0;
-    int pid[2];
-    int parent_pid[2];
-    int counter[2];
+    // int j =0;
+    // int pid[2];
+    int temp;
+    // int parent_pid[2];
+    // int counter[2];
     printf("");
-    for(i = 0; i < 2; i++)
+    for(i = 0; i < 4; i++)
     {
-        pid[i] = fork();
-        if(pid[i] == 0)
+        temp = fork();
+        if(temp == 0)
         {
             count = 0;
-            Square(10);
-            printf("Current PID is %d and total number of count is %d\n", pid[i], count);
+            Square(rand());
+            sleep(10);
+            printf("Current PID is %d and total number of count is %d\n", getpid(), count);
         }
-        else if(pid[i] > 0)
+        else if(temp > 0)
         {
-            Square(10);
-            counter[j] = count;
-            parent_pid[j] = pid[i];
-            j++;
-            wait(&pid[i]);
+            temp = getpid();
+            wait(&temp);
+            Square(rand());
+            sleep(10);
+            printf("Current Parent PID: %d and total numer of count is %d\n", getpid(), count);
         }
-    }
-
-    for(i = 0; i < 2; i++)
-    {
-        printf("Parent PID: %d and count is %d \n", parent_pid[i], counter[i]);
     }
 
     //printfunc(pid);
