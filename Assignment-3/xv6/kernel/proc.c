@@ -32,6 +32,56 @@ extern char trampoline[]; /* trampoline.S */
 /* must be acquired before any p->lock. */
 struct spinlock wait_lock;
 
+
+void enqueue(struct proc* p)
+{
+  int i;
+  int f;
+  f = 0;
+  for(i = 0; i < total_ready_queue; i++)
+  {
+
+    if(ready_queue[i]->pid == p->pid)
+    {
+      //printf("fgfg");
+      f = 1;
+    }
+  }
+  if(f == 0)
+  {
+    ready_queue[total_ready_queue] = p;
+    total_ready_queue++;
+    printf("Successfully Added: %d\n", p->pid);
+
+  }
+    
+}
+
+struct proc* dequeue()
+{
+  int i;
+  struct proc* temp;
+  temp = ready_queue[0];
+  
+  if(total_ready_queue == 1)
+  {
+    ready_queue[0] = initproc;
+    total_ready_queue--;
+  }
+  else if(total_ready_queue > 1)
+  {
+    for(i = 0; i < total_ready_queue; i++)
+    {
+      ready_queue[i] = ready_queue[i+1];
+    }
+    total_ready_queue--;
+  }
+
+    printf("Successfully Remove: %d\n", temp->pid);
+  
+  return temp;
+}
+
 /* Allocate a page for each process's kernel stack. */
 /* Map it high in memory, followed by an invalid */
 /* guard page. */
@@ -240,6 +290,7 @@ void
 userinit(void)
 {
   struct proc *p;
+  int i;
   /*struct proc *pp;*/
 
   p = allocproc();
@@ -247,6 +298,10 @@ userinit(void)
 
 
   /* CMPT 332 GROUP 10 Change, Fall 2023 */
+  for(i = 0; i < NPROC; i++)
+  {
+    ready_queue[i] = initproc;
+  }
   total_ready_queue = 0;
   
   /* allocate one user page and copy initcode's instructions */
@@ -262,8 +317,7 @@ userinit(void)
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
-  ready_queue[total_ready_queue] = p;
-  total_ready_queue++;
+  enqueue(p);
 
   release(&p->lock);
 }
@@ -334,13 +388,13 @@ fork(void)
 
   acquire(&wait_lock);
   np->parent = p;
+  //printf("Parent PID: %d\n", np->parent->pid);
   release(&wait_lock);
 
   acquire(&np->lock);
   np->state = RUNNABLE;
   /* CMPT 332 GROUP 10 Change, Fall 2023 */
-  ready_queue[total_ready_queue] = np;
-  total_ready_queue++;
+  enqueue(np);
   release(&np->lock); 
 
   return pid;
@@ -455,25 +509,25 @@ wait(uint64 addr)
   }
 }
 
-void remove(struct proc *p)
-{
-    int i;
+// void remove(struct proc *p)
+// {
+//     int i;
 
-    for(i=0 ; i < total_ready_queue; i++)
-    {
-      if(ready_queue[i] == p)
-      {
-        break;
-      }
-    }
+//     for(i=0 ; i < total_ready_queue; i++)
+//     {
+//       if(ready_queue[i] == p)
+//       {
+//         break;
+//       }
+//     }
 
-    while(i < total_ready_queue)
-    {
-      ready_queue[i] = ready_queue[i+1];
-      i++;
-    }
-    total_ready_queue--;
-}
+//     while(i < total_ready_queue)
+//     {
+//       ready_queue[i] = ready_queue[i+1];
+//       i++;
+//     }
+//     total_ready_queue--;
+// }
 
 /* Per-CPU process scheduler. */
 /* Each CPU calls scheduler() after setting itself up. */
@@ -496,11 +550,34 @@ scheduler(void)
     /* processes are waiting. */
     intr_on();
 
-    /*for(p = ; p < &proc[NPROC]; p++)*/
+    // for(p = proc; p < &proc[NPROC]; p++)
+    // {
+    //   acquire(&p->lock);
+    //   if(p->state == RUNNABLE) {
+
+    //     /* Switch to chosen process.  It is the process's job */
+    //     /* to release its lock and then reacquire it */
+    //     /* before jumping back to us. */
+    //     p->state = RUNNING;
+    //     c->proc = p;
+    //     //printf("PID1: %d\n", p->pid);
+    //     swtch(&c->context, &p->context);
+
+    //     /* Process is done running for now. */
+    //     /* It should have changed its p->state before coming back. */
+    //     c->proc = 0;
+
+    // }
     for (i =0; i < total_ready_queue; i++) {
-      p = ready_queue[i];
+
+      p = dequeue();
+
       acquire(&p->lock);
-      if(p->state == RUNNABLE) {
+      if(p->state == RUNNABLE) 
+      {
+
+        printf("PID: %d\n", p->pid);
+
         /* Switch to chosen process.  It is the process's job */
         /* to release its lock and then reacquire it */
         /* before jumping back to us. */
@@ -514,8 +591,9 @@ scheduler(void)
         c->proc = 0;
 
       }
-      release(&p->lock);
+     release(&p->lock);
     }
+
   }
 }
 
@@ -530,7 +608,7 @@ void
 sched(void)
 {
   int intena;
-  int i;
+  // int i;
   struct proc *p = myproc();
 
   if(!holding(&p->lock))
@@ -547,14 +625,13 @@ sched(void)
   mycpu()->intena = intena;
 
   //acquire(wait_lock);
-  printf("CEEEEEE PID: %d\n", p->pid);
-  printf("total PID: %d\n", total_ready_queue);
+  // printf("CEEEEEE PID: %d\n", p->pid);
+  // printf("total PID: %d\n", total_ready_queue);
 
-
-  for(i = 0; i < total_ready_queue; i++)
-  {
-    printf("Current PID: %d\n", ready_queue[i]->pid);  
-  }
+  // for(i = 0; i < total_ready_queue; i++)
+  // {
+  //   printf("Current PID: %d\n", ready_queue[i]->pid);  
+  // }
 }
 
 /* Give up the CPU for one scheduling round. */
@@ -564,6 +641,7 @@ yield(void)
   struct proc *p = myproc();
   acquire(&p->lock);
   p->state = RUNNABLE;
+  enqueue(p);
   sched();
   release(&p->lock);
 }
@@ -635,6 +713,7 @@ wakeup(void *chan)
       acquire(&p->lock);
       if(p->state == SLEEPING && p->chan == chan) {
         p->state = RUNNABLE;
+        enqueue(p);
       }
       release(&p->lock);
     }
@@ -656,6 +735,7 @@ kill(int pid)
       if(p->state == SLEEPING){
         /* Wake process from sleep(). */
         p->state = RUNNABLE;
+        enqueue(p);
       }
       release(&p->lock);
       return 0;
