@@ -140,6 +140,7 @@ UPROGS=\
 	$U/_zombie\
 	$U/_pingpong\
 	$U/_trace\
+	$U/_bigfile\
 
 
 fs.img: mkfs/mkfs README $(UEXTRA) $(UPROGS)
