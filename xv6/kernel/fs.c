@@ -383,7 +383,7 @@ static uint
 bmap(struct inode *ip, uint bn)
 {
   uint addr, *a;
-  struct buf *bp, *bp2;
+  struct buf *bp;
 
   if(bn < NDIRECT){
     if((addr = ip->addrs[bn]) == 0){
@@ -417,10 +417,10 @@ bmap(struct inode *ip, uint bn)
     return addr;
   }
 
-  /* CMPT 332 Change */
+  /* Fall 2023 Change */
   bn -= NINDIRECT;
-
-  if(bn < MAXFILE){
+  if(bn < DNINDIRECT)
+  {
     if((addr = ip->addrs[NDIRECT + 1]) == 0){
       addr = balloc(ip->dev);
       if(addr == 0)
@@ -437,19 +437,18 @@ bmap(struct inode *ip, uint bn)
         log_write(bp);
       }
     }
+    brelse(bp);
 
-    bp2 = bread(ip->dev, addr);
-    a = (uint*)bp2->data;
+    bp = bread(ip->dev, addr);
+    a = (uint*)bp->data;
     if((addr = a[bn % NINDIRECT]) == 0){
       addr = balloc(ip->dev);
       if(addr){
         a[bn % NINDIRECT] = addr;
-        log_write(bp2);
+        log_write(bp);
       }
     }
-
     brelse(bp);
-    brelse(bp2);
     return addr;
   }
 
@@ -462,9 +461,9 @@ void
 itrunc(struct inode *ip)
 {
   int i, j, k;
-  struct buf *bp, *bp2;
-  uint *a, *a2;
-  
+  struct buf *bp, *bp1;
+  uint *a, *a1;
+
   for(i = 0; i < NDIRECT; i++){
     if(ip->addrs[i]){
       bfree(ip->dev, ip->addrs[i]);
@@ -484,33 +483,37 @@ itrunc(struct inode *ip)
     ip->addrs[NDIRECT] = 0;
   }
 
-  /* */
 
+  /* Fall 2023 Change */
   if(ip->addrs[NDIRECT + 1]){
-    bp = bread(ip->dev, ip->addrs[NDIRECT]);
+    bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
     a = (uint*)bp->data;
-    for(j = 0; j < NINDIRECT; j++){
-      if(a[j]){
-        bp2 = bread(ip->dev, ip->addrs[NDIRECT]);
-        a2 = (uint*)bp->data;
-        for (k = 0; k < NINDIRECT; k++) {
-          if (a2[k]) {
-            bfree(ip->dev, a2[k]);
+    for(j = 0; j < NINDIRECT; j++)
+    {
+      if(a[j])
+      {
+        bp1 = bread(ip->dev, a[j]);
+        a1 = (uint*)bp1->data;
+        for(k = 0; k < NINDIRECT; k++)
+        {
+          if(a1[k])
+          {
+            bfree(ip->dev, a1[k]);
           }
         }
-        brelse(bp2);
+        brelse(bp1);
         bfree(ip->dev, a[j]);
       }
     }
-    
     brelse(bp);
-    bfree(ip->dev, ip->addrs[NDIRECT]);
-    ip->addrs[NDIRECT] = 0;
+    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
+    ip->addrs[NDIRECT + 1] = 0;
   }
 
   ip->size = 0;
   iupdate(ip);
 }
+
 
 /* Copy stat information from inode. */
 /* Caller must hold ip->lock. */
