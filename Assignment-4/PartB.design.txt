@@ -130,7 +130,7 @@
     {
       if(a[j])
       {
-        bp1 = bread(ip->dev, ip->addrs[NDIRECT + 1]);
+        bp1 = bread(ip->dev, a[j]);
         a1 = (uint*)bp1->data;
         for(k = 0; k < NINDIRECT; k++)
         {
@@ -141,6 +141,7 @@
         }
         brelse(bp1);
         bfree(ip->dev, a[j]);
+        a[j] = 0;
       }
     }
     brelse(bp);
