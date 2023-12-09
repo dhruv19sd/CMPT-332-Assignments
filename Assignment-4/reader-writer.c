@@ -90,13 +90,8 @@ int reader(unsigned int address, int size)
   for (i = 0; i < size; i++)
   {
     page_number = convert_into_page(address + i);
-  //  printf("%d start read\n", address+i);
     StartRead();
-  //  printf("%d Reading\n", address+i);   
-    //RttSleep((int) (rand() % SLEEPMAX));
     StopRead();
-  //  printf("%d stop read\n", address+i);
-    //RttSleep((int) (rand() % SLEEPMAX));
   }
 
   return page_number;
@@ -112,13 +107,8 @@ int writer(unsigned int address, int size)
   for (i = 0; i < size; i++)
   {
     page_number = convert_into_page(address + i);
-   // printf("%d start write\n", address+i);
     StartWrite();
-   // printf("%d writing\n", address+i);
-   // RttSleep((int) (rand() % SLEEPMAX*5));
     StopWrite();
-   // printf("%d stop write\n", address+i);
-    //RttSleep((int) (rand() % SLEEPMAX*6));
   }
 
   return page_number;
@@ -239,7 +229,7 @@ RTTTHREAD second_chance(void *args)
 
         if (fault) {
             total_page_fault++;
-            printf(" This triggered a page fault.");
+            printf(" This triggered a page fault for for second chance.");
             p = find_victim_slot_for_second_chance();
             if (next_slot_second < nslots_second) {
                 printf(" There was a free slot!");
@@ -251,17 +241,23 @@ RTTTHREAD second_chance(void *args)
             p->reference = true;
             p->dirty = write;
         }
+        else
+        {
+            printf("Page fault not happen for second chance: %d", p->number);
+        }
 
         if (times < 0) usleep(100 * 1000);
 
         putchar('\n');
+        RttSleep(1);
     }
 
   rate = ((double)total_page_fault / (double)total_virtual);
-  printf("Page fault rate for second chance is: %f", rate);
-
+  printf("\n\n------------------------------------------------");
+  printf("\n\n\nPage fault rate for second chance is: %f \n\n\n", rate);
+  printf("------------------------------------------------\n\n");
     free(slots_second);
-    return;
+    RttKill(RttMyThreadId());
 }
 
 
@@ -323,6 +319,8 @@ struct page *find_victim_slot_cycle() {
     return temp;
 }
 
+
+
 RTTTHREAD cycle(void *args)
 {
     int times;
@@ -332,7 +330,6 @@ RTTTHREAD cycle(void *args)
     int total_page_fault;
     int total_virtual;
     struct page *p;
-    int segment_choice;
     unsigned int *address;
     int i;
     double rate;
@@ -395,7 +392,7 @@ RTTTHREAD cycle(void *args)
 
         if (fault) {
             total_page_fault++;
-            printf(" This triggered a page fault.");
+            printf(" This triggered a page fault for cycle.");
             p = find_victim_slot_cycle();
             if (next_slot_cycle < nslots_cycle) {
                 printf(" There was a free slot!");
@@ -407,30 +404,40 @@ RTTTHREAD cycle(void *args)
             p->reference = true;
             p->dirty = write;
         }
+        else
+        {
+            printf("Page fault not happen for cycle: %d", p->number);
+        }
 
         if (times < 0) usleep(100 * 1000);
 
         putchar('\n');
+        RttSleep(1);
     }
 
   rate = ((double)total_page_fault / (double)total_virtual);
-  printf("Page fault rate for Cycle is: %f", rate);
+  printf("\n\n------------------------------------------------");
+  printf("\n\n\nPage fault rate for Cycle is: %f \n\n\n", rate);
+  printf("------------------------------------------------\n\n");
 
     free(slots_cycle);
-    return;
+    RttKill(RttMyThreadId());
 }
+
+
+
 
 
 int mainp()
 {
-  int temp, temp2, temp3;
+  int temp, temp2;
   int segment_choice;
   unsigned int address;
   unsigned int *virtual_address;
   int i;
   RttSchAttr 	attr;
-  RttThreadId	reader1Pid, reader2Pid, reader3Pid;
-  RttThreadId	writer1Pid, writer2Pid;
+  RttThreadId	reader1Pid;
+  RttThreadId	writer1Pid;
 
   attr.startingtime = RTTZEROTIME;
   attr.priority = RTTNORM;
