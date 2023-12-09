@@ -20,6 +20,7 @@
 #include <unistd.h>
 #include <rtthreads.h>
 #include <RttCommon.h>
+#include <time.h>
 
 #include <reader-writer-monitor.h>
 
@@ -34,7 +35,8 @@
 #define NUM_THREADS 5    
 #define PAGE_SIZE 1024   
 #define ADDRESSES 100
-#define PAGE_NUMBER 100
+#define PAGE_NUMBER 10
+#define PAGE_NUMBER2 20
 
 
 struct page {
@@ -172,6 +174,8 @@ RTTTHREAD second_chance(void *args)
 
     double rate;
 
+    srand(time(NULL));
+
     total_virtual = 0;
     total_page_fault = 0;
     i = 0;
@@ -256,24 +260,10 @@ RTTTHREAD second_chance(void *args)
   printf("\n\n------------------------------------------------");
   printf("\n\n\nPage fault rate for second chance is: %f \n\n\n", rate);
   printf("------------------------------------------------\n\n");
+  RttSleep(rand() % SLEEPMAX);
     free(slots_second);
     RttKill(RttMyThreadId());
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Handles a page fault via the second-chance algorithm.
@@ -319,8 +309,6 @@ struct page *find_victim_slot_cycle() {
     return temp;
 }
 
-
-
 RTTTHREAD cycle(void *args)
 {
     int times;
@@ -333,6 +321,8 @@ RTTTHREAD cycle(void *args)
     unsigned int *address;
     int i;
     double rate;
+
+    srand(time(NULL));
 
     total_virtual = 0;
     total_page_fault = 0;
@@ -364,7 +354,7 @@ RTTTHREAD cycle(void *args)
 
     current_page_cycle = slots_cycle;
 
-    while (total_virtual < 60)
+    while (total_virtual < PAGE_NUMBER)
     {
 
       total_virtual++;
@@ -412,32 +402,31 @@ RTTTHREAD cycle(void *args)
         if (times < 0) usleep(100 * 1000);
 
         putchar('\n');
-        RttSleep(1);
+        RttSleep(2);
     }
 
   rate = ((double)total_page_fault / (double)total_virtual);
   printf("\n\n------------------------------------------------");
   printf("\n\n\nPage fault rate for Cycle is: %f \n\n\n", rate);
   printf("------------------------------------------------\n\n");
-
+    RttSleep(rand() % SLEEPMAX);
     free(slots_cycle);
     RttKill(RttMyThreadId());
 }
 
-
-
-
-
 int mainp()
 {
-  int temp, temp2;
+  int temp, temp2, temp3, temp4;
   int segment_choice;
   unsigned int address;
   unsigned int *virtual_address;
+    unsigned int *virtual_address2;
   int i;
   RttSchAttr 	attr;
   RttThreadId	reader1Pid;
   RttThreadId	writer1Pid;
+  RttThreadId	reader2Pid;
+  RttThreadId	writer2Pid;
 
   attr.startingtime = RTTZEROTIME;
   attr.priority = RTTNORM;
@@ -445,9 +434,10 @@ int mainp()
 
   setbuf(stdout, 0);
 
-  srand(71);
+  srand(time(NULL));
 
   virtual_address = (unsigned int*)malloc(sizeof(unsigned int) * PAGE_NUMBER);
+  virtual_address2 = (unsigned int*)malloc(sizeof(unsigned int) * PAGE_NUMBER2);
 
   for(i = 0; i < PAGE_NUMBER; i++)
   {
@@ -456,18 +446,40 @@ int mainp()
     switch (segment_choice) 
     {
         case 0: /* For Code segment */
-            address = zipf_address(CODE_START, DATA_START - 1, ((double)rand() / (double) RAND_MAX));
+            address = zipf_address(CODE_START, DATA_START - 1, (double)rand() / RAND_MAX);
             break;
         case 1: /* For Data segment */
-            address = zipf_address(DATA_START, HEAP_START - 1, ((double)rand() / (double) RAND_MAX));
+            address = zipf_address(DATA_START, HEAP_START - 1, (double)rand() / RAND_MAX);
             break;
         case 2: /* For Heap segment */
-            address = zipf_address(HEAP_START, HEAP_START + 0x4000, ((double)rand() / (double) RAND_MAX));
+            address = zipf_address(HEAP_START, HEAP_START + 0x4000, (double)rand() / RAND_MAX);
             break;
     }
 
+    printf("Random Number: %f and % f", (double)rand() / RAND_MAX, (double)rand() / RAND_MAX);
     virtual_address[i] = address;
     printf("Virtual address is: %d\n", virtual_address[i]);
+  }
+
+    for(i = 0; i < PAGE_NUMBER2; i++)
+  {
+    segment_choice = rand() % 3;
+    address = 0;
+    switch (segment_choice) 
+    {
+        case 0: /* For Code segment */
+            address = zipf_address(CODE_START, DATA_START - 1, (double)rand() / RAND_MAX);
+            break;
+        case 1: /* For Data segment */
+            address = zipf_address(DATA_START, HEAP_START - 1, (double)rand() / RAND_MAX);
+            break;
+        case 2: /* For Heap segment */
+            address = zipf_address(HEAP_START, HEAP_START + 0x4000, (double)rand() / RAND_MAX);
+            break;
+    }
+
+    virtual_address2[i] = address;
+    printf("Virtual address2 is: %d\n", virtual_address2[i]);
   }
 
   Initialize();
@@ -477,6 +489,15 @@ int mainp()
 
 
   temp2 = RttCreate(&writer1Pid, (void(*)()) cycle,STKSIZE,"W1", (void *) virtual_address,
+		    attr, RTTUSR );
+  if (temp2 == RTTFAILED) perror("RttCreate");
+
+  temp3 = RttCreate(&reader2Pid, (void(*)()) second_chance,STKSIZE,"R1", (void *) virtual_address2, 
+		      attr, RTTUSR );
+  if (temp == RTTFAILED) perror("RttCreate");
+
+
+  temp4 = RttCreate(&writer2Pid, (void(*)()) cycle,STKSIZE,"W1", (void *) virtual_address2,
 		    attr, RTTUSR );
   if (temp2 == RTTFAILED) perror("RttCreate");
   
