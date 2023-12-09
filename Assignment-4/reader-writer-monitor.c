@@ -55,7 +55,7 @@ void StartRead()
    * reader.
    */
   numReaders++;
-  printf("starting value of numReaders = %d\n", numReaders);
+ /* printf("starting value of numReaders = %d\n", numReaders); */
   
   RttMonSignal(OKtoRead);
   
@@ -67,7 +67,7 @@ void StopRead()
 {
   RttMonEnter();
   numReaders--;
-  printf("stopping value of numReaders = %d\n", numReaders);
+  /*printf("stopping value of numReaders = %d\n", numReaders);
   /* Only signal the writer when all readers have gone */
   if (numReaders == 0) RttMonSignal(OKtoWrite);
   RttMonLeave();
