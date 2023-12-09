@@ -22,39 +22,65 @@
 
 #define SLEEPMAX 20
 #define STKSIZE 65536
+#define NUM_PAGES 100    
+#define NUM_THREADS 5    
+#define PAGE_SIZE 1024   
 
-RTTTHREAD reader(void *arg)
+
+struct page {
+    int number; /* number == -1 means unused */
+    bool reference;
+    bool dirty;
+};
+
+int npages;
+int next_slot;
+int nslots;
+struct page *slots;
+struct page *current_page;    /*I am making track of first in page.*/ 
+
+int convert_into_page(unsigned int address)
 {
-  long myId;
-  myId = (long) arg;
-  
-  for(;;)
-    {
-      printf("%ld start read\n", myId);
-      StartRead();
-      printf("%ld Reading\n", myId);
-      RttSleep((int) (rand() % SLEEPMAX));
-      StopRead();
-      printf("%ld stop read\n", myId);
-      RttSleep((int) (rand() % SLEEPMAX));
-    }
+    return (address / PAGE_SIZE);
 }
 
-RTTTHREAD writer(void *arg)
+RTTTHREAD reader(unsigned int address, int size)
 {
-  long myId;
-  myId = (long) arg;
+  int i;
+  int page_number;
+
+  for (i = 0; i < size; i++)
+  {
+    page_number = convert_into_page(address + i);
+    printf("%d start read\n", page_number);
+    StartRead();
+    printf("%d Reading\n", page_number);   
+    RttSleep((int) (rand() % SLEEPMAX));
+    StopRead();
+    printf("%ld stop read\n", myId);
+    RttSleep((int) (rand() % SLEEPMAX));
+  }
+
+}
+
+RTTTHREAD writer(unsigned int address, int size)
+{
   
-  for(;;)
-    {
-      printf("%ld start write\n", myId);
-      StartWrite();
-      printf("%ld writing\n", myId);
-      RttSleep((int) (rand() % SLEEPMAX*5));
-      StopWrite();
-      printf("%ld stop write\n", myId);
-      RttSleep((int) (rand() % SLEEPMAX*6));
-    }
+  int i;
+  int page_number;
+
+  for (i = 0; i < size; i++)
+  {
+    page_number = convert_into_page(address + i);
+    printf("%ld start write\n", myId);
+    StartWrite();
+    printf("%ld writing\n", myId);
+    RttSleep((int) (rand() % SLEEPMAX*5));
+    StopWrite();
+    printf("%ld stop write\n", myId);
+    RttSleep((int) (rand() % SLEEPMAX*6));
+  }
+
 }
 
 int mainp()
