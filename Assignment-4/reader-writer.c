@@ -33,7 +33,8 @@
 #define NUM_PAGES 100    
 #define NUM_THREADS 5    
 #define PAGE_SIZE 1024   
-#define ADDRESSES 100 
+#define ADDRESSES 100
+#define PAGE_NUMBER 100
 
 
 struct page {
@@ -42,11 +43,17 @@ struct page {
     bool dirty;
 };
 
-int npages;
-int next_slot;
-int nslots;
-struct page *slots;
-struct page *current_page;    /*I am making track of first in page.*/ 
+int npages_second;
+int next_slot_second;
+int nslots_second;
+struct page *slots_second;
+struct page *current_page_second;    /*I am making track of first in page.*/
+
+int npages_cycle;
+int next_slot_cycle;
+int nslots_cycle;
+struct page *slots_cycle;
+struct page *current_page_cycle;    /*I am making track of first in page.*/
 
 double rand_val(int seed);
 int zipf(double alpha, int n);
@@ -70,86 +77,12 @@ unsigned int zipf_address(unsigned int start, unsigned int end, double alpha)
     return start;
 }
 
-int zipf(double alpha, int n)
-{
-  static int first = TRUE;
-  static double c = 0;
-  double z;                
-  double sum_prob;          
-  double zipf_value;            
-  int    i;            
-
-  printf("My alpha is : %f \n my N is :%d\n", alpha, n);
-  if (first == TRUE)
-  {
-    
-    for (i=1; i<=n; i++)
-      c = c + (1.0 / pow((double) i, alpha));
-    c = 1.0 / c;
-    first = FALSE;
-  }
-
-  do
-  {
-    z = rand_val(rand_val(n));
-    printf("Random shit is: %f for alpha: %f \n", z, alpha);
-    printf("Z value : %f \n", z);
-  }
-  while ((z == 0) || (z == 1));
-
-
-  sum_prob = 0;
-  for (i=1; i<=n; i++)
-  {
-    sum_prob = sum_prob + c / pow((double) i, alpha);
-    if (sum_prob >= z)
-    {
-      zipf_value = i;
-      break;
-    }
-  }
-
- 
-  //assert((zipf_value >=1) && (zipf_value <= n));
-
-  return(zipf_value);
-}
-
-double rand_val(int seed)
-{
-  const long  a =      16807;  
-  const long  m = 2147483647; 
-  const long  q =     127773; 
-  const long  r =       2836;  
-  static long x;             
-  long        x_div_q;       
-  long        x_mod_q;       
-  long        x_new;        
-
-
-  if (seed > 0)
-  {
-    x = seed;
-    return(0.0);
-  }
-
-  x_div_q = x / q;
-  x_mod_q = x % q;
-  x_new = (a * x_mod_q) - (r * x_div_q);
-  if (x_new > 0)
-    x = x_new;
-  else
-    x = x_new + m;
-
-  return((double) x / m);
-}
-
 int convert_into_page(unsigned int address)
 {
     return (address / PAGE_SIZE);
 }
 
-RTTTHREAD reader(unsigned int address, int size)
+int reader(unsigned int address, int size)
 {
   int i;
   int page_number;
@@ -157,18 +90,20 @@ RTTTHREAD reader(unsigned int address, int size)
   for (i = 0; i < size; i++)
   {
     page_number = convert_into_page(address + i);
-    printf("%d start read\n", address+i);
+  //  printf("%d start read\n", address+i);
     StartRead();
-    printf("%d Reading\n", address+i);   
-    RttSleep((int) (rand() % SLEEPMAX));
+  //  printf("%d Reading\n", address+i);   
+    //RttSleep((int) (rand() % SLEEPMAX));
     StopRead();
-    printf("%d stop read\n", address+i);
-    RttSleep((int) (rand() % SLEEPMAX));
+  //  printf("%d stop read\n", address+i);
+    //RttSleep((int) (rand() % SLEEPMAX));
   }
+
+  return page_number;
 
 }
 
-RTTTHREAD writer(unsigned int address, int size)
+int writer(unsigned int address, int size)
 {
   
   int i;
@@ -177,51 +112,322 @@ RTTTHREAD writer(unsigned int address, int size)
   for (i = 0; i < size; i++)
   {
     page_number = convert_into_page(address + i);
-    printf("%d start write\n", address+i);
+   // printf("%d start write\n", address+i);
     StartWrite();
-    printf("%d writing\n", address+i);
-    RttSleep((int) (rand() % SLEEPMAX*5));
+   // printf("%d writing\n", address+i);
+   // RttSleep((int) (rand() % SLEEPMAX*5));
     StopWrite();
-    printf("%d stop write\n", address+i);
-    RttSleep((int) (rand() % SLEEPMAX*6));
+   // printf("%d stop write\n", address+i);
+    //RttSleep((int) (rand() % SLEEPMAX*6));
   }
+
+  return page_number;
 
 }
 
-RTTTHREAD thread_init(void *args)
-{
-  
-  int i;
-  int segment_choice;
-  unsigned int address;
-  for (i = 0; i < ADDRESSES; i++) 
-  {
-    segment_choice = rand() % 3;
-    address = 0;
+/* Handles a page fault via the second-chance algorithm.
+ * Returns the pointer to the slot the victim is in. */
+struct page *find_victim_slot_for_second_chance() {
 
-    switch (segment_choice) 
+    /* TODO: implement second chance page replacement algorithm */
+    struct page *temp;
+
+     for (temp = slots_second; temp < &slots_second[nslots_second]; temp++)
+     {
+        if(temp->number == -1)
+        {
+            return temp;
+        }
+     }
+
+    temp = current_page_second;
+
+    while(!(temp->reference == false && temp->dirty == false ))
     {
-        case 0: /* For Code segment */
-            printf("Hii %d\n", segment_choice);
-            address = zipf_address(CODE_START, DATA_START - 1, (rand() / (double) RAND_MAX));
-            break;
-        case 1: /* For Data segment */
-            printf("Hii %d\n", segment_choice);
-            address = zipf_address(DATA_START, HEAP_START - 1, (rand() / (double) RAND_MAX));
-            break;
-        case 2: /* For Heap segment */
-            printf("Hii %d\n", segment_choice);
-            address = zipf_address(HEAP_START, HEAP_START + 0x4000, (rand() / (double) RAND_MAX));
-            break;
+        if(temp->reference == false || temp->dirty == false)
+        {
+            temp->reference = false;
+            temp->dirty = false;
+        }
+        else if(temp->reference == true && temp->reference == true)
+        {
+            temp->reference = false;
+        }
+        temp++;
+        if(temp >= &slots_second[nslots_second])
+        {
+            temp = slots_second;
+        }
     }
-    reader(address, 5);
-    writer(address, 5);
-  }
+    current_page_second++;
+    if(current_page_second >= &slots_second[nslots_second])
+    {
+        current_page_second = slots_second;
+    }
+
+    return temp;
 }
+
+RTTTHREAD second_chance(void *args)
+{
+    int times;
+    int page;
+    bool fault;
+    bool write;
+    int total_virtual;
+    int total_page_fault;
+    struct page *p;
+    unsigned int *address;
+    int i;
+
+    double rate;
+
+    total_virtual = 0;
+    total_page_fault = 0;
+    i = 0;
+    address = (unsigned int*) args;
+
+    npages_second = rand() % 10 + 5;
+    if (npages_second <= 0) {
+        printf("npages must be greater than 0\n");
+        exit(1);
+    }
+
+    nslots_second = rand() % 10 + 5;
+    if (nslots_second <= 0) {
+        printf("nslots must be greater than 0\n");
+        exit(1);
+    }
+    next_slot_second = 0;
+    slots_second = malloc(sizeof(struct page) * nslots_second);
+    current_page_second = malloc(sizeof(struct page));
+
+    times = -1;
+
+    for (p = slots_second; p < &slots_second[nslots_second]; p++) {
+        p->number = -1;
+        p->reference = false;
+        p->dirty = false;
+    }
+
+    current_page_second = slots_second;
+
+    while (total_virtual < PAGE_NUMBER)
+    {
+        total_virtual++;
+        write = rand() % 2;
+
+        if (write) 
+        {
+          page = writer(address[i], rand() % 5 + 1);
+        } 
+        else
+        {
+          page = reader(address[i], rand() % 5 + 1);
+        }
+
+        i++;
+
+        fault = true;
+        for (p = slots_second; p < &slots_second[nslots_second]; p++) {
+            if (p->number != page) continue;
+            p->reference = true;
+            p->dirty |= write;
+            fault = false;
+            break;
+        }
+
+        if (fault) {
+            total_page_fault++;
+            printf(" This triggered a page fault.");
+            p = find_victim_slot_for_second_chance();
+            if (next_slot_second < nslots_second) {
+                printf(" There was a free slot!");
+                p = slots_second + next_slot_second++;
+            } else {
+                printf(" The chosen victim was page %d.", p->number);
+            }
+            p->number = page;
+            p->reference = true;
+            p->dirty = write;
+        }
+
+        if (times < 0) usleep(100 * 1000);
+
+        putchar('\n');
+    }
+
+  rate = ((double)total_page_fault / (double)total_virtual);
+  printf("Page fault rate for second chance is: %f", rate);
+
+    free(slots_second);
+    return;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Handles a page fault via the second-chance algorithm.
+ * Returns the pointer to the slot the victim is in. */
+struct page *find_victim_slot_cycle() {
+
+    /* TODO: implement second chance page replacement algorithm */
+    struct page *temp;
+
+     for (temp = slots_cycle; temp < &slots_cycle[nslots_cycle]; temp++)
+     {
+        if(temp->number == -1)
+        {
+            return temp;
+        }
+     }
+
+    temp = current_page_cycle;
+
+    while(!temp->reference == false)
+    {
+        if(temp->reference == false)
+        {
+            temp->reference = false;
+            temp->dirty = false;
+        }
+        else if(temp->reference == true)
+        {
+            temp->reference = false;
+        }
+        temp++;
+        if(temp >= &slots_cycle[nslots_cycle])
+        {
+            temp = slots_cycle;
+        }
+    }
+    current_page_cycle++;
+    if(current_page_cycle >= &slots_cycle[nslots_cycle])
+    {
+        current_page_cycle = slots_cycle;
+    }
+
+    return temp;
+}
+
+RTTTHREAD cycle(void *args)
+{
+    int times;
+    int page;
+    bool fault;
+    bool write;
+    int total_page_fault;
+    int total_virtual;
+    struct page *p;
+    int segment_choice;
+    unsigned int *address;
+    int i;
+    double rate;
+
+    total_virtual = 0;
+    total_page_fault = 0;
+
+    i = 0;
+    address = (unsigned int*) args;
+
+    npages_cycle = rand() % 10 + 5;
+    if (npages_cycle <= 0) {
+        printf("npages must be greater than 0\n");
+        exit(1);
+    }
+
+    nslots_cycle = rand() % 10 + 5;
+    if (nslots_cycle <= 0) {
+        printf("nslots must be greater than 0\n");
+        exit(1);
+    }
+    next_slot_cycle = 0;
+    slots_cycle = malloc(sizeof(struct page) * nslots_cycle);
+    current_page_cycle = malloc(sizeof(struct page));
+
+    times = -1;
+
+    for (p = slots_cycle; p < &slots_cycle[nslots_cycle]; p++) {
+        p->number = -1;
+        p->reference = false;
+    }
+
+    current_page_cycle = slots_cycle;
+
+    while (total_virtual < 60)
+    {
+
+      total_virtual++;
+        write = rand() % 2;
+
+        if (write) 
+        {
+          page = writer(address[i], rand() % 5 + 1);
+        } 
+        else
+        {
+          page = reader(address[i], rand() % 5 + 1);
+        }
+
+        i++;
+
+        fault = true;
+        for (p = slots_cycle; p < &slots_cycle[nslots_cycle]; p++) {
+            if (p->number != page) continue;
+            p->reference = true;
+            p->dirty |= write;
+            fault = false;
+            break;
+        }
+
+        if (fault) {
+            total_page_fault++;
+            printf(" This triggered a page fault.");
+            p = find_victim_slot_cycle();
+            if (next_slot_cycle < nslots_cycle) {
+                printf(" There was a free slot!");
+                p = slots_cycle + next_slot_cycle++;
+            } else {
+                printf(" The chosen victim was page %d.", p->number);
+            }
+            p->number = page;
+            p->reference = true;
+            p->dirty = write;
+        }
+
+        if (times < 0) usleep(100 * 1000);
+
+        putchar('\n');
+    }
+
+  rate = ((double)total_page_fault / (double)total_virtual);
+  printf("Page fault rate for Cycle is: %f", rate);
+
+    free(slots_cycle);
+    return;
+}
+
 
 int mainp()
 {
   int temp, temp2, temp3;
+  int segment_choice;
+  unsigned int address;
+  unsigned int *virtual_address;
+  int i;
   RttSchAttr 	attr;
   RttThreadId	reader1Pid, reader2Pid, reader3Pid;
   RttThreadId	writer1Pid, writer2Pid;
@@ -234,23 +440,38 @@ int mainp()
 
   srand(71);
 
+  virtual_address = (unsigned int*)malloc(sizeof(unsigned int) * PAGE_NUMBER);
+
+  for(i = 0; i < PAGE_NUMBER; i++)
+  {
+    segment_choice = rand() % 3;
+    address = 0;
+    switch (segment_choice) 
+    {
+        case 0: /* For Code segment */
+            address = zipf_address(CODE_START, DATA_START - 1, ((double)rand() / (double) RAND_MAX));
+            break;
+        case 1: /* For Data segment */
+            address = zipf_address(DATA_START, HEAP_START - 1, ((double)rand() / (double) RAND_MAX));
+            break;
+        case 2: /* For Heap segment */
+            address = zipf_address(HEAP_START, HEAP_START + 0x4000, ((double)rand() / (double) RAND_MAX));
+            break;
+    }
+
+    virtual_address[i] = address;
+    printf("Virtual address is: %d\n", virtual_address[i]);
+  }
+
   Initialize();
-  temp = RttCreate(&reader1Pid, (void(*)()) thread_init,STKSIZE,"R1", (void *) 1000, 
+  temp = RttCreate(&reader1Pid, (void(*)()) second_chance,STKSIZE,"R1", (void *) virtual_address, 
 		      attr, RTTUSR );
   if (temp == RTTFAILED) perror("RttCreate");
 
-  // temp2 = RttCreate(&writer1Pid, (void(*)()) thread_init,STKSIZE,"W1", (void *) 500,
-	// 	    attr, RTTUSR );
-  // if (temp2 == RTTFAILED) perror("RttCreate");
-  // temp3 = RttCreate(&reader2Pid, (void(*)()) thread_init,STKSIZE,"R2", (void *) 1001,
-	// 	       attr, RTTUSR );
-  // if (temp3 == RTTFAILED) perror("RttCreate");
-  // temp3 = RttCreate(&reader3Pid, (void(*)()) thread_init,STKSIZE,"R3", (void *) 1002,
-	// 	    attr, RTTUSR );
-  // if (temp3 == RTTFAILED) perror("RttCreate");
-  // temp3 = RttCreate(&writer2Pid, (void(*)()) thread_init,STKSIZE,"W2", (void *) 501, 
-	// 	    attr, RTTUSR );
-  // if (temp3 == RTTFAILED) perror("RttCreate");
+
+  temp2 = RttCreate(&writer1Pid, (void(*)()) cycle,STKSIZE,"W1", (void *) virtual_address,
+		    attr, RTTUSR );
+  if (temp2 == RTTFAILED) perror("RttCreate");
   
   printf("Reader and Writer processes created\n");
     
