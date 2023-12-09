@@ -492,7 +492,7 @@ itrunc(struct inode *ip)
     {
       if(a[j])
       {
-        bp1 = bread(ip->dev, a[j]);
+        bp1 = bread(ip->dev, ip->addrs[NDIRECT + 1]);
         a1 = (uint*)bp1->data;
         for(k = 0; k < NINDIRECT; k++)
         {
