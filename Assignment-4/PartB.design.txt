@@ -1,0 +1,152 @@
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
+
+***************** Assignment Overview *****************
+
+- For part B of the assignment, we will be focusing on increasing the maximum 
+  size of an xv6 file. Currently xv6 files are limited to 268 blocks and this
+  limit comes from the fact that an xv6 inode contains 12 "direct" block number
+  and one "singly-indirect" block number, which refers to a block that holds up
+  to 256 more block numbers, for a total of 12+256=268 blocks. Our goal is to 
+  change the xv6 file system code to support a "doubly-indirect" block in each 
+  inode, containing 256 addresses of singly-indirect blocks, each of which can
+  contain up to 256 addresses of data blocks. Finally, the result will be that
+  a file will be able to consist of up to 256*256+256+11 blocks (11 instead of
+  12, because we will sacrifice one of the direct block numbers for the double-
+  indirect block) resulting in a total of 65803 blocks.
+
+*******************************************************
+
+
+
+*******************************************************
+		   kernel/param.h
+*******************************************************
+
+- To start with, we will modify kernel/param.h to change FSSIZE from 2000 to
+  200,000 to increase the size of file system in blocks and then rebuild mkfs 
+  so that is produces a bigger disk by the following command:
+  rm mkfs/mkfs fs.img; make mkfs/mkfs
+
+- Then we will understand how bmap() works and draw a picture to establish a 
+  relationship between ip->addrs, the indirect block and the doubly-indirect 
+  block. After understanding that we will think about how we will index the 
+  doubly-indirect block, and the indirect blocks it points to, with the logical
+  block number. We will also focus on the format of an on-disk inode which is 
+  defined by struct dinode in fs.h and have a loom mk at NDIRECT, NINDIRECT, 
+  MAXFILE, and the addrs[] element of struct dinode.
+
+
+
+*******************************************************
+		   kernel/fs.h
+*******************************************************
+
+- After that, we will add ‘#define DNINDIRECT (NINDIRECT * NINDIRECT)’ and make
+  the following modifications in fs.h:
+
+1. uint addrs[NDIRECT+1] to 
+   uint addrs[NDIRECT+2]
+2. #define NDIRECT 12 to 
+   #define NDIRECT 11
+3. #define MAXFILE (NDIRECT + NINDIRECT) to 
+   #define MAXFILE (NDIRECT + NINDIRECT + DNINDIRECT)
+
+
+
+*******************************************************
+		   kernel/file.h
+*******************************************************
+
+- We will also make sure to change the definition of NDIRECT in file.h for 
+  verifying that struct inode and struct dinode have the same number of element
+  in their addrs[] arrays. So, it will be ‘uint addrs[NDIRECT+2]’ instead of 
+  ‘uint addrs[NDIRECT+1]’
+
+
+
+*******************************************************
+		   kernel/fs.c
+*******************************************************
+
+- Now, lets modify bmap() so that it implements a doubly-indirect block, in 
+  addition to direct blocks and a singly-indirect block. The code will be
+  similar to the given one with some modifications which are as follows:
+
+  bn -= NINDIRECT;
+  if(bn < DNINDIRECT)
+  {
+    if((addr = ip->addrs[NDIRECT + 1]) == 0){
+      addr = balloc(ip->dev);
+      if(addr == 0)
+        return 0;
+      ip->addrs[NDIRECT + 1] = addr;
+    }
+
+    bp = bread(ip->dev, addr);
+    a = (uint*)bp->data;
+    if((addr = a[bn / NINDIRECT]) == 0){
+      addr = balloc(ip->dev);
+      if(addr){
+        a[bn / NINDIRECT] = addr;
+        log_write(bp);
+      }
+    }
+    brelse(bp);
+
+    bp = bread(ip->dev, addr);
+    a = (uint*)bp->data;
+    if((addr = a[bn % NINDIRECT]) == 0){
+      addr = balloc(ip->dev);
+      if(addr){
+        a[bn % NINDIRECT] = addr;
+        log_write(bp);
+      }
+    }
+    brelse(bp);
+    return addr;
+  }
+
+
+
+*******************************************************
+		   kernel/fs.c
+*******************************************************
+
+- Similarly, the intrunc() will be similar to the given code with some 
+  modifications which are as follows:
+
+  if(ip->addrs[NDIRECT + 1]){
+    bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
+    a = (uint*)bp->data;
+    for(j = 0; j < NINDIRECT; j++)
+    {
+      if(a[j])
+      {
+        bp1 = bread(ip->dev, a[j]);
+        a1 = (uint*)bp1->data;
+        for(k = 0; k < NINDIRECT; k++)
+        {
+          if(a1[k])
+          {
+            bfree(ip->dev, a1[k]);
+          }
+        }
+        brelse(bp1);
+        bfree(ip->dev, a[j]);
+        a[j] = 0;
+      }
+    }
+    brelse(bp);
+    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
+    ip->addrs[NDIRECT + 1] = 0;
+  }
+
+

@@ -417,7 +417,7 @@ bmap(struct inode *ip, uint bn)
     return addr;
   }
 
-  /* Fall 2023 Change */
+/* CMPT 332 GROUP 10 Change, Fall 2023 */
   bn -= NINDIRECT;
   if(bn < DNINDIRECT)
   {
@@ -460,6 +460,7 @@ bmap(struct inode *ip, uint bn)
 void
 itrunc(struct inode *ip)
 {
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   int i, j, k;
   struct buf *bp, *bp1;
   uint *a, *a1;
@@ -483,8 +484,7 @@ itrunc(struct inode *ip)
     ip->addrs[NDIRECT] = 0;
   }
 
-
-  /* Fall 2023 Change */
+/* CMPT 332 GROUP 10 Change, Fall 2023 */
   if(ip->addrs[NDIRECT + 1]){
     bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
     a = (uint*)bp->data;
@@ -503,6 +503,7 @@ itrunc(struct inode *ip)
         }
         brelse(bp1);
         bfree(ip->dev, a[j]);
+        a[j] = 0;
       }
     }
     brelse(bp);
