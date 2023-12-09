@@ -24,6 +24,7 @@ struct superblock {
 
 #define FSMAGIC 0x10203040
 
+/* CMPT 332 GROUP 10 Change, Fall 2023 */
 #define NDIRECT 11
 #define NINDIRECT (BSIZE / sizeof(uint))
 #define DNINDIRECT (NINDIRECT * NINDIRECT)
@@ -36,6 +37,7 @@ struct dinode {
   short minor;          /* Minor device number (T_DEVICE only) */
   short nlink;          /* Number of links to inode in file system */
   uint size;            /* Size of file (bytes) */
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   uint addrs[NDIRECT+2];   /* Data block addresses */
 };
 

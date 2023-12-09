@@ -26,6 +26,7 @@ struct inode {
   short minor;
   short nlink;
   uint size;
+  /* CMPT 332 GROUP 10 Change, Fall 2023 */
   uint addrs[NDIRECT+2];
 };
 
