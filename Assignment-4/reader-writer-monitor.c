@@ -1,20 +1,12 @@
-/*# Dwight Makaroff   */
-/*# student number    */
-/*# nsid              */
-/*# November 7, 2008  */
-
-/* modified slightly October 2018 */
-
-/* No part of this program may be used for any profit or example for any
-   purpose other than for help in A2 for CMPT 332 at the University
-   of Saskatchewan in the fall term of the current academic year
-   without the expressed
-   written consent of the author.
-   
-
-   *********** reader-writer.c ***********
-*/
-
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
 
 #include <stdio.h>
 
