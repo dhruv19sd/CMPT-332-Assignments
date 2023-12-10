@@ -1,0 +1,241 @@
+# Group 10
+# Name: Vidhi Dhorajia, Dhruv Dalwadi 
+# NSID: ojk162, pzd905 
+# Student no:11331124, 11356773 
+# Course name: CMPT 332
+
+diff --git a/xv6/Makefile b/xv6/Makefile
+index ab6fe47..0c7339e 100644
+--- a/xv6/Makefile
++++ b/xv6/Makefile
+@@ -138,8 +138,7 @@ UPROGS=\
+ 	$U/_grind\
+ 	$U/_wc\
+ 	$U/_zombie\
+-	$U/_pingpong\
+-	$U/_trace\
++       /* CMPT 332 GROUP 10 Change, Fall 2023 */
++	$U/_bigfile\
+ 
+ 
+ fs.img: mkfs/mkfs README $(UEXTRA) $(UPROGS)
+diff --git a/xv6/kernel/file.h b/xv6/kernel/file.h
+index b781fc7..ad3b011 100644
+--- a/xv6/kernel/file.h
++++ b/xv6/kernel/file.h
+@@ -26,7 +26,8 @@ struct inode {
+   short minor;
+   short nlink;
+   uint size;
+-  uint addrs[NDIRECT+1];
++  /* CMPT 332 GROUP 10 Change, Fall 2023 */
++  uint addrs[NDIRECT+2];
+ };
+ 
+ /* map major device number to device functions. */
+diff --git a/xv6/kernel/fs.c b/xv6/kernel/fs.c
+index 43786f3..9a9739a 100644
+--- a/xv6/kernel/fs.c
++++ b/xv6/kernel/fs.c
+@@ -417,6 +417,41 @@ bmap(struct inode *ip, uint bn)
+     return addr;
+   }
+ 
++/* CMPT 332 GROUP 10 Change, Fall 2023 */
++  bn -= NINDIRECT;
++  if(bn < DNINDIRECT)
++  {
++    if((addr = ip->addrs[NDIRECT + 1]) == 0){
++      addr = balloc(ip->dev);
++      if(addr == 0)
++        return 0;
++      ip->addrs[NDIRECT + 1] = addr;
++    }
++
++    bp = bread(ip->dev, addr);
++    a = (uint*)bp->data;
++    if((addr = a[bn / NINDIRECT]) == 0){
++      addr = balloc(ip->dev);
++      if(addr){
++        a[bn / NINDIRECT] = addr;
++        log_write(bp);
++      }
++    }
++    brelse(bp);
++
++    bp = bread(ip->dev, addr);
++    a = (uint*)bp->data;
++    if((addr = a[bn % NINDIRECT]) == 0){
++      addr = balloc(ip->dev);
++      if(addr){
++        a[bn % NINDIRECT] = addr;
++        log_write(bp);
++      }
++    }
++    brelse(bp);
++    return addr;
++  }
++
+   panic("bmap: out of range");
+ }
+ 
+@@ -425,9 +460,10 @@ bmap(struct inode *ip, uint bn)
+ void
+ itrunc(struct inode *ip)
+ {
+-  int i, j;
+-  struct buf *bp;
+-  uint *a;
++  /* CMPT 332 GROUP 10 Change, Fall 2023 */
++  int i, j, k;
++  struct buf *bp, *bp1;
++  uint *a, *a1;
+ 
+   for(i = 0; i < NDIRECT; i++){
+     if(ip->addrs[i]){
+@@ -448,10 +484,38 @@ itrunc(struct inode *ip)
+     ip->addrs[NDIRECT] = 0;
+   }
+ 
++/* CMPT 332 GROUP 10 Change, Fall 2023 */
++  if(ip->addrs[NDIRECT + 1]){
++    bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
++    a = (uint*)bp->data;
++    for(j = 0; j < NINDIRECT; j++)
++    {
++      if(a[j])
++      {
++        bp1 = bread(ip->dev, a[j]);
++        a1 = (uint*)bp1->data;
++        for(k = 0; k < NINDIRECT; k++)
++        {
++          if(a1[k])
++          {
++            bfree(ip->dev, a1[k]);
++          }
++        }
++        brelse(bp1);
++        bfree(ip->dev, a[j]);
++        a[j] = 0;
++      }
++    }
++    brelse(bp);
++    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
++    ip->addrs[NDIRECT + 1] = 0;
++  }
++
+   ip->size = 0;
+   iupdate(ip);
+ }
+ 
++
+ /* Copy stat information from inode. */
+ /* Caller must hold ip->lock. */
+ void
+diff --git a/xv6/kernel/fs.h b/xv6/kernel/fs.h
+index 6bb9837..572aef6 100644
+--- a/xv6/kernel/fs.h
++++ b/xv6/kernel/fs.h
+@@ -24,9 +24,11 @@ struct superblock {
+ 
+ #define FSMAGIC 0x10203040
+ 
+-#define NDIRECT 12
++/* CMPT 332 GROUP 10 Change, Fall 2023 */
++#define NDIRECT 11
+ #define NINDIRECT (BSIZE / sizeof(uint))
+-#define MAXFILE (NDIRECT + NINDIRECT)
++#define DNINDIRECT (NINDIRECT * NINDIRECT)
++#define MAXFILE (NDIRECT + NINDIRECT + DNINDIRECT )
+ 
+ /* On-disk inode structure */
+ struct dinode {
+@@ -35,7 +37,8 @@ struct dinode {
+   short minor;          /* Minor device number (T_DEVICE only) */
+   short nlink;          /* Number of links to inode in file system */
+   uint size;            /* Size of file (bytes) */
+-  uint addrs[NDIRECT+1];   /* Data block addresses */
++  /* CMPT 332 GROUP 10 Change, Fall 2023 */
++  uint addrs[NDIRECT+2];   /* Data block addresses */
+ };
+ 
+ /* Inodes per block. */
+diff --git a/xv6/kernel/param.h b/xv6/kernel/param.h
+index 627f767..4890a69 100644
+--- a/xv6/kernel/param.h
++++ b/xv6/kernel/param.h
+@@ -9,5 +9,6 @@
+ #define MAXOPBLOCKS  10  /* max # of blocks any FS op writes */
+ #define LOGSIZE      (MAXOPBLOCKS*3)  /* max data blocks in on-disk log */
+ #define NBUF         (MAXOPBLOCKS*3)  /* size of disk block cache */
+-#define FSSIZE       2000  /* size of file system in blocks */
++/* CMPT 332 GROUP 10 Change, Fall 2023 */
++#define FSSIZE       200000  /* size of file system in blocks */
+ #define MAXPATH      128   /* maximum file path name */
+diff --git a/xv6/mkfs/mkfs.c b/xv6/mkfs/mkfs.c
+old mode 100644
+new mode 100755
+diff --git a/xv6/user/bigfile.c b/xv6/user/bigfile.c
+new file mode 100755
+index 0000000..0755700
+--- /dev/null
++++ b/xv6/user/bigfile.c
+@@ -0,0 +1,58 @@
++#include "kernel/types.h"
++#include "kernel/stat.h"
++#include "user/user.h"
++#include "kernel/fcntl.h"
++#include "kernel/fs.h"
++
++int
++main()
++{
++  char buf[BSIZE];
++  int fd, i, blocks;
++
++  fd = open("big.file", O_CREATE | O_WRONLY);
++  if(fd < 0){
++    printf("bigfile: cannot open big.file for writing\n");
++    exit(-1);
++  }
++
++  blocks = 0;
++  while(1){
++    *(int*)buf = blocks;
++    int cc = write(fd, buf, sizeof(buf));
++    if(cc <= 0)
++      break;
++    blocks++;
++    if (blocks % 100 == 0)
++      printf(".");
++  }
++
++  printf("\nwrote %d blocks\n", blocks);
++  if(blocks != 65803) {
++    printf("bigfile: file is too small\n");
++    exit(-1);
++  }
++  
++  close(fd);
++  fd = open("big.file", O_RDONLY);
++  if(fd < 0){
++    printf("bigfile: cannot re-open big.file for reading\n");
++    exit(-1);
++  }
++  for(i = 0; i < blocks; i++){
++    int cc = read(fd, buf, sizeof(buf));
++    if(cc <= 0){
++      printf("bigfile: read error at block %d\n", i);
++      exit(-1);
++    }
++    if(*(int*)buf != i){
++      printf("bigfile: read the wrong data (%d) for block %d\n",
++             *(int*)buf, i);
++      exit(-1);
++    }
++  }
++
++  printf("bigfile done; ok\n"); 
++
++  exit(0);
++}
