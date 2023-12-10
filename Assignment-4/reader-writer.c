@@ -261,11 +261,8 @@ double second_chance(void *args)
 }
 
 
-/* Handles a page fault via the second-chance algorithm.
- * Returns the pointer to the slot the victim is in. */
 struct page *find_victim_slot_cycle() {
 
-    /* TODO: implement second chance page replacement algorithm */
     struct page *temp;
 
      for (temp = slots_cycle; temp < &slots_cycle[nslots_cycle]; temp++)
