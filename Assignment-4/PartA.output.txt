@@ -59,10 +59,13 @@ Page fault not happen for cycle: 4
 Page fault not happen for second chance: 16
  This triggered a page fault for for second chance. There was a free slot!
  This triggered a page fault for cycle. There was a free slot!
- This triggered a page fault for for second chance. The chosen victim was page 25.
- This triggered a page fault for for second chance. The chosen victim was page 16.
+ This triggered a page fault for for second chance. The chosen victim was page
+ 25.
+ This triggered a page fault for for second chance. The chosen victim was page
+ 16.
 Page fault not happen for cycle: 16
- This triggered a page fault for for second chance. The chosen victim was page 4.
+ This triggered a page fault for for second chance. The chosen victim was page
+ 4.
 Page fault not happen for cycle: 32
 Page fault not happen for second chance: 32
  This triggered a page fault for cycle. There was a free slot!

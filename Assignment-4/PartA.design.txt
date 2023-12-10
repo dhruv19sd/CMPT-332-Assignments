@@ -8,14 +8,15 @@
  *
  */
 
+
 *********************** Assignment Overview *************************
 
-In this Assingmnet I choose to do PartA option 2 which is Page Replacement
+- In this Assingmnet, I choose to do PartA option 2 which is Page Replacement
 Simulation/Experiementation. I implemented this question using monitors, 
 reader-writer functionality from the lab 4 and also using second chance
-algorithm from the lab 7 which I modify little bit and also implemented
-cycle page replacement algorithm. Also this functions (cycle(), 
-second_chance()) return the Page fault rate so I can made concusion
+algorithm from the lab 7 which I modified little bit.
+- I also implemented cycle page replacement algorithm. These functions (cycle(), 
+second_chance()) return the Page fault rate so I can make conclusion 
 which algorithm is more efficient.
 
 *******************************************************************
@@ -25,7 +26,7 @@ which algorithm is more efficient.
 
 ****************************zipf_address()****************************
 
-This function generates memory addresses following a Zipf distribution. 
+- This function generates memory addresses following a Zipf distribution. 
 It takes into account additional parameters, start and end, which represent
 specific memory address ranges for the code segment, data segment, and heap
 segment. By incorporating these bounds, the function ensures that the 
@@ -39,8 +40,8 @@ DATA_START, and HEAP_START which I define in reader-writer.c file.
 
 ************************convert_into_page()***************************
 
-This function convert virtual memory address into page number through
-this formula
+- This function convert virtual memory address into page number through
+this formula:
   virtual address/ page size
 
 **********************************************************************
@@ -50,14 +51,15 @@ this formula
 
 **************************reader()**********************************
 
-This function, named reader, is designed to read data from memory. 
+- This function, named reader, is designed to read data from memory. 
 It takes two parameters: address, which represents the starting memory 
 address, and size, indicating the number of bytes to read. The function 
 iterates through the memory addresses within the specified range and 
 converts them into page numbers using the convert_into_page function. 
-Then, it performs read operations on these pages using the StartRead() 
-and StopRead() functions this is also helping doing synchronization in threads
-Finally, it returns the last page number read during the loop.
+- Then, it performs read operations on these pages using the StartRead() 
+and StopRead() functions this is also helping doing synchronization in
+threads.
+- Finally, it returns the last page number read during the loop.
 
 ********************************************************************
 
@@ -66,14 +68,16 @@ Finally, it returns the last page number read during the loop.
 
 **************************writer()**********************************
 
-This function, called writer, is designed for writing data to memory. 
+- This function, called writer, is designed for writing data to memory. 
 It accepts two parameters: address, which specifies the starting 
 memory address, and size, indicating the number of bytes to write. 
-The function iterates through the memory addresses within the given 
+- The function iterates through the memory addresses within the given 
 range, converting them into page numbers using the convert_into_page 
-function. It then performs write operations on these pages using the 
+function. 
+- It then performs write operations on these pages using the 
 StartWrite() and StopWrite() functions. Lastly, it returns the page 
 number of the last page written to during the loop.
+
 *********************************************************************
 
 
@@ -81,13 +85,12 @@ number of the last page written to during the loop.
 
 *******************find_victim_slot_for_second_chance()********************
 
-
-This function, find_victim_slot_for_second_chance, is responsible for 
+- This function, find_victim_slot_for_second_chance, is responsible for 
 implementing the second chance page replacement algorithm. It looks for 
 an empty slot first and returns it if found. If all slots are occupied, 
 it searches for a page with a "second chance" by examining the reference 
 and dirty bits. It clears these bits if necessary and continues its search. 
-The function keeps track of the current page being considered and cycles 
+- The function keeps track of the current page being considered and cycles 
 through the available slots until a suitable victim is found. It then updates 
 the current page pointer for future searches and returns the chosen victim 
 page.
@@ -99,8 +102,7 @@ page.
 
 ******************************second_chance()******************************
 
-
-This function, second_chance, simulates a memory management scenario. 
+- This function, second_chance, simulates a memory management scenario. 
 It randomly performs memory read and write operations while keeping track 
 of page faults. It initializes memory-related parameters, handles page faults,
 and calculates the page fault rate, returning this rate as the result.
@@ -112,12 +114,13 @@ and calculates the page fault rate, returning this rate as the result.
 
 ***************************find_victim_slot_cycle()**************************
 
-This function is responsible for managing page faults using the cycle page 
+- This function is responsible for managing page faults using the cycle page 
 replacement algorithm. It searches for an available memory slot to place a 
 new page. It first checks for empty slots and returns one if found. 
-If all slots are occupied, it looks for a page with a "cycle" by examining 
+- If all slots are occupied, it looks for a page with a "cycle" by examining 
 the reference bit. If such a page is found, it clears the reference 
-if necessary. The function cycles through available slots while keeping track 
+if necessary.
+- The function cycles through available slots while keeping track 
 of the current page being considered. It updates the current page pointer for
 future searches and returns the chosen victim slot.
 
@@ -128,11 +131,10 @@ future searches and returns the chosen victim slot.
 
 ********************************cycle()*************************************
 
-This function, cycle, simulates a memory management scenario using the cycle 
+- This function, cycle, simulates a memory management scenario using the cycle 
 page replacement algorithm. It randomly performs memory read and write 
 operations while tracking page faults.
-
-It initializes memory-related parameters and allocates memory for page slots.
+- It initializes memory-related parameters and allocates memory for page slots.
 During simulation, it performs random memory read and write operations.
 It checks for page faults and manages them using the cycle page replacement 
 algorithm. The function calculates the page fault rate and returns 
@@ -145,33 +147,35 @@ it as the result.
 
 *******************************thread_create()******************************
 
-It generates virtual memory addresses for two sets of pages based on 
+- It generates virtual memory addresses for two sets of pages based on 
 different segments (Code, Data, Heap) using a Zipf distribution.
 The program simulates two page replacement algorithms, second_chance and 
 cycle, and calculates their respective page fault rates.
-It initializes various parameters and attributes for the simulation.
-The results, including page fault rates, are printed after the simulation 
-is complete.
-This code simulates memory management and evaluates page replacement 
-algorithms by generating virtual memory addresses and analyzing page fault 
-rates.
+- It initializes various parameters and attributes for the simulation.
+- The results, including page fault rates, are printed after the simulation 
+is complete. This code simulates memory management and evaluates page
+replacement algorithms by generating virtual memory addresses and analyzing 
+page fault rates.
 
 ****************************************************************************
+
+
 
 
 ************************************Testing***********************************
 
-I am doing testing using my bash script this program take 3 console argument
+- I am doing testing using my bash script this program take 3 console argument
 1) Number of Pages
 2) Page size
 3) Number of slots
 So taking this 3 perameter I am testing this program.
-Also I made arguments.txt file for taking console argument and it run through
+
+- I also made arguments.txt file for taking console argument and it run through
 bash script which file name is page_replacement.bash file.
-In some condition page fault rate is same and in other conditions page fault
-rate is more or less same.
-So for running this simulation you have to first make and then just run bash
-file.
+
+- In some condition page fault rate is same and in other conditions page fault
+rate is more or less same.So for running this simulation you have to first make
+and then just run bash file.
 1) make
 2) ./page_replacement.bash
-****************************************************************************
+******************************************************************************
