@@ -1,17 +1,12 @@
-/*# Dwight Makaroff   */
-/*# student number    */
-/*# nsid              */
-/*# November 7, 2008  */
-/* modified to use RT-Threads October 2018 */
-/* No part of this program may be used for any profit or example for any
-   purpose other than for help in A2 for CMPT 332 at the University
-   of Saskatchewan in the fall term of 2018-19 without the expressed
-   written consent of the author.
-
-   Modified for fall term 2022-23
-
-   *********** reader-writer.c ***********
-*/
+/*
+ * Group 10
+ *
+ * Name: Vidhi Dhorajia, Dhruv Dalwadi 
+ * NSID: ojk162, pzd905 
+ * Student no:11331124, 11356773 
+ * Course name: CMPT 332
+ *
+ */
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -122,7 +117,6 @@ int writer(unsigned int address, int size)
  * Returns the pointer to the slot the victim is in. */
 struct page *find_victim_slot_for_second_chance() {
 
-    /* TODO: implement second chance page replacement algorithm */
     struct page *temp;
 
      for (temp = slots_second; temp < &slots_second[nslots_second]; temp++)
@@ -387,7 +381,7 @@ double cycle(void *args)
         if (times < 0) usleep(100 * 1000);
 
         putchar('\n');
-       RttSleep(2);
+        RttSleep(2);
     }
 
     rate = ((double)total_page_fault / (double)total_memory_access);
@@ -507,10 +501,6 @@ int mainp(int argc, char **argv)
   temp2 = RttCreate(&writer1Pid, (void(*)()) thread_create,STKSIZE,"W1", (void *) virtual_address2,
 		    attr, RTTUSR );
   if (temp2 == RTTFAILED) perror("RttCreate");
-
-  RttSleep(rand() % SLEEPMAX);
-  
-  printf("Reader and Writer processes created\n");
     
   return(0);
 }
